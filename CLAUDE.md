@@ -53,3 +53,7 @@ Sitio web de Estratego Talent en `index.html`. Single-file HTML+CSS+JS.
 | 28 | 📱 Employer Branding Content | Posts para LinkedIn y redes sociales de Estratego Talent. Tono experto, sin frases genéricas de RRHH. Máx 3 ideas por post |
 | 29 | 🎓 Onboarding Program Designer | Planes de onboarding 30/60/90 días para posiciones directivas. Formato: objetivos por etapa → actividades clave → métricas de éxito |
 | 30 | 🔄 Recruitment Funnel Optimizer | Identificar cuellos de botella en procesos de selección activos: tiempo por etapa, tasa de rechazo, causas de abandono del candidato |
+
+## Preguntas al usuario (regla permanente de Alejandro)
+- Las preguntas se hacen **una a una, en orden, en ventana** (herramienta de preguntas con opciones), nunca varias juntas en texto.
+- Cada pregunta lleva el contexto necesario para responderla sin leer lo anterior: qué se encontró, qué se propone y qué implica cada opción.
