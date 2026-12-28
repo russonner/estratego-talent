@@ -111,3 +111,6 @@ Configurados en `.claude/launch.json`:
 - **Motor SEO** (`scripts/build-vacantes.mjs`): landings de servicios/locales, hub + guías de sueldos, bolsa de empleo con JobPosting schema, sitemap unificado.
 - **Guías de sueldos en vivo desde Supabase** — el build ahora lee la tabla `sueldos_mercado` (gestionada desde el portal `/admin/sueldos`); fallback al array estático si no hay datos.
 - **README actualizado** + puntero al README "memoria viva" en estratego-app.
+
+### Sesión 4 — 2026-12-28
+- **Bolsa pública más cuidada:** `fetchVacantes()` usa la función `vacantes_publicadas()` del portal (migración 077) y, mientras no exista, lee como antes. En ambos casos ya no publica el perfil interno (`ideal_profile`) ni el nombre del cliente cuando la búsqueda es confidencial.
