@@ -114,3 +114,4 @@ Configurados en `.claude/launch.json`:
 
 ### Sesión 4 — 2026-12-28
 - **Bolsa pública más cuidada:** `fetchVacantes()` usa la función `vacantes_publicadas()` del portal (migración 077) y, mientras no exista, lee como antes. En ambos casos ya no publica el perfil interno (`ideal_profile`) ni el nombre del cliente cuando la búsqueda es confidencial.
+- **Portada nueva, publicada:** título «Elegir bien a quien dirige.» y subtítulo «Una decisión que marca el rumbo.» (PR #1).
