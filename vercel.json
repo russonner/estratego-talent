@@ -4,6 +4,10 @@
   "outputDirectory": ".",
   "framework": null,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/hub", "destination": "https://portal.estratego.com.mx/hub" },
+    { "source": "/hub/:path*", "destination": "https://portal.estratego.com.mx/hub/:path*" }
+  ],
   "redirects": [
     { "source": "/unete/:slug", "destination": "/unete?ref=:slug", "permanent": false }
   ]
