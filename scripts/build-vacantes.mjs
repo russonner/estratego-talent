@@ -627,18 +627,22 @@ async function fetchVacantes() {
   const { url, key } = supaCreds()
   if (!url || !key) { console.warn('⚠ SUPABASE creds ausentes — bolsa vacía.'); return [] }
   const supabase = createClient(url, key, { auth: { persistSession: false } })
+  // La base entrega solo lo publicable (migración 077 del portal).
+  const rpc = await supabase.rpc('vacantes_publicadas')
+  if (!rpc.error) return rpc.data ?? []
+  // Mientras la 077 no esté aplicada, se lee como antes y se filtra aquí.
   const { data, error } = await supabase.from('vacantes').select('*, clientes(company_name)')
     .eq('publica', true).eq('status', 'activa').order('publicada_at', { ascending: false })
   if (error) { console.error('Supabase:', error.message); return [] }
-  return data ?? []
+  return (data ?? []).map(v => ({ ...v, empresa: v.mostrar_empresa && !v.confidencial ? v.clientes?.company_name : null }))
 }
 
 function jobPostingLD(v) {
   const { city, region } = parseLocation(v.location)
   const datePosted = (v.publicada_at || v.created_at || new Date().toISOString()).slice(0,10)
   const validThrough = v.expira_at ? v.expira_at.slice(0,10) : new Date(Date.now()+60*864e5).toISOString().slice(0,10)
-  const hiring = v.mostrar_empresa && v.clientes?.company_name ? v.clientes.company_name : ORG
-  const desc = v.descripcion_publica || v.ideal_profile || `Posición de ${v.title} en ${city}, ${region}.`
+  const hiring = v.empresa || ORG
+  const desc = v.descripcion_publica || `Posición de ${v.title} en ${city}, ${region}.`
   const ld = {
     '@context':'https://schema.org/', '@type':'JobPosting', title:v.title,
     description:`<p>${esc(desc).replace(/\n/g,'</p><p>')}</p>`, datePosted, validThrough,
@@ -677,11 +681,11 @@ function jobDetail(v) {
   const { city, region } = parseLocation(v.location)
   const slug = slugFor(v)
   const salary = v.mostrar_salario && fmtMoney(v.salary_min) ? `${fmtMoney(v.salary_min)}${v.salary_max?'–'+fmtMoney(v.salary_max):''} MXN / mes` : 'Sueldo competitivo según experiencia'
-  const desc = (v.descripcion_publica || v.ideal_profile || '').split('\n').filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
-  const empresa = v.mostrar_empresa && v.clientes?.company_name ? v.clientes.company_name : 'Empresa confidencial (cliente de Estratego Talent)'
+  const desc = (v.descripcion_publica || '').split('\n').filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
+  const empresa = v.empresa || 'Empresa confidencial (cliente de Estratego Talent)'
   return page({
     title: `${v.title} en ${city} | Vacante — Estratego Talent`,
-    description: `Vacante de ${v.title} en ${city}, ${region}. ${(v.descripcion_publica||v.ideal_profile||'').slice(0,120)}`.trim(),
+    description: `Vacante de ${v.title} en ${city}, ${region}. ${(v.descripcion_publica||'').slice(0,120)}`.trim(),
     canonical: `${SITE}/vacantes/${slug}.html`,
     jsonLd: jobPostingLD(v),
     body: `<header class="hero"><div class="in"><a href="/vacantes/" style="color:#B8D3D8;font-size:13px;text-decoration:none">← Todas las vacantes</a><h1 style="margin-top:12px">${esc(v.title)}</h1><p>${esc(city)}, ${esc(region)} · ${esc(salary)}</p></div></header>
