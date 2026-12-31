@@ -96,15 +96,8 @@ test('guía salarial: registro previo, con imagen para compartir y sin descarga'
   assert.ok(lee('sitemap.xml').includes('<loc>https://estratego.com.mx/guia-salarial/</loc>'))
 })
 
-test('headhunting Monterrey: propuesta, cinco pasos, tiempos y garantía de 12 meses', () => {
-  const h = lee('headhunting-monterrey.html')
-  assert.equal([...h.matchAll(/<li><h3>/g)].length, 5)
-  for (const x of ['Búsqueda directa, confidencial y desde cero', 'Tiempos de una búsqueda directiva', 'Garantía de reposición de 12 meses']) assert.ok(h.includes(`<h2>${x}</h2>`), x)
-  assert.ok(h.indexOf('Garantía de reposición de 12 meses</h2>') < h.indexOf('id="vacante"'))
-})
-
 test('domicilio: el mismo en portada, servicios y páginas por puesto', () => {
-  for (const f of ['index.html', 'headhunting-monterrey.html', 'guia-salarial/index.html', 'reclutamiento/director-general-en-monterrey.html']) assert.ok(visible(lee(f)).includes(DOMICILIO), f)
+  for (const f of ['index.html', 'reclutamiento-y-seleccion-monterrey.html', 'guia-salarial/index.html', 'reclutamiento/director-general-en-monterrey.html']) assert.ok(visible(lee(f)).includes(DOMICILIO), f)
 })
 
 test('portada sin botones ni textos de sobra', () => {
@@ -125,10 +118,6 @@ test('30 días es el plazo para presentar finalistas, no el de cierre', () => {
   assert.deepEqual(paginas.filter(f => /cierre promedio(<\/strong>)? (es )?de (<strong>)?30 días/i.test(lee(f))), [])
 })
 
-test('headhunting: el botón del menú lleva al formulario de la misma página', () => {
-  for (const f of ['headhunting-monterrey.html', 'headhunting-san-pedro-garza-garcia.html']) assert.doesNotMatch(lee(f), /contacto-empresas/, f)
-})
-
 test('sueldos: nadie dice que salen de cierres propios, y el benchmark va por empresa mediana y corporativo', () => {
   const datos = /(posiciones|vacantes) (cerradas por|que cerramos)|cierres reales|datos reales/i
   assert.deepEqual([...paginas, 'contenido/guia-salarial.json'].filter(f => datos.test(lee(f))), [])
@@ -138,19 +127,38 @@ test('sueldos: nadie dice que salen de cierres propios, y el benchmark va por em
   assert.match(lee('contenido/guia-salarial.json'), /estimación de mercado/i)
 })
 
-test('servicios: sin empresas reales en ejemplos inventados y pie sin páginas ajenas al alto perfil', () => {
-  assert.doesNotMatch(visible(lee('triage-ia/index.html')), /Cemex|FEMSA/i)
-  const enlaza = /href="\/(agencia-de-empleo|reclutamiento-de-personal-operativo)-monterrey\.html"/
-  assert.deepEqual(paginas.filter(f => enlaza.test(lee(f))), [])
-  for (const s of ['agencia-de-empleo', 'reclutamiento-de-personal-operativo']) assert.ok(lee('sitemap.xml').includes(`/${s}-monterrey`), s)
+test('servicios: solo los seis que ofrece Estratego', () => {
+  const h = lee('index.html'), sec = h.slice(h.indexOf('id="servicios"'), h.indexOf('</section>', h.indexOf('id="servicios"')))
+  assert.deepEqual([...sec.matchAll(/class="sv"><h3>([^<]+)/g)].map(m => m[1]), ['Reclutamiento y selección', 'Reclutamiento de TI', 'Psicometría',
+    'Estudios socioeconómicos', 'Desarrollo organizacional', 'Análisis y estructura de sueldos y salarios'])
+  assert.doesNotMatch(h, /equipo consultivo|headhunting/i)
 })
 
-test('Talent Sprints y Embedded retirados: sin páginas, enlaces ni menciones, y con redirección', () => {
-  assert.deepEqual(paginas.filter(f => /talent.?sprint|embedded.?recruit|>Embedded</i.test(lee(f))), [])
-  assert.doesNotMatch(lee('sitemap.xml'), /talent-sprints|embedded-recruiting/)
-  const { redirects } = JSON.parse(lee('vercel.json'))
-  for (const s of ['/talent-sprints', '/embedded-recruiting']) {
-    const r = redirects.find(x => x.source === s)
-    assert.equal(r?.destination, '/reclutamiento-y-seleccion-monterrey.html', s); assert.equal(r.permanent, true)
+test('servicios retirados: sin páginas, enlaces ni sitemap, y con redirección a una página que existe', () => {
+  const S = '/reclutamiento-y-seleccion-monterrey.html', SP = '/reclutamiento-en-san-pedro-garza-garcia.html'
+  const retirados = { '/talent-sprints': S, '/embedded-recruiting': S, '/triage-ia': S, '/reportes-ejecutivos': S, '/red-global-npaworldwide': S,
+    '/manufactura-automotriz-nl': S, '/servicios-financieros-san-pedro': SP, '/headhunting-monterrey.html': S, '/headhunting-san-pedro-garza-garcia.html': SP,
+    '/agencia-de-empleo-monterrey.html': S, '/reclutamiento-de-personal-operativo-monterrey.html': S }
+  const { redirects } = JSON.parse(lee('vercel.json')), netlify = lee('netlify.toml')
+  for (const [de, a] of Object.entries(retirados)) {
+    const r = redirects.find(x => x.source === de)
+    assert.equal(r?.destination, a, de); assert.equal(r.permanent, true)
+    assert.ok(netlify.includes(`from = "${de}"\n  to = "${a}"`), de)
+    assert.ok(paginas.includes(a.slice(1)), a)
+    assert.ok(!paginas.some(f => f === de.slice(1) || f === `${de.slice(1)}/index.html`), de)
+    assert.deepEqual([...paginas, 'sitemap.xml'].filter(f => lee(f).includes(de)), [], de)
   }
+  assert.deepEqual(paginas.filter(f => /talent sprint|triage ia|npaworldwide|>Embedded</i.test(lee(f))), [])
+})
+
+test('estudios socioeconómicos: sin precio ni liga al pago en línea', () => {
+  assert.deepEqual(paginas.filter(f => /solicitar-estudio/.test(lee(f))), [])
+  assert.doesNotMatch(visible(lee('estudios-socioeconomicos-monterrey.html')), /\$\s?\d/)
+})
+
+test('reclutamiento Monterrey: búsqueda confidencial, cinco pasos y formulario en la misma página', () => {
+  const h = lee('reclutamiento-y-seleccion-monterrey.html')
+  assert.equal([...h.matchAll(/<li><h3>/g)].length, 5)
+  assert.match(h, /<h2>Búsqueda directa y confidencial<\/h2>/)
+  assert.match(h, /id="vacante"/); assert.doesNotMatch(h, /contacto-empresas/)
 })

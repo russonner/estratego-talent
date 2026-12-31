@@ -12,6 +12,15 @@
   "redirects": [
     { "source": "/unete/:slug", "destination": "/unete?ref=:slug", "permanent": false },
     { "source": "/talent-sprints", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
-    { "source": "/embedded-recruiting", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true }
+    { "source": "/embedded-recruiting", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
+    { "source": "/triage-ia", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
+    { "source": "/reportes-ejecutivos", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
+    { "source": "/red-global-npaworldwide", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
+    { "source": "/manufactura-automotriz-nl", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
+    { "source": "/headhunting-monterrey.html", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
+    { "source": "/agencia-de-empleo-monterrey.html", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
+    { "source": "/reclutamiento-de-personal-operativo-monterrey.html", "destination": "/reclutamiento-y-seleccion-monterrey.html", "permanent": true },
+    { "source": "/servicios-financieros-san-pedro", "destination": "/reclutamiento-en-san-pedro-garza-garcia.html", "permanent": true },
+    { "source": "/headhunting-san-pedro-garza-garcia.html", "destination": "/reclutamiento-en-san-pedro-garza-garcia.html", "permanent": true }
   ]
 }
