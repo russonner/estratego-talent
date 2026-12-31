@@ -16,6 +16,7 @@ Sitio web de Estratego Talent en `index.html`. Single-file HTML+CSS+JS.
 - Actualizar la sección "Historial de sesiones" del README.md al final de cada sesión
 - No pedir confirmación para el push en este proyecto
 - Todo el contenido del sitio en español, excepto la sección internacional que es bilingüe
+- Trato de **tú** en todo el sitio, a empresas y a candidatos; nunca de usted (regla de Alejandro, dic 2026)
 
 ---
 

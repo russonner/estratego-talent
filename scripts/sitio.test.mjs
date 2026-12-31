@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { garantia, NIVEL_PUESTO } from './sitio.mjs'
+import { garantia, NIVEL_PUESTO, DOMICILIO } from './sitio.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lee = f => readFileSync(join(RAIZ, f), 'utf8')
@@ -56,15 +56,22 @@ test('todas las páginas enlazan el aviso de privacidad', () => {
 })
 
 // Lo dirigido a empresas va de usted. Candidatos (únete, vacantes, calculadoras) y artículos quedan fuera.
-test('páginas de servicio: trato de usted', () => {
-  const aCandidato = /^(unete|vacantes|calculadoras|insights|sueldos|agencia-de-empleo)/
-  const tuteo = /(?<![\wáéíóúñ])([Tt]us?|[Tt]ú|[Tt]e|ti|contigo|[Cc]uéntanos|[Ee]scríbenos|[Nn]ecesitas|[Tt]ienes|[Qq]uieres|[Bb]uscas|[Pp]uedes|Solicita|Conoce|Verifica|Evalúa|Encuentra|Consulta|Compite)(?![\wáéíóúñ])/
+test('todo el sitio tutea: nadie recibe trato de usted', () => {
+  const usted = /(?<![\wáéíóúñ])([Uu]sted(es)?|[Cc]uéntenos|[Ee]scríbanos|[Cc]ontáctenos|[Ll]lámenos|[Dd]íganos|[Rr]egístrese|[Ss]olicite|[Ii]ngrese|[Cc]onsulte|[Ss]eleccione|[Ee]scriba|[Rr]evise|[Cc]otice|[Pp]ruebe|[Vv]erifique|[Ee]valúe|[Ee]ncuentre|Compita|Conozca|No (llene|necesita|encuentra)|(su|sus) (empresa(?! actual)|vacantes?|búsqueda|equipo de RH|Comité|cuenta|necesidades|solicitud|registro|correo|decisión|compañía|contrato)|[Ll]e (responde\w*|damos|ayudamos|enviamos|decimos|armamos|entregamos|devolvemos|asigna|atiende|respondamos))(?![\wáéíóúñ])/
   const mal = []
-  for (const f of paginas.filter(f => !aCandidato.test(f))) {
-    let t = lee(f); if (f === 'index.html') t = t.replace(/<!-- TALENTO PROFESIONAL[\s\S]*?<\/section>/, '')
-    const m = visible(t).match(tuteo); if (m) mal.push(`${f}: …${visible(t).slice(Math.max(0, m.index - 30), m.index + 40)}…`)
+  for (const f of [...paginas, 'assets/vacante.js', 'assets/guia.js', 'contenido/guia-salarial.json']) {
+    const t = f.endsWith('.html') ? visible(lee(f)) + (lee(f).match(/content="[^"]*"|data-ok="[^"]*"/g) || []).join(' ') : lee(f)
+    const m = t.match(usted); if (m) mal.push(`${f}: …${t.slice(Math.max(0, m.index - 30), m.index + 40)}…`)
   }
   assert.deepEqual(mal, [])
+})
+
+test('portada sin repeticiones: un solo bloque de portal, sin panel interno, una sola explicación de la garantía', () => {
+  const h = lee('index.html'), v = visible(h), veces = x => v.split(x).length - 1
+  assert.ok(!/Panel de administración|equipo interno/i.test(v), 'panel interno visible')
+  assert.equal(veces('también es nuestro cliente'), 1)
+  assert.equal(veces('Dirección y C-suite'), 0)
+  for (const id of ['portal', 'garantia', 'nosotros', 'contacto', 'metodologia', 'servicios', 'insights', 'benchmark', 'talento', 'vacante']) assert.equal(h.split(`id="${id}"`).length, 2, id)
 })
 
 test('prueba social y equipo: sin material no hay sección; con material, escapa el texto', async () => {
@@ -76,4 +83,26 @@ test('prueba social y equipo: sin material no hay sección; con material, escapa
   assert.doesNotMatch(equipo([{ nombre: 'A', puesto: 'B', trayectoria: 'C', linkedin: 'javascript:alert(1)' }]), /javascript:/)
   assert.equal(rellena('<!-- X -->viejo<!-- /X -->', 'X', 'n'), '<!-- X -->n<!-- /X -->')
   assert.throws(() => rellena('nada', 'X', ''))
+})
+
+test('guía salarial: registro previo, con imagen para compartir y sin descarga', () => {
+  const h = lee('guia-salarial/index.html'), t = JSON.parse(lee('contenido/guia-salarial.json')), v = visible(h)
+  for (const x of [t.titulo, t.bajada, t.boton, ...t.incluye]) assert.ok(v.includes(x), x)
+  assert.ok(h.includes(`data-ok="${t.confirmacion}"`))
+  assert.match(h, /og:image" content="https:\/\/estratego\.com\.mx\/guia-salarial\/guia-salarial-og-1200x630\.png"/)
+  assert.match(h, /twitter:card" content="summary_large_image"/)
+  for (const c of ['nombre', 'empresa', 'correo', 'privacidad']) assert.ok(h.includes(`name="${c}"`), c)
+  assert.doesNotMatch(h, /href="[^"]*\.pdf"|\sdownload[\s=>]/)
+  assert.ok(lee('sitemap.xml').includes('<loc>https://estratego.com.mx/guia-salarial/</loc>'))
+})
+
+test('headhunting Monterrey: propuesta, cinco pasos, tiempos y garantía de 12 meses', () => {
+  const h = lee('headhunting-monterrey.html')
+  assert.equal([...h.matchAll(/<li><h3>/g)].length, 5)
+  for (const x of ['Búsqueda directa, confidencial y desde cero', 'Tiempos de una búsqueda directiva', 'Garantía de reposición de 12 meses']) assert.ok(h.includes(`<h2>${x}</h2>`), x)
+  assert.ok(h.indexOf('Garantía de reposición de 12 meses</h2>') < h.indexOf('id="vacante"'))
+})
+
+test('domicilio: el mismo en portada, servicios y páginas por puesto', () => {
+  for (const f of ['index.html', 'headhunting-monterrey.html', 'guia-salarial/index.html', 'reclutamiento/director-general-en-monterrey.html']) assert.ok(visible(lee(f)).includes(DOMICILIO), f)
 })
