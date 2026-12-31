@@ -79,6 +79,11 @@ test('portada sin repeticiones: un solo bloque de portal, sin panel interno', ()
   for (const id of ['hero', 'portal', 'nosotros', 'contacto', 'metodologia', 'servicios', 'insights', 'benchmark', 'talento', 'vacante']) assert.equal(h.split(`id="${id}"`).length, 2, id)
 })
 
+test('equipo: las semblanzas no llevan fechas ni años (regla de Alejandro)', () => {
+  const textos = JSON.parse(lee('contenido/equipo.json')).flatMap(p => [p.puesto, p.semblanza, ...p.camino.flatMap(c => [c.lugar, c.papel])])
+  assert.deepEqual(textos.filter(t => /\b(19|20)\d\d\b|\baños?\b|\bdécadas?\b/i.test(t)), [])
+})
+
 test('prueba social y equipo: sin material no hay sección; con material, escapa el texto', async () => {
   const { pruebaSocial, equipo, rellena } = await import('./portada.mjs')
   assert.equal(pruebaSocial({ logos: [], testimonios: [], casos: [] }), ''); assert.equal(equipo([]), '')
