@@ -90,9 +90,12 @@ Configurados en `.claude/launch.json`:
 - `assets/equipo/{monica,alejandro,susana}.webp`, 1024 × 1280. Originales en el Drive de Estratego, carpeta «Equipo — Sitio web».
 - Se retiró de `assets/vacante.css` la regla vieja que recortaba en óvalo las fotos de `.eq`; una prueba lo vigila.
 
-### 31 dic 2026 — Contacto de empresas del portal y seis posts por aprobar
+### 31 dic 2026 — Foto nueva de Alejandro en Equipo
+- `assets/equipo/alejandro.webp`: foto real entregada por Muse y aprobada por Alejandro. Las demás fotos y los textos no cambian.
+
+### 31 dic 2026 — Contacto de empresas del portal y seis posts aprobados
 - **Portal** (`estratego-app`, PR 31): `/contacto-empresas` con el diseño y el formulario del sitio, teléfono real, sin cifras sin respaldo ni «PyME».
-- **Seis posts por aprobar:** `marca/posts/enero-2027/`. Cada JSON lleva la imagen, los textos de las tres redes y el texto alternativo; una prueba revisa extensión, hashtags y reglas de voz. **Nada se publica sin aprobación de Alejandro.**
+- **Seis posts aprobados por Alejandro, sin publicar:** `marca/posts/enero-2027/`. Cada JSON lleva la imagen, los textos de las tres redes y el texto alternativo; una prueba revisa extensión, hashtags y reglas de voz. **Nada se publica sin aprobación de Alejandro.**
 
 ### 31 dic 2026 — Guía de marca y láminas para redes (pedido de Alejandro)
 - **Guía:** `marca/GUIA.md` (para cualquier IA), `marca/tokens.json` (valores) y https://www.estratego.com.mx/marca (visual, sin indexar).
