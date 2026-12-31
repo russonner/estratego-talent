@@ -81,6 +81,10 @@ Configurados en `.claude/launch.json`:
 
 ## Historial de sesiones
 
+### 31 dic 2026 — Semblanzas sin fechas ni años (regla de Alejandro)
+- `contenido/equipo.json`: se quitaron años y duraciones de las tres semblanzas y de su trayectoria. Una prueba lo impide en adelante.
+- La semblanza de Alejandro con su CV está aprobada y **se publica junto con las de Mónica y Susana**, cuando estén sus CV.
+
 ### 31 dic 2026 — Fotos del equipo (aprobadas por Alejandro)
 - `assets/equipo/{monica,alejandro,susana}.webp`, 1024 × 1280. Originales en el Drive de Estratego, carpeta «Equipo — Sitio web».
 - Se retiró de `assets/vacante.css` la regla vieja que recortaba en óvalo las fotos de `.eq`; una prueba lo vigila.
@@ -102,7 +106,7 @@ Configurados en `.claude/launch.json`:
 - **Imagen al compartir:** `og-estratego.png`.
 - **Formularios blindados:** si no llega `config.js` se vuelve a pedir al enviar; si no llega el script, se ofrece WhatsApp o correo y los datos no pasan a la dirección web.
 - **Garantía (decisión de Alejandro):** 3 a 6 meses según la posición. Fuera de la portada: 11 de 11 firmas revisadas no la mencionan en la suya. Queda en preguntas frecuentes de servicios.
-- **Equipo:** se edita en `contenido/equipo.json` (nombre, puesto, semblanza, camino, foto, linkedin). Sin foto se ve una pieza del símbolo; con foto vertical 4:5, la foto.
+- **Equipo:** se edita en `contenido/equipo.json` (nombre, puesto, semblanza, camino, foto, linkedin), **sin fechas ni años**. Sin foto se ve una pieza del símbolo; con foto vertical 4:5, la foto.
 - **Sin nombres de clientes ni testimonios** (decisión de Alejandro).
 - **Fotos del equipo:** publicadas (ver la entrada de fotos).
 - **Fundación: 2012** (dato de Alejandro). Se retiró «más de 20 años» como antigüedad de la firma.

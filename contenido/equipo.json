@@ -2,7 +2,7 @@
   {
     "nombre": "Mónica Rodríguez",
     "puesto": "Managing Director y directora de Talento",
-    "semblanza": "Dirige Estratego y su área de Talento. Suma más de 20 años encontrando y eligiendo a las personas que hacen crecer a una empresa.",
+    "semblanza": "Dirige Estratego y su área de Talento. Se ha dedicado a encontrar y elegir a las personas que hacen crecer a una empresa.",
     "camino": [
       {
         "lugar": "Deloitte",
@@ -14,7 +14,7 @@
       },
       {
         "lugar": "Estratego",
-        "papel": "Managing Director, desde 2012"
+        "papel": "Managing Director"
       }
     ],
     "foto": "/assets/equipo/monica.webp",
@@ -27,7 +27,7 @@
     "camino": [
       {
         "lugar": "CEMEX",
-        "papel": "Desarrollo Comercial, 10 años"
+        "papel": "Desarrollo Comercial"
       },
       {
         "lugar": "IPADE Business School",
@@ -35,7 +35,7 @@
       },
       {
         "lugar": "Estratego",
-        "papel": "Cofundador en 2012, hoy socio y consejero"
+        "papel": "Cofundador, hoy socio y consejero"
       }
     ],
     "foto": "/assets/equipo/alejandro.webp",
@@ -56,7 +56,7 @@
       },
       {
         "lugar": "Estratego",
-        "papel": "Reclutamiento Directivo, desde 2019"
+        "papel": "Reclutamiento Directivo"
       }
     ],
     "foto": "/assets/equipo/susana.webp",
