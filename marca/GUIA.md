@@ -119,6 +119,8 @@ Sin emojis. La imagen da la idea; el texto la desarrolla y no la repite. Cada im
 
 **IA con acceso al repositorio:** crear un JSON como los de `marca/posts/` y correr `node marca/generar.mjs marca/posts/mi-post.json salida`. Requiere Playwright con Chromium. Si el texto rompe una regla o no cabe, el generador se detiene y dice por qué. **No se cambia la regla para que pase: se corrige el texto.**
 
+Cada JSON puede llevar también `textos` con `linkedin`, `instagram`, `facebook` y `alt`. Ejemplos completos en `marca/posts/enero-2027/`.
+
 **IA sin acceso al repositorio:** pegar esto al inicio de la conversación:
 
 > Diseña para Estratego Talent, consultoría mexicana de búsqueda ejecutiva para dueños y altos directivos. Fondo liso marino #0F2540, azul #1B3A5C o crema #FAF8F6. Sin degradados, sombras, íconos, fotos de banco ni recuadros. Única ilustración: su símbolo en grande, cortado por el borde derecho o inferior: hexágono #1B3A5C, cuadro #16314F y un aro delgado salmón #E8B4A0. Títulos en Plus Jakarta Sans 600, texto en Inter, todo alineado a la izquierda. Salmón solo como acento. Una idea por imagen, de tú, sin emojis, sin exclamaciones, sin cifras sin fuente. Logo arriba a la izquierda y estratego.com.mx abajo. Post de 1080 × 1350 con 96 px de margen. Referencia: https://www.estratego.com.mx/marca

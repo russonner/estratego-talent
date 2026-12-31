@@ -1,0 +1,42 @@
+{
+ "nombre": "4-contraoferta",
+ "formatos": [
+  "post"
+ ],
+ "laminas": [
+  {
+   "tipo": "frase",
+   "apoyo": "Cuando ya elegiste",
+   "titulo": "La contraoferta se previene desde la primera entrevista."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Antes de hacer la oferta",
+   "puntos": [
+    {
+     "titulo": "Pregunta por qué se iría",
+     "texto": "Si solo busca más sueldo, otra cifra lo va a retener."
+    },
+    {
+     "titulo": "Habla del tema a tiempo",
+     "texto": "Pregúntale qué hará si su empresa le pide quedarse."
+    },
+    {
+     "titulo": "Ofrece más que sueldo",
+     "texto": "Responde a sus motivos: el proyecto, el puesto, lo que va a decidir."
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Hablemos en privado.",
+   "texto": "Te acompañamos también en la oferta."
+  }
+ ],
+ "textos": {
+  "linkedin": "Ya elegiste. Hiciste la oferta, la aceptó y pusieron fecha. Dos días después te llama: su empresa le igualó el sueldo y se queda.\n\nParece mala suerte, pero la señal suele estar desde la primera entrevista, en una pregunta que no se hizo: ¿por qué te irías?\n\nSi la respuesta es solo dinero, cualquier cifra lo puede retener. Si habla del proyecto, de lo que hoy no le dejan decidir o de un puesto que ya le quedó chico, tienes con qué hacer una oferta que su empresa no puede copiar en una tarde.\n\nTambién sirve hablar de la contraoferta antes de que llegue. Pregúntale con calma qué haría si le piden quedarse. Quien ya lo pensó decide con más claridad.\n\nY cuando hagas la oferta, empieza por esos motivos y deja el sueldo al final.\n\n¿Te ha tocado perder a un finalista en la última semana? ¿Qué harías distinto?\n\n#Contraoferta #BúsquedaEjecutiva #AltaDirección",
+  "instagram": "Aceptó tu oferta y dos días después se queda donde estaba.\n\nCasi siempre hubo una señal en la primera entrevista. Pregunta por qué se iría, habla de la contraoferta antes de que llegue y arma tu propuesta con sus motivos, no solo con el sueldo.\n\nGuárdalo para tu próxima oferta.\n\n#Contraoferta #BúsquedaEjecutiva #AltaDirección",
+  "facebook": "Pocas cosas frustran tanto como perder a tu finalista cuando ya había dicho que sí.\n\nLa contraoferta se trabaja desde la primera conversación: por qué se iría, qué haría si le piden quedarse y qué encuentra contigo que hoy no tiene.\n\n¿Te ha pasado? Cuéntanos cómo lo resolviste.\n\n#Contraoferta #AltaDirección",
+  "alt": "Carrusel de tres láminas sobre la contraoferta: pregunta por qué se iría, habla del tema a tiempo y ofrece más que sueldo."
+ }
+}

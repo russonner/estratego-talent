@@ -202,8 +202,25 @@ test('marca: la guía, los valores y el motor de posts dicen lo mismo, y las reg
   for (const t of Object.keys(TIPOS)) { assert.ok(guia.includes('| `' + t + '` |'), t); assert.ok(existsSync(join(RAIZ, `marca/ejemplos/${t}.png`)), t) }
   assert.match(pag, /noindex/); assert.ok(!lee('sitemap.xml').includes('/marca'))
   assert.ok(lee('CLAUDE.md').includes('marca/GUIA.md') && lee('AGENTS.md').includes('marca/GUIA.md'))
-  for (const f of readdirSync(join(RAIZ, 'marca/posts'))) { const s = JSON.parse(lee('marca/posts/' + f)); for (const q of s.formatos) for (const l of s.laminas) assert.deepEqual(revisar(l, q), [], f) }
+  for (const f of readdirSync(join(RAIZ, 'marca/posts')).filter(a => a.endsWith('.json'))) { const s = JSON.parse(lee('marca/posts/' + f)); for (const q of s.formatos) for (const l of s.laminas) assert.deepEqual(revisar(l, q), [], f) }
   const mal = [{ tipo: 'frase' }, { tipo: 'otra', titulo: 'Hola' }, { tipo: 'dato', dato: '90%', titulo: 'Permanece' }, { tipo: 'frase', titulo: 'Crece 40% con nosotros' }, { tipo: 'frase', titulo: '¡Contrata ya!' }, { tipo: 'frase', titulo: 'Elegir bien 🚀' }, { tipo: 'frase', titulo: 'Contáctenos hoy' }, { tipo: 'frase', titulo: 'Buscamos gerencias' }, { tipo: 'lista', titulo: 'Uno', puntos: ['a'] }, { tipo: 'persona', titulo: 'Sin foto' }, { tipo: 'frase', titulo: 'a'.repeat(81) }]
   for (const p of mal) assert.ok(revisar(p).length > 0, JSON.stringify(p))
   assert.deepEqual(revisar({ tipo: 'frase', titulo: 'Direcciones funcionales y alta gerencia' }), [])
+})
+
+test('los textos de cada post cumplen la guía en las tres redes', async () => {
+  const { revisar } = await import('../marca/post.js')
+  const dir = new URL('../marca/posts/enero-2027/', import.meta.url), REGLA = { linkedin: [120, 200, 3], instagram: [40, 90, 5], facebook: [40, 90, 2] }
+  for (const a of readdirSync(dir)) {
+    const p = JSON.parse(readFileSync(new URL(a, dir), 'utf8'))
+    assert.ok(p.textos.alt.length > 40 && p.textos.alt.length < 250, `${a}: texto alternativo`)
+    for (const l of p.laminas) for (const f of p.formatos) assert.deepEqual(revisar(l, f), [], a)
+    for (const [red, [min, max, tags]] of Object.entries(REGLA)) {
+      const v = p.textos[red], cuerpo = v.replace(/#\S+/g, '').trim(), n = cuerpo.split(/\s+/).length
+      assert.ok(n >= min && n <= max, `${a} ${red}: ${n} palabras, van de ${min} a ${max}`)
+      assert.ok(v.match(/#\S+/g).length <= tags, `${a} ${red}: hashtags de más`)
+      assert.deepEqual(revisar({ tipo: 'frase', titulo: 'x', apoyo: cuerpo }).filter(m => !/caracteres/.test(m)), [], `${a} ${red}`)
+      assert.doesNotMatch(v, /—|garant[ií]a/i, `${a} ${red}`)
+    }
+  }
 })

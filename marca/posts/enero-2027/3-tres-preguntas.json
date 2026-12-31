@@ -1,0 +1,33 @@
+{
+ "nombre": "3-tres-preguntas",
+ "formatos": [
+  "post",
+  "historia"
+ ],
+ "laminas": [
+  {
+   "tipo": "lista",
+   "titulo": "Tres preguntas para entrevistar a quien va a dirigir",
+   "puntos": [
+    {
+     "titulo": "¿Qué decisión difícil tomaste este año?",
+     "texto": "Pide el caso completo, con lo que estaba en juego."
+    },
+    {
+     "titulo": "¿Qué hiciste tú y qué hizo tu equipo?",
+     "texto": "Aquí se ve cómo dirige y cómo reparte el mérito."
+    },
+    {
+     "titulo": "¿Qué harías distinto hoy?",
+     "texto": "Escucha si aprendió algo o si solo se justifica."
+    }
+   ]
+  }
+ ],
+ "textos": {
+  "linkedin": "En una entrevista directiva casi todo suena bien. Quien llega a ese nivel sabe presentarse, y una hora de buena conversación convence a cualquiera.\n\nAyuda más pedir hechos. Tres preguntas que funcionan con cualquier puesto de dirección:\n\n¿Qué decisión difícil tomaste este año? Pide el caso completo: qué sabía en ese momento, qué opciones tenía y qué estaba en juego.\n\n¿Qué hiciste tú y qué hizo tu equipo? La respuesta muestra cómo delega y cómo reparte el mérito.\n\n¿Qué harías distinto hoy? Quien aprendió da un ejemplo concreto. Quien no, se justifica.\n\nUn consejo práctico: haz las mismas tres preguntas a todos los finalistas y anota las respuestas antes de comentarlas con alguien más. Así comparas lo que dijeron y no la impresión que te dejaron.\n\n¿Qué pregunta nunca falta cuando entrevistas a alguien para dirigir?\n\n#Entrevistas #AltaDirección #BúsquedaEjecutiva",
+  "instagram": "Una hora de buena conversación convence a cualquiera.\n\nPor eso pide hechos: una decisión difícil, qué hizo esa persona y qué hizo su equipo, y qué cambiaría hoy. Haz las mismas preguntas a todos tus finalistas y anota las respuestas antes de comentarlas.\n\nGuárdalo para tu próxima entrevista.\n\n#Entrevistas #AltaDirección #BúsquedaEjecutiva #Liderazgo",
+  "facebook": "Si esta semana entrevistas a alguien para dirigir un área, lleva estas tres preguntas. Sirven para cualquier puesto de dirección, porque piden hechos y no opiniones.\n\nHaz las mismas a todos los finalistas y anota lo que contestan. Comparar se vuelve mucho más fácil.\n\n¿Qué otra pregunta agregarías tú?\n\n#Entrevistas #AltaDirección",
+  "alt": "Lista con tres preguntas para entrevistar a quien va a dirigir: qué decisión difícil tomó, qué hizo su equipo y qué haría distinto."
+ }
+}
