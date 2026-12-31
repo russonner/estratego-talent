@@ -81,6 +81,11 @@ Configurados en `.claude/launch.json`:
 
 ## Historial de sesiones
 
+### 31 dic 2026 — Guía de marca y láminas para redes (pedido de Alejandro)
+- **Guía:** `marca/GUIA.md` (para cualquier IA), `marca/tokens.json` (valores) y https://www.estratego.com.mx/marca (visual, sin indexar).
+- **Posts:** `marca/post.js` dibuja seis láminas en tres formatos; lo usan la página y `marca/generar.mjs`. Rechaza emojis, exclamaciones, trato de usted, cifras sin fuente y personas sin foto. Los carruseles salen también en PDF para LinkedIn.
+- **Prueba automática:** guía, valores y motor deben coincidir. `CLAUDE.md` y `AGENTS.md` mandan leer la guía.
+
 ### 31 dic 2026 — Rediseño de portada y base visual común (opción A, aprobada por Alejandro)
 - **Portada nueva:** «Elegir bien a quien dirige.» (frase elegida por Alejandro) y «Búsqueda ejecutiva de alta dirección». Un botón, los tres niveles que busca la firma (C-Level, direcciones funcionales y alta gerencia, alta especialidad; nunca «gerencias» a secas), servicios y proceso en listas, y formulario al final.
 - **Base común** (`scripts/sitio.mjs`: `BASE_CSS`, `nav`, `FUENTES`): mismo menú, tipografía, botones y WhatsApp discreto en todas las páginas.

@@ -1,0 +1,2 @@
+{ "nombre": "persona", "formatos": ["post", "historia"], "laminas": [
+  { "tipo": "persona", "muestra": true, "titulo": "Mónica Rodríguez", "puesto": "Managing Director y directora de Talento", "texto": "Suma más de 20 años encontrando y eligiendo a las personas que hacen crecer a una empresa." } ] }
