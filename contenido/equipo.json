@@ -23,19 +23,19 @@
   {
     "nombre": "Alejandro Martínez",
     "puesto": "Socio y consejero",
-    "semblanza": "Cofundó Estratego y participa en sus decisiones como socio y consejero. En CEMEX encabezó Desarrollo Comercial y Financiamiento. Como Director Regional Norte del IPADE, trabaja con directores y empresarios de toda la región para impulsar los programas de Alta Dirección de Empresa.",
+    "semblanza": "Cofundador, socio y consejero de Estratego. En CEMEX México formó parte de la Vicepresidencia Comercial, donde lideró la estructura de valor del canal de distribución. Hoy, como Director Regional del IPADE, trabaja con directores y empresarios de toda la región para impulsar los programas de Alta Dirección de Empresa.",
     "camino": [
-      {
-        "lugar": "Estratego",
-        "papel": "Cofundador, socio y consejero"
-      },
       {
         "lugar": "CEMEX",
         "papel": "Desarrollo Comercial"
       },
       {
+        "lugar": "Estratego",
+        "papel": "Cofundador"
+      },
+      {
         "lugar": "IPADE Business School",
-        "papel": "Director Regional Norte"
+        "papel": "Director Regional"
       }
     ],
     "foto": "/assets/equipo/alejandro.webp",

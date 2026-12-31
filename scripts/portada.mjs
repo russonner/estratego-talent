@@ -48,7 +48,7 @@ export function equipo(personas) {
       <h3>${esc(x.nombre)}</h3>
       <p class="eq-p">${esc(x.puesto)}</p>
       <p>${esc(x.semblanza)}</p>
-      <ol aria-label="Trayectoria">${lista(x.camino).map(c => `<li><strong>${esc(c.lugar)}</strong><span>${esc(c.papel)}</span></li>`).join('')}</ol>${enlace(x.linkedin) ? `
+      <ol aria-label="Trayectoria">${lista(x.camino).map(c => `<li${c.lugar === 'Estratego' ? ' class="et"' : ''}><strong>${esc(c.lugar)}</strong><span>${esc(c.papel)}</span></li>`).join('')}</ol>${enlace(x.linkedin) ? `
       <a class="ln" href="${enlace(x.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn de ${esc(x.nombre)}">LinkedIn</a>` : ''}
     </li>`).join('')}
   </ul>
