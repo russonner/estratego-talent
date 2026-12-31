@@ -367,7 +367,7 @@ footer a{color:#fff;text-decoration:none}
         <li><a class="ln" href="mailto:contacto@estratego.com.mx?subject=U.S. Inquiry - Estratego Talent" lang="en">Contact us in English</a></li>
       </ul>
     </div>
-    <!-- FORM-VACANTE --><form class="fv" data-pagina="portada" novalidate>
+    <!-- FORM-VACANTE --><form class="fv" data-pagina="portada" novalidate method="post" onsubmit="event.preventDefault();var a=this.querySelector('.fv-e');a.hidden=false;a.innerHTML='No pudimos enviar tus datos. Escríbenos por &lt;a href=&quot;https://wa.me/5218183663346&quot;&gt;WhatsApp&lt;/a&gt; o a &lt;a href=&quot;mailto:contacto@estratego.com.mx&quot;&gt;contacto@estratego.com.mx&lt;/a&gt;.'">
   <div class="fv-g">
     <label>Empresa<input name="empresa" autocomplete="organization" maxlength="160" required></label>
     <label>Nombre<input name="nombre" autocomplete="name" maxlength="160" required></label>

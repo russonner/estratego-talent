@@ -129,7 +129,7 @@ footer a{display:inline-block;padding:3px 0}
 
     <h2 id="vacante" style="scroll-margin-top:80px">Cuéntanos a quién buscas</h2>
     <p>Un consultor te responde en menos de 24 horas. Lo que nos cuentes se queda entre nosotros.</p>
-    <form class="fv" data-pagina="reclutamiento-y-seleccion-monterrey" novalidate>
+    <form class="fv" data-pagina="reclutamiento-y-seleccion-monterrey" novalidate method="post" onsubmit="event.preventDefault();var a=this.querySelector('.fv-e');a.hidden=false;a.innerHTML='No pudimos enviar tus datos. Escríbenos por &lt;a href=&quot;https://wa.me/5218183663346&quot;&gt;WhatsApp&lt;/a&gt; o a &lt;a href=&quot;mailto:contacto@estratego.com.mx&quot;&gt;contacto@estratego.com.mx&lt;/a&gt;.'">
   <div class="fv-g">
     <label>Empresa<input name="empresa" autocomplete="organization" maxlength="160" required></label>
     <label>Nombre<input name="nombre" autocomplete="name" maxlength="160" required></label>

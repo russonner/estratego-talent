@@ -2,9 +2,19 @@
 (function () {
   const f = document.querySelector('form[data-guia]')
   if (!f) return
+  f.onsubmit = null // ya no hace falta el respaldo de la página
   const c = f.elements, aviso = f.querySelector('.fv-e'), boton = f.querySelector('button'), texto = boton.textContent
   const v = k => c[k].value.trim()
   const error = (html, campo) => { aviso.innerHTML = html; aviso.hidden = false; if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus() } }
+
+  // Si config.js no llegó con la página, se pide otra vez al enviar.
+  const conexion = async () => {
+    if (!window.ESTRATEGO) await new Promise(r => {
+      const s = document.createElement('script')
+      s.src = `/assets/config.js?r=${Date.now()}`; s.onload = s.onerror = r; document.head.append(s)
+    })
+    return window.ESTRATEGO || {}
+  }
 
   const listo = () => {
     const ok = document.createElement('div'), p = document.createElement('p')
@@ -21,9 +31,9 @@
     if (!c.privacidad.checked) return error('Para enviar, acepta el aviso de privacidad.', c.privacidad)
     if (v('sitio')) return listo() // campo trampa: solo lo llenan los robots
 
-    const { url, key } = window.ESTRATEGO || {}
     boton.disabled = true; boton.textContent = 'Enviando…'
     try {
+      const { url, key } = await conexion()
       if (!url || !key) throw new Error('sin configuración')
       const r = await fetch(`${url}/rest/v1/rpc/submit_encuesta`, {
         method: 'POST',

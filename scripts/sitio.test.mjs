@@ -173,3 +173,10 @@ test('no se ofrece nada fuera de los seis servicios, y las imágenes de marca ex
   assert.deepEqual(paginas.filter(f => /outplacement|paquetes de salida|headhunting-(monterrey|san)/i.test(lee(f))), [])
   for (const f of ['logo.png', 'og-estratego.png']) assert.ok(readFileSync(join(RAIZ, f)).length > 5000, f)
 })
+
+test('formularios: si un archivo no llega, hay otra vía de contacto y los datos no van a la dirección web', () => {
+  const con = paginas.filter(f => lee(f).includes('<form class="fv"'))
+  assert.ok(con.length >= 3)
+  for (const f of con) assert.match(lee(f), /<form class="fv"[^>]*method="post" onsubmit="event\.preventDefault\(\)/, f)
+  for (const f of ['assets/vacante.js', 'assets/guia.js']) assert.match(lee(f), /await conexion\(\)/, f)
+})
