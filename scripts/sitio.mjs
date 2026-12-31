@@ -3,17 +3,8 @@
 export const PRIVACIDAD = 'https://portal.estratego.com.mx/aviso-de-privacidad'
 export const ARCO = 'https://portal.estratego.com.mx/arco'
 
-const GERENCIAL = new Set(['contralor'])
-export const NIVEL_PUESTO = slug =>
-  /^director-/.test(slug) ? 'direccion' : /^gerente-/.test(slug) || GERENCIAL.has(slug) ? 'gerencial' : 'especialista'
-
-/** Texto de la garantía de reposición. Única fuente: si cambian los meses, se cambia aquí. */
-export function garantia(nivel) {
-  if (nivel === 'direccion') return 'Sí. En posiciones de dirección y C-suite, la garantía de reposición es de 12 meses, sin costo adicional.'
-  if (nivel === 'gerencial') return 'Sí. En posiciones gerenciales, la garantía de reposición es de 6 meses, sin costo adicional.'
-  if (nivel === 'especialista') return 'Sí. La búsqueda incluye reposición sin costo adicional si la persona contratada no concluye su periodo de prueba.'
-  return 'Sí. La garantía de reposición es de 6 meses en posiciones gerenciales y de 12 meses en dirección y C-suite, sin costo adicional. En los demás niveles cubre el periodo de prueba.'
-}
+/** Garantía de reposición. Única fuente: si cambian los meses, se cambia aquí. */
+export const GARANTIA = 'Sí. La garantía de reposición es de 3 a 6 meses, según la posición. Si la persona contratada deja el puesto en ese plazo, repetimos la búsqueda sin costo adicional.'
 
 export const DOMICILIO = 'Plutarco Elías Calles 140, San Pedro Garza García, Nuevo León'
 

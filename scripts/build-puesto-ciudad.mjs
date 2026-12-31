@@ -13,7 +13,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { garantia, LEGAL, NIVEL_PUESTO, nav, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
+import { GARANTIA, LEGAL, nav, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, 'reclutamiento')
@@ -363,7 +363,7 @@ function renderLanding(puesto, ciudad) {
     },
     {
       q: '¿Ofrecen garantía de reposición?',
-      a: garantia(NIVEL_PUESTO(puesto.slug)),
+      a: GARANTIA,
     },
   ]
 
@@ -437,9 +437,6 @@ function renderLanding(puesto, ciudad) {
     <li><strong>Presentación de finalistas</strong> — terna ya validada con reporte completo de cada candidato.</li>
     <li><strong>Acompañamiento en oferta y cierre</strong> — manejo de contraoferta y onboarding inicial.</li>
   </ol>
-
-  <h2>Garantía y compromiso</h2>
-  <p>${esc(garantia(NIVEL_PUESTO(puesto.slug)).replace(/^Sí\. /, ''))}</p>
 
   <div class="card" style="background:#F4F1EC;border:none;margin:30px 0">
     <h3 style="margin:0 0 6px">¿Listo para buscar a tu próximo ${esc(puesto.nombre.toLowerCase())}?</h3>

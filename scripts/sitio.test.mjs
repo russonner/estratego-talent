@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { garantia, NIVEL_PUESTO, DOMICILIO } from './sitio.mjs'
+import { GARANTIA, DOMICILIO } from './sitio.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lee = f => readFileSync(join(RAIZ, f), 'utf8')
@@ -12,21 +12,23 @@ const visible = s => s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<
 const paginas = readdirSync(RAIZ, { recursive: true }).map(String)
   .filter(f => f.endsWith('.html') && !/node_modules|\.git\/|\.vercel/.test(f))
 
-test('garantía: 6 meses gerencial, 12 dirección; en lo demás no promete meses', () => {
-  assert.match(garantia('gerencial'), /6 meses/); assert.doesNotMatch(garantia('gerencial'), /12 meses/)
-  assert.match(garantia('direccion'), /12 meses/); assert.doesNotMatch(garantia('direccion'), /\b6 meses/)
-  assert.doesNotMatch(garantia('especialista'), /\d+ meses/)
-  assert.match(garantia(), /6 meses[\s\S]*12 meses/)
-  assert.equal(NIVEL_PUESTO('director-general'), 'direccion'); assert.equal(NIVEL_PUESTO('gerente-de-ventas'), 'gerencial')
-  assert.equal(NIVEL_PUESTO('analista-de-datos'), 'especialista')
-  assert.match(visible(lee('reclutamiento/director-general-en-monterrey.html')), /12 meses/)
+test('garantía: 3 a 6 meses según la posición, solo en páginas de servicio y nunca en la portada', () => {
+  assert.match(GARANTIA, /de 3 a 6 meses, según la posición/)
+  assert.doesNotMatch(lee('index.html'), /garant[ií]a/i)
+  for (const f of ['reclutamiento-y-seleccion-monterrey.html', 'reclutamiento-en-apodaca.html', 'reclutamiento/director-general-en-monterrey.html']) assert.ok(visible(lee(f)).includes(GARANTIA), f)
+  assert.deepEqual(paginas.filter(f => /garant[ií]a[^.<"]{0,80}\b12 meses|\b12 meses[^.<"]{0,60}(garant|direcci)/i.test(lee(f))), [])
 })
 
 test('portada: habla al dueño, solo cifras con respaldo y un camino claro al formulario', () => {
   const h = lee('index.html'), hero = h.slice(h.indexOf('id="hero"'), h.indexOf('</section>', h.indexOf('id="hero"')))
   assert.match(hero, /<h1>¿En manos de quién pones tu empresa\?<\/h1>/)
-  for (const c of ['20 años', '12 meses', 'href="#contacto"']) assert.ok(hero.includes(c), c)
+  for (const c of ['Desde 2012', 'href="#contacto"']) assert.ok(hero.includes(c), c)
   assert.doesNotMatch(h, /unsplash|mandos (medios|gerenciales)|soluciones de talento|vacante para ti/i)
+})
+
+test('antigüedad: la firma se fundó en 2012 y nadie dice más de 20 años', () => {
+  assert.match(lee('index.html'), /"foundingDate": "2012"/)
+  assert.deepEqual(paginas.filter(f => /más de 20 años|"2004"/i.test(lee(f))), [])
 })
 
 test('un solo discurso: nadie presume la base de 5,000 perfiles', () => {
@@ -64,11 +66,11 @@ test('todo el sitio tutea: nadie recibe trato de usted', () => {
   assert.deepEqual(mal, [])
 })
 
-test('portada sin repeticiones: un solo bloque de portal, sin panel interno, una sola explicación de la garantía', () => {
+test('portada sin repeticiones: un solo bloque de portal, sin panel interno', () => {
   const h = lee('index.html'), v = visible(h), veces = x => v.split(x).length - 1
   assert.ok(!/Panel de administración|equipo interno/i.test(v), 'panel interno visible')
   assert.equal(veces('Dirección y C-suite'), 0)
-  for (const id of ['hero', 'portal', 'garantia', 'nosotros', 'contacto', 'metodologia', 'servicios', 'insights', 'benchmark', 'talento', 'vacante']) assert.equal(h.split(`id="${id}"`).length, 2, id)
+  for (const id of ['hero', 'portal', 'nosotros', 'contacto', 'metodologia', 'servicios', 'insights', 'benchmark', 'talento', 'vacante']) assert.equal(h.split(`id="${id}"`).length, 2, id)
 })
 
 test('prueba social y equipo: sin material no hay sección; con material, escapa el texto', async () => {
@@ -77,7 +79,9 @@ test('prueba social y equipo: sin material no hay sección; con material, escapa
   assert.equal(pruebaSocial({ testimonios: [{ texto: 'Sin firma' }] }), '')
   const s = pruebaSocial({ testimonios: [{ texto: '<b>x</b>', puesto: 'Dirección' }] })
   assert.ok(s.includes('&lt;b&gt;x') && !s.includes('<b>x'))
-  assert.doesNotMatch(equipo([{ nombre: 'A', puesto: 'B', trayectoria: 'C', linkedin: 'javascript:alert(1)' }]), /javascript:/)
+  assert.doesNotMatch(equipo([{ nombre: 'A', puesto: 'B', trayectoria: 'C', foto: '/a.jpg', linkedin: 'javascript:alert(1)' }]), /javascript:/)
+  assert.equal(equipo([{ nombre: 'A', puesto: 'B', trayectoria: 'C' }]), '', 'sin foto no aparece')
+  assert.match(equipo([{ nombre: 'A', puesto: 'B', trayectoria: 'C', foto: '/a.jpg' }]), /Quién lleva tu búsqueda/)
   assert.equal(rellena('<!-- X -->viejo<!-- /X -->', 'X', 'n'), '<!-- X -->n<!-- /X -->')
   assert.throws(() => rellena('nada', 'X', ''))
 })
