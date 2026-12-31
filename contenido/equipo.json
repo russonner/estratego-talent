@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "nombre": "Mónica Rodríguez",
+    "puesto": "Managing Director y directora de Talento",
+    "semblanza": "Dirige Estratego y su área de Talento. Suma más de 20 años encontrando y eligiendo a las personas que hacen crecer a una empresa.",
+    "camino": [
+      {
+        "lugar": "Deloitte",
+        "papel": "Reclutamiento y selección"
+      },
+      {
+        "lugar": "Neoris",
+        "papel": "Reclutamiento y selección"
+      },
+      {
+        "lugar": "Estratego",
+        "papel": "Managing Director, desde 2012"
+      }
+    ],
+    "foto": "",
+    "linkedin": "https://www.linkedin.com/in/monicardzmora/"
+  },
+  {
+    "nombre": "Alejandro Martínez",
+    "puesto": "Socio y consejero",
+    "semblanza": "Participa en las decisiones de la firma y en la relación con sus clientes. En el IPADE trabaja con dueños y altos directivos, y conoce de cerca lo que se juegan al elegir a su equipo.",
+    "camino": [
+      {
+        "lugar": "CEMEX",
+        "papel": "Proyecto de financiamiento Construrama"
+      },
+      {
+        "lugar": "IPADE Business School",
+        "papel": "Director regional, hoy"
+      },
+      {
+        "lugar": "Estratego",
+        "papel": "Cofundador en 2012, hoy socio y consejero"
+      }
+    ],
+    "foto": "",
+    "linkedin": "https://www.linkedin.com/in/alejandro-martinez-654b2a24/"
+  },
+  {
+    "nombre": "Susana Alcántara",
+    "puesto": "Líder de Reclutamiento Directivo",
+    "semblanza": "Encabeza las búsquedas de dirección. Su formación en Psicología le ayuda a ver a la persona detrás del currículum: cómo decide, qué le mueve y en qué empresa puede dar resultados.",
+    "camino": [
+      {
+        "lugar": "UANL",
+        "papel": "Psicología"
+      },
+      {
+        "lugar": "Hospital militar",
+        "papel": "Psicología"
+      },
+      {
+        "lugar": "Estratego",
+        "papel": "Reclutamiento Directivo, desde 2019"
+      }
+    ],
+    "foto": "",
+    "linkedin": "https://www.linkedin.com/in/susana-alc%C3%A1ntara-le%C3%B3n-018814a2/"
+  }
+]

@@ -89,9 +89,9 @@ Configurados en `.claude/launch.json`:
 - **Imagen al compartir:** `og-estratego.png`.
 - **Formularios blindados:** si no llega `config.js` se vuelve a pedir al enviar; si no llega el script, se ofrece WhatsApp o correo y los datos no pasan a la dirección web.
 - **Garantía (decisión de Alejandro):** 3 a 6 meses según la posición. Fuera de la portada: 11 de 11 firmas revisadas no la mencionan en la suya. Queda en preguntas frecuentes de servicios.
-- **Equipo:** sección lista en `contenido/equipo.json` (nombre, puesto, trayectoria, foto, linkedin); aparece sola al llenarse.
+- **Equipo:** se edita en `contenido/equipo.json` (nombre, puesto, semblanza, camino, foto, linkedin). Sin foto se ve una pieza del símbolo; con foto vertical 4:5, la foto.
 - **Sin nombres de clientes ni testimonios** (decisión de Alejandro).
-- **Pendiente de Alejandro:** foto y semblanza de las tres personas del equipo, y si suman más de 20 años de experiencia personal.
+- **Pendiente de Alejandro:** fotos verticales 4:5 de las tres personas del equipo (las semblanzas ya están aprobadas y publicadas).
 - **Fundación: 2012** (dato de Alejandro). Se retiró «más de 20 años» como antigüedad de la firma.
 
 ### 31 dic 2026 — Solo seis servicios (decisión de Alejandro)

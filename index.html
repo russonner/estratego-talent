@@ -147,12 +147,26 @@ h3{font-size:clamp(20px,1.7vw,24px);line-height:1.25;letter-spacing:-.012em;colo
 @media(max-width:700px){.ps li{grid-template-columns:44px 1fr;padding:24px 0}.ps li::before{font-size:26px}}
 
 /* Equipo */
-.eq-s{background:var(--nv-d);color:rgba(255,255,255,.86)}
-.eq-s h2,.eq-s h3{color:#fff}.eq-s p{color:rgba(255,255,255,.86)}
-.eq{list-style:none;margin-top:clamp(36px,4.5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px)}
-.eq img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:24px}
-.eq-s .eq-p{color:var(--tl-l);margin:6px 0 14px}
-@media(max-width:860px){.eq{grid-template-columns:1fr;gap:48px;max-width:460px}}
+.eq-s{background:var(--nv-d)}
+.eq-s h2,.eq-s h3{color:#fff}.eq-s p{color:rgba(255,255,255,.88)}.eq-s .lee{text-wrap:balance}
+.eq{list-style:none;margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,3.4vw,52px)}
+.eq>li{display:grid;grid-template-rows:subgrid;grid-row:span 6;align-content:start}
+.eq-f{overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--nv)}
+.eq-f>*{display:block;width:100%;height:100%;object-fit:cover}
+.eq h3{font-size:clamp(23px,2vw,30px);margin-top:28px}
+.eq-s .eq-p{color:var(--sal);font-weight:500;margin-top:6px}
+.eq>li>p:not(.eq-p){margin-top:18px}
+.eq ol{list-style:none;margin-top:30px}
+.eq ol li{position:relative;padding:0 0 22px 30px;line-height:1.45}
+.eq ol li::before{content:'';position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:50%;border:2px solid var(--tl-l);background:var(--nv-d);z-index:1}
+.eq ol li:not(:last-child)::after{content:'';position:absolute;left:5px;top:12px;height:100%;width:1px;background:var(--tl-l);opacity:.55}
+.eq ol li:last-child{padding-bottom:0}.eq ol li:last-child::before{background:var(--sal);border-color:var(--sal)}
+.eq strong{display:block;font-weight:600;color:#fff}.eq span{font-size:15px;color:var(--tl-l)}
+.eq .ln{margin-top:20px;justify-self:start}
+@media(max-width:860px){.eq{grid-template-columns:1fr;row-gap:72px}}
+@media(max-width:599px){.eq>li{display:block}.eq-f:has(svg){aspect-ratio:4/3}}
+@media(min-width:600px) and (max-width:860px){.eq>li{grid-template:repeat(4,auto) 1fr/240px 1fr;grid-row:auto;column-gap:36px}.eq-f{grid-row:1/6;align-self:start}.eq>li>:not(.eq-f){grid-column:2}.eq h3{margin-top:0}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.eq-f>*{animation:eq linear both;animation-timeline:view();animation-range:entry 0% cover 35%}@keyframes eq{from{transform:scale(.72);opacity:.3}to{transform:none;opacity:1}}}}
 
 /* Servicios */
 .sr{margin-top:clamp(36px,4.5vw,64px);list-style:none;border-bottom:1px solid var(--li)}
@@ -205,6 +219,7 @@ footer a{color:#fff;text-decoration:none}
   <button class="hb" id="hb" aria-label="Menú" aria-expanded="false" aria-controls="nl" onclick="toggleMenu()"><span></span><span></span></button>
   <div class="nl" id="nl">
     <a href="#metodologia" onclick="closeMenu()">Cómo buscamos</a>
+    <!-- NAV-EQUIPO --><a href="#equipo" onclick="closeMenu()">Equipo</a><!-- /NAV-EQUIPO -->
     <a href="#servicios" onclick="closeMenu()">Servicios</a>
     <a href="#benchmark" onclick="closeMenu()">Sueldos</a>
     <a href="#contacto" onclick="closeMenu()">Contacto</a>
@@ -258,7 +273,40 @@ footer a{color:#fff;text-decoration:none}
   </div>
 </section>
 
-<!-- EQUIPO --><!-- /EQUIPO -->
+<!-- EQUIPO -->
+<section class="eq-s" id="equipo">
+  <div class="dos">
+    <h2>Quién lleva tu búsqueda.</h2>
+    <p class="lee">Tres trayectorias distintas y un mismo criterio: elegir bien a quien va a dirigir.</p>
+  </div>
+  <ul class="eq">
+    <li>
+      <div class="eq-f"><svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="#E8B4A0" fill-rule="evenodd" d="M40 17 68 32V68L40 83 12 68V32ZM23 33V67H57V33Z"/></svg></div>
+      <h3>Mónica Rodríguez</h3>
+      <p class="eq-p">Managing Director y directora de Talento</p>
+      <p>Dirige Estratego y su área de Talento. Suma más de 20 años encontrando y eligiendo a las personas que hacen crecer a una empresa.</p>
+      <ol aria-label="Trayectoria"><li><strong>Deloitte</strong><span>Reclutamiento y selección</span></li><li><strong>Neoris</strong><span>Reclutamiento y selección</span></li><li><strong>Estratego</strong><span>Managing Director, desde 2012</span></li></ol>
+      <a class="ln" href="https://www.linkedin.com/in/monicardzmora/" target="_blank" rel="noopener" aria-label="LinkedIn de Mónica Rodríguez">LinkedIn</a>
+    </li>
+    <li>
+      <div class="eq-f"><svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="#7BA7B0" fill-rule="evenodd" d="M14 24H66V76H14ZM40 34A16 16 0 1 0 40 66 16 16 0 1 0 40 34Z"/></svg></div>
+      <h3>Alejandro Martínez</h3>
+      <p class="eq-p">Socio y consejero</p>
+      <p>Participa en las decisiones de la firma y en la relación con sus clientes. En el IPADE trabaja con dueños y altos directivos, y conoce de cerca lo que se juegan al elegir a su equipo.</p>
+      <ol aria-label="Trayectoria"><li><strong>CEMEX</strong><span>Proyecto de financiamiento Construrama</span></li><li><strong>IPADE Business School</strong><span>Director regional, hoy</span></li><li><strong>Estratego</strong><span>Cofundador en 2012, hoy socio y consejero</span></li></ol>
+      <a class="ln" href="https://www.linkedin.com/in/alejandro-martinez-654b2a24/" target="_blank" rel="noopener" aria-label="LinkedIn de Alejandro Martínez">LinkedIn</a>
+    </li>
+    <li>
+      <div class="eq-f"><svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="40" cy="50" r="24" fill="#FAF8F6"/></svg></div>
+      <h3>Susana Alcántara</h3>
+      <p class="eq-p">Líder de Reclutamiento Directivo</p>
+      <p>Encabeza las búsquedas de dirección. Su formación en Psicología le ayuda a ver a la persona detrás del currículum: cómo decide, qué le mueve y en qué empresa puede dar resultados.</p>
+      <ol aria-label="Trayectoria"><li><strong>UANL</strong><span>Psicología</span></li><li><strong>Hospital militar</strong><span>Psicología</span></li><li><strong>Estratego</strong><span>Reclutamiento Directivo, desde 2019</span></li></ol>
+      <a class="ln" href="https://www.linkedin.com/in/susana-alc%C3%A1ntara-le%C3%B3n-018814a2/" target="_blank" rel="noopener" aria-label="LinkedIn de Susana Alcántara">LinkedIn</a>
+    </li>
+  </ul>
+</section>
+<!-- /EQUIPO -->
 
 <!-- SERVICIOS -->
 <section id="servicios">
