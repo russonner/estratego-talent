@@ -25,14 +25,33 @@ export function pruebaSocial({ logos, testimonios, casos } = {}) {
 `
 }
 
-/** personas {nombre, puesto, trayectoria, foto, linkedin}. Sin foto o semblanza, la persona no aparece. */
+/** Las tres piezas del símbolo de la marca: el cuadro cabe en el hexágono y el círculo en el cuadro. */
+const PIEZAS = [
+  '<path fill="#E8B4A0" fill-rule="evenodd" d="M40 17 68 32V68L40 83 12 68V32ZM23 33V67H57V33Z"/>',
+  '<path fill="#7BA7B0" fill-rule="evenodd" d="M14 24H66V76H14ZM40 34A16 16 0 1 0 40 66 16 16 0 1 0 40 34Z"/>',
+  '<circle cx="40" cy="50" r="24" fill="#FAF8F6"/>']
+const pieza = i => `<svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${PIEZAS[i % 3]}</svg>`
+
+/** personas {nombre, puesto, semblanza, camino [{lugar, papel}], foto, linkedin}. Sin semblanza, la persona no aparece. */
 export function equipo(personas) {
-  const p = lista(personas).filter(x => x.nombre && x.puesto && x.trayectoria && x.foto)
+  const p = lista(personas).filter(x => x.nombre && x.puesto && x.semblanza)
   if (!p.length) return ''
   return `
 <section class="eq-s" id="equipo">
-  <h2>Quién lleva tu búsqueda.</h2>
-  <ul class="eq">${p.map(x => `<li><img src="${esc(x.foto)}" alt="${esc(x.nombre)}" loading="lazy" width="640" height="800"><h3>${esc(x.nombre)}</h3><p class="eq-p">${esc(x.puesto)}</p><p>${esc(x.trayectoria)}</p>${enlace(x.linkedin) ? `<a class="ln" href="${enlace(x.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn de ${esc(x.nombre)}">LinkedIn</a>` : ''}</li>`).join('')}</ul>
+  <div class="dos">
+    <h2>Quién lleva tu búsqueda.</h2>
+    <p class="lee">Tres trayectorias distintas y un mismo criterio: elegir bien a quien va a dirigir.</p>
+  </div>
+  <ul class="eq">${p.map((x, i) => `
+    <li>
+      <div class="eq-f">${x.foto ? `<img src="${esc(x.foto)}" alt="${esc(x.nombre)}" loading="lazy" width="640" height="800">` : pieza(i)}</div>
+      <h3>${esc(x.nombre)}</h3>
+      <p class="eq-p">${esc(x.puesto)}</p>
+      <p>${esc(x.semblanza)}</p>
+      <ol aria-label="Trayectoria">${lista(x.camino).map(c => `<li><strong>${esc(c.lugar)}</strong><span>${esc(c.papel)}</span></li>`).join('')}</ol>${enlace(x.linkedin) ? `
+      <a class="ln" href="${enlace(x.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn de ${esc(x.nombre)}">LinkedIn</a>` : ''}
+    </li>`).join('')}
+  </ul>
 </section>
 `
 }

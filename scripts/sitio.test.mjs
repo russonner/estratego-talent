@@ -28,7 +28,7 @@ test('portada: habla al dueño, solo cifras con respaldo y un camino claro al fo
 
 test('antigüedad: la firma se fundó en 2012 y nadie dice más de 20 años', () => {
   assert.match(lee('index.html'), /"foundingDate": "2012"/)
-  assert.deepEqual(paginas.filter(f => /más de 20 años|"2004"/i.test(lee(f))), [])
+  assert.deepEqual(paginas.filter(f => /más de 20 años|"2004"/i.test(lee(f).replace(/<!-- EQUIPO -->[^]*?<!-- \/EQUIPO -->/, ''))), [], 'salvo la experiencia personal en la semblanza')
 })
 
 test('un solo discurso: nadie presume la base de 5,000 perfiles', () => {
@@ -79,9 +79,10 @@ test('prueba social y equipo: sin material no hay sección; con material, escapa
   assert.equal(pruebaSocial({ testimonios: [{ texto: 'Sin firma' }] }), '')
   const s = pruebaSocial({ testimonios: [{ texto: '<b>x</b>', puesto: 'Dirección' }] })
   assert.ok(s.includes('&lt;b&gt;x') && !s.includes('<b>x'))
-  assert.doesNotMatch(equipo([{ nombre: 'A', puesto: 'B', trayectoria: 'C', foto: '/a.jpg', linkedin: 'javascript:alert(1)' }]), /javascript:/)
-  assert.equal(equipo([{ nombre: 'A', puesto: 'B', trayectoria: 'C' }]), '', 'sin foto no aparece')
-  assert.match(equipo([{ nombre: 'A', puesto: 'B', trayectoria: 'C', foto: '/a.jpg' }]), /Quién lleva tu búsqueda/)
+  assert.doesNotMatch(equipo([{ nombre: 'A', puesto: 'B', semblanza: '<i>C', linkedin: 'javascript:alert(1)' }]), /javascript:|<i>C/)
+  assert.equal(equipo([{ nombre: 'A', puesto: 'B' }]), '', 'sin semblanza no aparece')
+  assert.match(equipo([{ nombre: 'A', puesto: 'B', semblanza: 'C' }]), /class="eq-f"><svg/, 'sin foto se ve una pieza del símbolo')
+  assert.match(equipo([{ nombre: 'A', puesto: 'B', semblanza: 'C', foto: '/a.jpg' }]), /<img src="\/a\.jpg" alt="A"/)
   assert.equal(rellena('<!-- X -->viejo<!-- /X -->', 'X', 'n'), '<!-- X -->n<!-- /X -->')
   assert.throws(() => rellena('nada', 'X', ''))
 })
