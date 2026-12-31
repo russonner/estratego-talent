@@ -415,7 +415,7 @@ function renderLanding(puesto, ciudad) {
 <header class="hero"><div class="in">
   <span class="tag">Reclutamiento especializado · ${esc(ciudad.nombre)}</span>
   <h1>${esc(h1)}</h1>
-  <p>Encontramos al ${esc(puesto.nombre.toLowerCase())} que su empresa necesita en ${esc(ciudad.extendido)}, con un proceso de evaluación que va más allá del CV.</p>
+  <p>Encontramos al ${esc(puesto.nombre.toLowerCase())} que tu empresa necesita en ${esc(ciudad.extendido)}, con un proceso de evaluación que va más allá del CV.</p>
 </div></header>
 
 <div class="wrap">
@@ -433,7 +433,7 @@ function renderLanding(puesto, ciudad) {
       </tbody>
     </table>
   </div>
-  <p class="muted" style="font-size:13px">Rangos referenciales del mercado. Variaciones por industria, tamaño de empresa y nivel de responsabilidad. Consulte la <a href="${esc(puesto.sueldoGuia)}">guía completa de sueldos de ${esc(puesto.nombre)}</a>.</p>
+  <p class="muted" style="font-size:13px">Rangos referenciales del mercado. Variaciones por industria, tamaño de empresa y nivel de responsabilidad. Consulta la <a href="${esc(puesto.sueldoGuia)}">guía completa de sueldos de ${esc(puesto.nombre)}</a>.</p>
 
   <h2>Perfil ideal de ${puesto.nombre} en ${ciudad.nombre}</h2>
   <p>${esc(puesto.perfil)}</p>
@@ -456,11 +456,11 @@ function renderLanding(puesto, ciudad) {
   </ol>
 
   <h2>Garantía y compromiso</h2>
-  <p>${esc(garantia(NIVEL_PUESTO(puesto.slug)).replace(/^Sí\. /, ''))} Estamos comprometidos con su contratación, no solo con cerrarla.</p>
+  <p>${esc(garantia(NIVEL_PUESTO(puesto.slug)).replace(/^Sí\. /, ''))} Estamos comprometidos con tu contratación, no solo con cerrarla.</p>
 
   <div class="card" style="background:#F4F1EC;border:none;margin:30px 0">
-    <h3 style="margin:0 0 6px">¿Listo para buscar su próximo ${esc(puesto.nombre.toLowerCase())}?</h3>
-    <p style="margin:0 0 12px;color:#5C6B78">Solicite una propuesta sin costo. Le respondemos en menos de 24 horas con tiempos, costo y siguiente paso.</p>
+    <h3 style="margin:0 0 6px">¿Listo para buscar a tu próximo ${esc(puesto.nombre.toLowerCase())}?</h3>
+    <p style="margin:0 0 12px;color:#5C6B78">Solicita una propuesta sin costo. Te respondemos en menos de 24 horas con tiempos, costo y siguiente paso.</p>
     <a href="https://portal.estratego.com.mx/contacto-empresas" class="btn" onclick="gtag('event','cta_click',{event_category:'reclutamiento_landing',event_label:'${esc(puesto.slug)}_${esc(ciudad.slug)}'})">Solicitar propuesta</a>
   </div>
 
@@ -530,7 +530,7 @@ function renderHub() {
 <header class="hero"><div class="in">
   <span class="tag">Búsquedas especializadas</span>
   <h1>Reclutamiento por puesto y ciudad</h1>
-  <p>Encuentre el servicio de búsqueda exacto que su empresa necesita: filtrado por puesto y por ciudad del área metropolitana de Monterrey.</p>
+  <p>Encuentra el servicio de búsqueda exacto que tu empresa necesita: filtrado por puesto y por ciudad del área metropolitana de Monterrey.</p>
 </div></header>
 
 <div class="wrap">
@@ -543,8 +543,8 @@ function renderHub() {
   </div>`).join('\n')}
 
   <div class="card" style="background:#F4F1EC;border:none;margin-top:30px">
-    <h3 style="margin:0 0 6px">¿No encuentra el puesto que busca?</h3>
-    <p style="margin:0 0 12px;color:#5C6B78">Buscamos cualquier perfil especializado, gerencial o directivo en Nuevo León. Cuéntenos el puesto y le respondemos en menos de 24 horas.</p>
+    <h3 style="margin:0 0 6px">¿No encuentras el puesto que buscas?</h3>
+    <p style="margin:0 0 12px;color:#5C6B78">Buscamos cualquier perfil especializado, gerencial o directivo en Nuevo León. Cuéntanos el puesto y te respondemos en menos de 24 horas.</p>
     <a href="https://portal.estratego.com.mx/contacto-empresas" class="btn" onclick="gtag('event','cta_click',{event_category:'reclutamiento_landing',event_label:'hub_propuesta'})">Solicitar propuesta</a>
   </div>
 

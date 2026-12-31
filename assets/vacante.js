@@ -1,6 +1,6 @@
-// Formulario «Cuéntenos su vacante»: guarda el prospecto donde ya lo hace el portal y avisa al equipo.
+// Formulario «Cuéntanos tu vacante»: guarda el prospecto donde ya lo hace el portal y avisa al equipo.
 (function () {
-  const CONTACTO = 'Escríbanos por <a href="https://wa.me/5218183663346" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:contacto@estratego.com.mx">contacto@estratego.com.mx</a>.'
+  const CONTACTO = 'Escríbenos por <a href="https://wa.me/5218183663346" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:contacto@estratego.com.mx">contacto@estratego.com.mx</a>.'
   const evento = (n, p) => window.gtag && window.gtag('event', n, p)
 
   document.querySelectorAll('form.fv').forEach(f => {
@@ -20,21 +20,21 @@
       aviso.hidden = true
       f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'))
       const v = k => c[k].value.trim()
-      for (const [k, t] of [['empresa', 'Escriba el nombre de su empresa.'], ['nombre', 'Escriba su nombre.'], ['correo', 'Escriba su correo.'], ['telefono', 'Escriba su teléfono para poder contactarle.'], ['puesto', 'Escriba el puesto que necesita cubrir.']])
+      for (const [k, t] of [['empresa', 'Escribe el nombre de tu empresa.'], ['nombre', 'Escribe tu nombre.'], ['correo', 'Escribe tu correo.'], ['telefono', 'Escribe tu teléfono para poder contactarte.'], ['puesto', 'Escribe el puesto que necesitas cubrir.']])
         if (c[k].required && !v(k)) return error(t, c[k])
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo'))) return error('Revise su correo: parece incompleto.', c.correo)
-      if (!c.privacidad.checked) return error('Para enviar, acepte el aviso de privacidad.', c.privacidad)
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo'))) return error('Revisa tu correo: parece incompleto.', c.correo)
+      if (!c.privacidad.checked) return error('Para enviar, acepta el aviso de privacidad.', c.privacidad)
 
       const listo = () => {
         const ok = document.createElement('div')
         ok.className = 'fv-ok'; ok.tabIndex = -1; ok.setAttribute('role', 'status')
-        ok.innerHTML = '<h3>Recibimos su solicitud</h3><p>Un consultor le responde en menos de 24 horas.</p>'
+        ok.innerHTML = '<h3>Recibimos tu solicitud</h3><p>Un consultor te responde en menos de 24 horas.</p>'
         f.replaceWith(ok); ok.focus()
       }
       if (v('sitio')) return listo() // campo trampa: solo lo llenan los robots
 
       const { url, key } = window.ESTRATEGO || {}
-      const falla = () => error(`No pudimos enviar su solicitud. ${CONTACTO}`)
+      const falla = () => error(`No pudimos enviar tu solicitud. ${CONTACTO}`)
       if (!url || !key) return falla()
       const mensaje = [`Prefiere respuesta por: ${v('medio')}`, v('medio') === 'Llamada' && v('horario') && `Horario: ${v('horario')}`, `Página: ${f.dataset.pagina}`].filter(Boolean).join('. ')
       boton.disabled = true; boton.textContent = 'Enviando…'

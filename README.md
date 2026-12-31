@@ -80,6 +80,14 @@ Configurados en `.claude/launch.json`:
 - WhatsApp: https://wa.link/estratego
 
 ## Historial de sesiones
+
+### 31 dic 2026 — Fase 1, entregas de textos integradas
+- Portada, `/headhunting-monterrey.html` y nueva página `/guia-salarial/` (registro previo, sin descarga) con los textos de Muse.
+- Todo el sitio pasó de usted a **tú**; hay una prueba que lo vigila.
+- Portada recortada (1,100 → 830 palabras): un solo bloque de portal, garantía explicada una vez, metodología y nosotros en corto. Se quitó de la vista pública el acceso «Panel de administración».
+- Domicilio publicado: Plutarco Elías Calles 140, San Pedro Garza García, Nuevo León.
+- Registros de la guía: tabla `encuesta_inscripciones` (tipo `guia_2027`), visibles en `portal.estratego.com.mx/admin/encuestas`.
+- Pendiente: colonia y código postal, PDF de la guía, material de prueba social y equipo.
 ### Sesión 1 — 2026-05-17
 - Se migró la edición del sitio del artefacto a Claude Code
 - Se detectaron y configuraron dev servers en `.claude/launch.json`

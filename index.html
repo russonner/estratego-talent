@@ -58,7 +58,8 @@
   ],
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Monterrey",
+    "streetAddress": "Plutarco Elías Calles 140",
+    "addressLocality": "San Pedro Garza García",
     "addressRegion": "NL",
     "addressCountry": "MX"
   },
@@ -146,13 +147,10 @@ a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .cs-i{justify-content:flex-start;margin-top:24px}
 .v2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;max-width:1080px;margin:0 auto}
 .v2 .ld{font-size:16px}.v2-t{margin-top:16px}.v2-t a{color:var(--nv);font-weight:600}
-.gg{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:32px;margin-top:28px}
-.gg dt{font-size:15px;color:var(--bd)}
-.gg dd{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:800;color:var(--nv);line-height:1.2}
 #vacante,#garantia,#empresas-talento,#metodologia,#servicios,#nosotros,#insights,#benchmark,#contacto{scroll-margin-top:60px}
 .intl{padding:32px 36px}.ict{margin-top:0}
 @media(max-width:800px){.v2{grid-template-columns:1fr;gap:24px}}
-@media(max-width:700px){.gg{gap:20px;grid-template-columns:1fr 1fr;align-items:end}.gg dd{font-size:27px;white-space:nowrap}.hero dl.hs{grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:28px;padding-top:22px;text-align:left}.hero .st .n{font-size:23px}}
+@media(max-width:700px){.hero dl.hs{grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:28px;padding-top:22px;text-align:left}.hero .st .n{font-size:23px}}
 
 /* SECCIONES */
 .sc{padding:64px 36px}
@@ -191,8 +189,6 @@ a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .sv::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--tl)}
 
 /* NOSOTROS */
-.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:32px}
-.ni-i{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 
 /* CASOS */
 .csg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:32px}
@@ -259,28 +255,10 @@ a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .portal-nav{position:relative}
 .pn-btn{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:6px 12px;background:rgba(123,167,176,0.12);color:var(--tl-l);border:0.5px solid rgba(123,167,176,0.25);border-radius:8px;cursor:pointer;margin-left:6px;transition:background 0.15s,color 0.15s;white-space:nowrap;text-decoration:none}
 .pn-btn:hover{background:rgba(123,167,176,0.22);color:white}
-.pn-drop{position:absolute;top:calc(100% + 8px);right:0;background:#0F2540;border:0.5px solid rgba(255,255,255,0.12);border-radius:12px;padding:8px;min-width:230px;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,0.4);display:none}
-.pn-drop.open{display:block}
-.pd-item{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;transition:background 0.12s;cursor:pointer}
-.pd-item:hover{background:rgba(255,255,255,0.07)}
-.pd-label{font-size:12px;font-weight:600;color:white;display:block;margin-bottom:2px}
-.pd-desc{font-size:10px;color:rgba(255,255,255,0.45);display:block}
-.pd-div{height:0.5px;background:rgba(255,255,255,0.08);margin:4px 0}
 
 /* SECCIÓN PORTAL */
 .ps{background:#0A1E33;padding:64px 36px}
-.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;max-width:680px}
-.pc{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:14px;padding:28px 24px;text-decoration:none;display:block;transition:background 0.15s,border-color 0.15s;position:relative;overflow:hidden}
-.pc:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2)}
-.pc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.pc-admin .pc-icon{background:rgba(232,180,160,0.12);border:0.5px solid rgba(232,180,160,0.2)}
-.pc-client .pc-icon{background:rgba(123,167,176,0.12);border:0.5px solid rgba(123,167,176,0.2)}
-.pc-title{font-size:14px;font-weight:600;color:white;margin-bottom:6px}
-.pc-desc{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:16px}
-.pc-cta{font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px}
-.pc-admin .pc-cta{color:var(--sal)}
-.pc-client .pc-cta{color:var(--tl-l)}
-@media(max-width:600px){.ps{padding:44px 20px}.ps-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.ps{padding:44px 20px}}
 
 /* WhatsApp flotante */
 .wa{position:fixed;bottom:28px;right:28px;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:200;text-decoration:none;transition:transform 0.2s;box-shadow:0 4px 16px rgba(37,211,102,0.35)}
@@ -311,7 +289,6 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 .ft-l{display:flex;gap:20px;flex-wrap:wrap}
 .ft-l a{font-size:12px;color:white;text-decoration:none;cursor:pointer;opacity:0.85;transition:opacity 0.15s}
 .ft-l a:hover{opacity:1}
-.en-lk{color:var(--sal)!important;opacity:1!important}
 .ft-c{font-size:11px;color:rgba(255,255,255,0.5)}
 @media(max-width:600px){footer{flex-direction:column;align-items:flex-start;padding:28px 20px}}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
@@ -383,23 +360,12 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <a href="#insights" onclick="closeMenu()">Insights</a>
     <a href="#benchmark" onclick="closeMenu()">Benchmark</a>
     <a href="#contacto" onclick="closeMenu()">Contacto</a>
-    <a class="nb" href="#vacante" onclick="closeMenu()">Cuéntenos su vacante</a>
+    <a class="nb" href="#vacante" onclick="closeMenu()">Cuéntanos tu vacante</a>
     <div class="portal-nav" id="portal-nav">
-      <a class="pn-btn" onclick="togglePortal(event)">
+      <a class="pn-btn" href="https://portal.estratego.com.mx/login" target="_blank" rel="noopener">
         <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="12" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 8V5.5a3 3 0 016 0V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         Portal
       </a>
-      <div class="pn-drop" id="pn-drop">
-        <a class="pd-item" href="https://portal.estratego.com.mx/login" target="_blank">
-          <span class="pd-label">Panel de administración</span>
-          <span class="pd-desc">Equipo interno Estratego Talent</span>
-        </a>
-        <div class="pd-div"></div>
-        <a class="pd-item" href="https://portal.estratego.com.mx/login" target="_blank">
-          <span class="pd-label">Portal de clientes</span>
-          <span class="pd-desc">Seguimiento de candidatos y vacantes</span>
-        </a>
-      </div>
     </div>
   </div>
 </nav>
@@ -407,11 +373,11 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <!-- HERO -->
 <section class="hero" id="hero">
   <div class="ho1"></div><div class="ho2"></div>
-  <div class="ht">Consultoría especializada en atracción de talento</div>
+  <div class="ht">Búsqueda de directivos y mandos gerenciales</div>
   <h1>Elegir bien a<br><em>quien dirige.</em></h1>
-  <p>Una decisión que marca el rumbo.</p>
+  <p>Buscamos desde cero a quien va a dirigir tu empresa. Cada proceso inicia con tu cultura, tu perfil y tu mercado, no con una lista previa.</p>
   <div class="cs">
-    <a class="cp" href="#vacante">Cuéntenos su vacante</a>
+    <a class="cp" href="#vacante">Cuéntanos tu vacante</a>
     <a class="cc" href="#vacante" data-llamada>Agendar una llamada</a>
     <a class="cw" href="https://wa.me/5218183663346?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Estratego%20Talent." target="_blank">
       <svg width="15" height="15" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.478.649 4.8 1.785 6.813L2 30l7.418-1.744A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm6.334 19.336c-.346-.174-2.046-1.01-2.364-1.124-.317-.116-.548-.174-.778.174-.232.346-.894 1.124-1.096 1.354-.202.232-.404.26-.75.086-.346-.174-1.462-.538-2.786-1.718-1.03-.918-1.724-2.052-1.926-2.398-.202-.346-.022-.532.152-.706.156-.154.346-.404.52-.606.174-.202.232-.346.346-.578.116-.232.058-.434-.028-.608-.086-.174-.778-1.876-1.066-2.568-.28-.674-.566-.582-.778-.594-.202-.012-.434-.014-.666-.014-.232 0-.608.086-.926.434-.318.346-1.21 1.184-1.21 2.886s1.238 3.348 1.412 3.578c.174.232 2.436 3.72 5.902 5.214.824.356 1.468.568 1.97.728.828.264 1.582.226 2.178.138.664-.1 2.046-.836 2.336-1.642.288-.808.288-1.5.202-1.644-.086-.144-.318-.232-.664-.406z"/></svg>
@@ -420,9 +386,9 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
   </div>
   <dl class="hs">
     <div class="st"><dt class="l">Promedio para presentar finalistas</dt><dd class="n">30 días</dd></div>
-    <div class="st"><dt class="l">De las personas colocadas siguen a los 12 meses</dt><dd class="n">95%</dd></div>
-    <div class="st"><dt class="l">De garantía de reposición: gerencia y dirección</dt><dd class="n">6 y 12 meses</dd></div>
-    <div class="st"><dt class="l">De experiencia</dt><dd class="n">20+ años</dd></div>
+    <div class="st"><dt class="l">De los colocados siguen a los 12 meses</dt><dd class="n">95%</dd></div>
+    <div class="st"><dt class="l">Garantía de reposición: gerencia y dirección</dt><dd class="n">6 y 12 meses</dd></div>
+    <div class="st"><dt class="l">De experiencia en búsqueda directiva</dt><dd class="n">20+ años</dd></div>
   </dl>
 </section>
 
@@ -431,9 +397,9 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
   <div class="v2">
     <div>
       <div class="la">Para empresas</div>
-      <h2>Cuéntenos su vacante</h2>
-      <p class="ld">Un consultor le responde en menos de 24 horas. No necesita crear una cuenta.</p>
-      <p class="ld v2-t">¿Prefiere hablar? <a href="tel:+528183663346">81 8366 3346</a></p>
+      <h2>Cuéntanos tu vacante</h2>
+      <p class="ld">Un consultor te responde en menos de 24 horas. No necesitas crear una cuenta.</p>
+      <p class="ld v2-t">¿Prefieres hablar? <a href="tel:+528183663346">81 8366 3346</a></p>
     </div>
     <!-- FORM-VACANTE --><form class="fv" data-pagina="portada" novalidate>
   <div class="fv-g">
@@ -441,11 +407,11 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <label>Nombre<input name="nombre" autocomplete="name" maxlength="160" required></label>
     <label>Correo<input name="correo" type="email" autocomplete="email" maxlength="200" required></label>
     <label>Teléfono <span data-opcional>(opcional)</span><input name="telefono" type="tel" autocomplete="tel" maxlength="40"></label>
-    <label class="fv-a">Puesto que necesita cubrir<input name="puesto" maxlength="200" placeholder="Por ejemplo, director de operaciones" required></label>
-    <label>¿Cómo prefiere que le respondamos?<select name="medio"><option>Correo</option><option>Llamada</option><option>WhatsApp</option></select></label>
-    <label data-horario hidden>Día y hora que le acomodan<input name="horario" maxlength="120" placeholder="Por ejemplo, martes por la tarde"></label>
+    <label class="fv-a">Puesto que necesitas cubrir<input name="puesto" maxlength="200" placeholder="Por ejemplo, director de operaciones" required></label>
+    <label>¿Cómo prefieres que te respondamos?<select name="medio"><option>Correo</option><option>Llamada</option><option>WhatsApp</option></select></label>
+    <label data-horario hidden>Día y hora que te acomodan<input name="horario" maxlength="120" placeholder="Por ejemplo, martes por la tarde"></label>
   </div>
-  <label class="fv-x" aria-hidden="true">No llene este campo<input name="sitio" tabindex="-1" autocomplete="off"></label>
+  <label class="fv-x" aria-hidden="true">No llenes este campo<input name="sitio" tabindex="-1" autocomplete="off"></label>
   <label class="fv-c"><input type="checkbox" name="privacidad" required><span>Acepto el <a href="https://portal.estratego.com.mx/aviso-de-privacidad" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
   <p class="fv-e" role="alert" hidden></p>
   <button type="submit">Enviar</button>
@@ -457,13 +423,12 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <section class="sdm" id="metodologia">
   <div class="la la-w">Metodología</div>
   <h2 class="hd">Cada proyecto es una búsqueda nueva. Sin excepciones.</h2>
-  <p class="lw2">Cada proceso arranca desde cero, con un entendimiento profundo de la empresa, su cultura y el perfil exacto que necesita.</p>
   <div class="sps">
-    <div class="sp"><div class="sn">01</div><div><h3>Inmersión en la cultura del cliente</h3><p>Antes de buscar, aprendemos quién es nuestro cliente — valores, dinámicas de equipo y los factores humanos que determinan el éxito en el puesto.</p></div></div>
-    <div class="sp"><div class="sn">02</div><div><h3>Definición exacta del perfil</h3><p>Construimos el perfil real, no el de papel. Identificamos los requisitos técnicos indispensables, las competencias humanas clave y las motivaciones que harán que el candidato prospere en la organización.</p></div></div>
-    <div class="sp"><div class="sn">03</div><div><h3>Búsqueda activa en el mercado</h3><p>Utilizamos múltiples fuentes diferenciadas por tipo de posición. El proceso es activo, con retroalimentación permanente al cliente. Una búsqueda bien planeada puede ahorrar semanas de proceso.</p></div></div>
-    <div class="sp"><div class="sn">04</div><div><h3>Evaluación bidireccional</h3><p>El candidato también es nuestro cliente. Evaluamos capacidades técnicas, competencias humanas, motivaciones reales y compensación con la misma profundidad. Aplicamos herramientas psicométricas validadas.</p></div></div>
-    <div class="sp"><div class="sn">05</div><div><h3>Presentación y cierre acompañado</h3><p>Solo presentamos candidatos que recomendamos con convicción. Acompañamos el proceso y contratación hasta el cierre — incluyendo el manejo de contraofertas y situaciones complejas.</p></div></div>
+    <div class="sp"><div class="sn">01</div><div><h3>Inmersión en tu cultura</h3><p>Antes de buscar conocemos tus valores, tu equipo y lo que hace que alguien funcione en el puesto.</p></div></div>
+    <div class="sp"><div class="sn">02</div><div><h3>Definición exacta del perfil</h3><p>El perfil real, no el de papel: requisitos técnicos, competencias humanas y motivaciones.</p></div></div>
+    <div class="sp"><div class="sn">03</div><div><h3>Búsqueda activa en el mercado</h3><p>Fuentes distintas según la posición, con retroalimentación permanente.</p></div></div>
+    <div class="sp"><div class="sn">04</div><div><h3>Evaluación bidireccional</h3><p>El candidato también es nuestro cliente: evaluamos capacidades, motivaciones y compensación, con psicometría validada.</p></div></div>
+    <div class="sp"><div class="sn">05</div><div><h3>Presentación y cierre acompañado</h3><p>Solo presentamos a quien recomendamos con convicción y te acompañamos hasta el cierre, incluida la contraoferta.</p></div></div>
   </div>
 </section>
 
@@ -471,18 +436,13 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <section class="sc sw" id="garantia">
   <div class="la">Garantía</div>
   <h2>Garantía de reposición</h2>
-  <p class="ld">Si la persona contratada no permanece en el puesto durante el plazo, cubrimos de nuevo la posición sin costo adicional.</p>
-  <dl class="gg">
-    <div><dt>Posiciones gerenciales</dt><dd>6 meses</dd></div>
-    <div><dt>Dirección y C-suite</dt><dd>12 meses</dd></div>
-  </dl>
+  <p class="ld">Si la persona contratada no permanece en el puesto durante el plazo de garantía, repetimos la búsqueda sin costo adicional. Seis meses en posiciones gerenciales y doce meses en dirección y C-suite.</p>
 </section>
 
 <!-- SERVICIOS -->
 <section class="sc sa" id="servicios">
   <div class="la">Servicios</div>
   <h2>Soluciones de talento para organizaciones exigentes.</h2>
-  <p class="ld">Trabajamos con empresas de cualquier sector, con especial enfoque en puestos especializados, gerenciales y de dirección.</p>
   <div class="sg">
     <div class="sv"><h3>Reclutamiento y selección</h3><p>Búsqueda especializada y personalizada para perfiles técnicos, gerenciales y directivos.</p></div>
     <div class="sv"><h3>Desarrollo organizacional</h3><p>Diseño e implementación de programas de capacitación alineados a la cultura de la empresa.</p></div>
@@ -495,9 +455,9 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 
 <!-- PORTAL — herramienta que respalda la búsqueda -->
 <section class="sdm" id="empresas-talento">
-  <div class="la la-w">El portal</div>
-  <h2 class="hd">Siga su búsqueda en línea.</h2>
-  <p class="lw2">Durante la búsqueda, usted ve en el portal a los finalistas, la etapa de cada uno y sus evaluaciones, y deja sus comentarios. También puede consultar perfiles de profesionales ya validados con psicometría, estudio socioeconómico y entrevista.</p>
+  <div class="la la-w" id="portal">El portal</div>
+  <h2 class="hd">Sigue tu búsqueda en línea.</h2>
+  <p class="lw2">Durante la búsqueda, ves en el portal a los finalistas, la etapa de cada uno y sus evaluaciones, y puedes dejar tus comentarios. También puedes consultar perfiles ya validados con psicometría, estudio socioeconómico y entrevista en video.</p>
   <div class="cs cs-i">
     <a class="cc" href="https://portal.estratego.com.mx/registro-empresa">Registrar mi empresa</a>
     <a class="cc" href="https://portal.estratego.com.mx/login">Ya tengo cuenta</a>
@@ -508,24 +468,7 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <section class="sc sw" id="nosotros">
   <div class="la">Nosotros</div>
   <h2>Una consultoría con visión de largo plazo.</h2>
-  <p class="ld">Estratego Talent es una firma de consultoría especializada en atracción y desarrollo de talento, con más de dos décadas de práctica en el mercado nacional e internacional. Creemos que unir a la persona incorrecta con la empresa incorrecta tiene consecuencias reales — y operamos con esa responsabilidad en cada proceso.</p>
-  <div class="ng" style="margin-top:32px">
-    <div class="ni">
-      <div class="ni-i"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.5 3.5H14l-3.3 2.4 1.3 3.6L8 9.3l-4 2.2 1.3-3.6L2 5.5h4.5z" stroke="#E8B4A0" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
-      <h3>Metodología propia</h3>
-      <p>Más de 20 años de práctica real destilados en un proceso que empieza de nuevo en cada búsqueda.</p>
-    </div>
-    <div class="ni">
-      <div class="ni-i"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="#E8B4A0" stroke-width="1.2"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#E8B4A0" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-      <h3>El candidato también es nuestro cliente</h3>
-      <p>Evaluamos y analizamos la experiencia y motivación de los candidatos. Buscamos que empresa y candidato ganen siempre.</p>
-    </div>
-    <div class="ni">
-      <div class="ni-i"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="#E8B4A0" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#E8B4A0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3>Responsabilidad social real</h3>
-      <p>Fallar en una colocación afecta vidas. Esa convicción guía cada etapa del proceso, sin importar el nivel del puesto.</p>
-    </div>
-  </div>
+  <p class="ld">Somos una firma de consultoría en atracción y desarrollo de talento, con más de dos décadas de práctica en el mercado nacional e internacional. Fallar en una colocación afecta vidas: esa convicción guía cada proceso, sin importar el nivel del puesto.</p>
 </section>
 
 <!-- PRUEBA-SOCIAL --><!-- /PRUEBA-SOCIAL -->
@@ -541,23 +484,23 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <!-- CONTACTO -->
 <section class="sc sa" id="contacto">
   <div class="la">Contacto</div>
-  <h2>Hablemos de sus necesidades de talento.</h2>
-  <p class="ld">La forma más rápida de contactarnos es por WhatsApp — un consultor le atiende a la brevedad. También puede escribirnos por correo o llamarnos directamente.</p>
+  <h2>Hablemos de tus necesidades de talento.</h2>
+  <p class="ld">Por WhatsApp te respondemos más rápido.</p>
   <div class="ctc-actions">
     <a class="ctc-wa" href="https://wa.me/5218183663346?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Estratego%20Talent." target="_blank" rel="noopener">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.13h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.82c0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
-      Escríbanos por WhatsApp
+      Escríbenos por WhatsApp
     </a>
     <a class="ctc-mail" href="mailto:alejandro@estratego.com.mx?subject=Consulta%20-%20Estratego%20Talent">Enviar correo</a>
   </div>
   <p class="ctc-meta">+52 81 8366 3346 &nbsp;·&nbsp; alejandro@estratego.com.mx</p>
+  <p class="ctc-meta">Plutarco Elías Calles 140, San Pedro Garza García, Nuevo León</p>
 </section>
 
 <!-- INSIGHTS -->
 <section class="sc sa" id="insights">
   <div class="la">Insights</div>
   <h2>Perspectiva del mercado de talento.</h2>
-  <p class="ld">Reflexiones prácticas sobre reclutamiento, liderazgo y mercado laboral en México y LATAM.</p>
   <div class="isg">
     <a class="isc" href="/insights/como-elegir-agencia-de-reclutamiento-monterrey.html" onclick="gtag&&gtag('event','insights_click',{event_category:'home',event_label:'agencia'})">
       <div class="isc-accent" style="background:linear-gradient(90deg,#7BA7B0,#B8D3D8)"></div>
@@ -604,8 +547,8 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <!-- BENCHMARK SALARIAL -->
 <section class="bms" id="benchmark">
   <div class="la la-w">Benchmark salarial</div>
-  <h2 class="hd">¿Sabe cuánto vale el talento que busca?</h2>
-  <p class="lw2">Rangos de compensación para mandos medios y C-Suite en México, basados en nuestra experiencia de mercado 2025–2026. Seleccione el perfil para obtener el rango de referencia.</p>
+  <h2 class="hd">¿Sabes cuánto vale el talento que buscas?</h2>
+  <p class="lw2">Elige puesto, industria y tamaño de empresa para ver el rango de referencia en México.</p>
   <div class="bm-g">
     <select class="bm-sel" id="bm-p">
       <option value="">Puesto</option>
@@ -647,8 +590,8 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <div class="la la-w">Rango salarial estimado · México 2026</div>
     <div class="bm-range" id="bm-range">—</div>
     <div class="bm-sub" id="bm-sub"></div>
-    <div class="bm-note">Compensación mensual bruta. Incluye sueldo base + prestaciones de ley. No incluye bono variable ni beneficios adicionales. Referencia basada en posiciones cerradas por Estratego Talent en 2025–2026. Puede variar ±15% según perfil específico, zona geográfica y paquete total.</div>
-    <div style="margin-top:18px"><button class="bm-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">¿Necesita ajustar su oferta? Contáctenos →</button></div>
+    <div class="bm-note">Compensación mensual bruta: sueldo base y prestaciones de ley, sin bono variable. Referencia basada en posiciones cerradas por Estratego Talent en 2025–2026; puede variar ±15% según perfil, zona y paquete total.</div>
+    <div style="margin-top:18px"><button class="bm-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">¿Necesitas ajustar tu oferta? Contáctanos →</button></div>
   </div>
 </section>
 
@@ -658,36 +601,11 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <div style="flex:1;min-width:280px">
       <div class="la la-w" style="margin-bottom:8px">Para profesionales</div>
       <h2 style="font-size:23px;font-weight:700;color:#fff;margin:0 0 6px;line-height:1.25">¿Buscas tu próxima oportunidad?</h2>
-      <p style="font-size:14.5px;color:rgba(255,255,255,.72);margin:0;max-width:620px;line-height:1.55">Sube tu CV y súmate a nuestra red de talento. Lo analizamos con IA para perfilarte y te contactamos cuando haya una vacante para ti. Si lo deseas, valida tu perfil (psicometría, estudio socioeconómico y entrevista en video) y te presentamos directamente a las empresas, de forma anonimizada.</p>
+      <p style="font-size:14.5px;color:rgba(255,255,255,.72);margin:0;max-width:620px;line-height:1.55">Sube tu CV: lo analizamos con IA para perfilarte y te contactamos cuando haya una vacante para ti. Si validas tu perfil (psicometría, estudio socioeconómico y entrevista en video), te presentamos a las empresas de forma anonimizada.</p>
     </div>
     <a href="https://portal.estratego.com.mx/registro-profesional" style="display:inline-flex;align-items:center;gap:8px;background:#E8B4A0;color:#0F2540;font-weight:700;font-size:15px;padding:14px 28px;border-radius:10px;text-decoration:none;white-space:nowrap">
       Súmate a la red
       <svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- PORTAL DE ACCESO -->
-<section class="ps" id="portal">
-  <div class="la la-w">Acceso al portal</div>
-  <h2 class="hd">Ingrese a su espacio de trabajo.</h2>
-  <p class="lw2">El portal de Estratego Talent centraliza toda la información del proceso de búsqueda: candidatos, etapas, feedback y seguimiento en tiempo real.</p>
-  <div class="ps-grid">
-    <a class="pc pc-admin" href="https://portal.estratego.com.mx/login" target="_blank">
-      <div class="pc-icon">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 4.2H15l-3.6 2.6 1.4 4.2L9 10.6l-3.8 2.4 1.4-4.2L3 6.2h4.2z" stroke="#E8B4A0" stroke-width="1.1" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="pc-title">Panel de administración</div>
-      <p class="pc-desc">Gestión de vacantes, candidatos, pipeline y reportes para el equipo interno de Estratego Talent.</p>
-      <div class="pc-cta">Ingresar <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </a>
-    <a class="pc pc-client" href="https://portal.estratego.com.mx/login" target="_blank">
-      <div class="pc-icon">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="10" rx="1.5" stroke="#7BA7B0" stroke-width="1.2"/><path d="M6 5V4a3 3 0 016 0v1" stroke="#7BA7B0" stroke-width="1.2" stroke-linecap="round"/><circle cx="9" cy="11" r="1.5" fill="#7BA7B0"/></svg>
-      </div>
-      <div class="pc-title">Portal de clientes</div>
-      <p class="pc-desc">Consulte el avance de sus vacantes, revise candidatos presentados y deje retroalimentación en cada perfil.</p>
-      <div class="pc-cta">Ingresar <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </a>
   </div>
 </section>
@@ -707,13 +625,12 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <a href="#garantia">Garantía</a>
     <a href="#talento">Para profesionales</a>
     <a href="#empresas-talento">Portal para empresas</a>
+    <a href="/guia-salarial/">Guía Salarial 2027</a>
     <a href="#contacto">Contacto</a>
-    <a href="#portal">Portal</a>
     <a href="https://portal.estratego.com.mx/aviso-de-privacidad" target="_blank" rel="noopener">Aviso de Privacidad</a>
     <a href="https://portal.estratego.com.mx/arco" target="_blank" rel="noopener">Derechos ARCO</a>
     <a href="mailto:alejandro@estratego.com.mx">Email</a>
     <a href="https://wa.me/5218183663346?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Estratego%20Talent." target="_blank" style="color:#25D366;opacity:1">WhatsApp</a>
-    <a class="en-lk">EN</a>
   </div>
   <div style="display:flex;gap:16px;align-items:center;margin:6px 0">
     <a href="https://www.linkedin.com/company/2554474/" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:#B8D3D8"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.31h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96v5.7H9v-12z"/></svg></a>
@@ -721,7 +638,7 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <a href="https://www.facebook.com/ESTRATEGOTALENT/" target="_blank" rel="noopener" aria-label="Facebook" style="color:#B8D3D8"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.6l.4-3h-3V8.1c0-.87.24-1.46 1.5-1.46H17V3.96c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.42-3.9 4.02V10H8.2v3h2.56v8h2.74z"/></svg></a>
     <a href="https://x.com/estrategotalent" target="_blank" rel="noopener" aria-label="X" style="color:#B8D3D8"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h2.9l-6.34 7.25L21.5 21h-5.84l-4.57-5.98L5.86 21H2.96l6.78-7.75L2.5 3h6l4.13 5.46L17.5 3zm-1.02 16.2h1.6L7.6 4.7H5.88l10.6 14.5z"/></svg></a>
   </div>
-  <div class="ft-c">© 2026 Estratego Talent · Monterrey, Nuevo León, México</div>
+  <div class="ft-c">© 2026 Estratego Talent · Plutarco Elías Calles 140, San Pedro Garza García, Nuevo León</div>
   <!-- powered-trapecio -->
   <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:rgba(255,255,255,.42);flex-wrap:wrap">
     <span>Powered by</span>
@@ -737,7 +654,7 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <a class="wa" href="https://wa.me/5218183663346?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Estratego%20Talent." target="_blank">
   <svg width="26" height="26" viewBox="0 0 32 32" fill="white"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.478.649 4.8 1.785 6.813L2 30l7.418-1.744A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.55 11.55 0 01-5.892-1.606l-.422-.252-4.4 1.034 1.054-4.294-.276-.44A11.555 11.555 0 014.4 16C4.4 9.594 9.594 4.4 16 4.4S27.6 9.594 27.6 16 22.406 27.6 16 27.6zm6.334-8.664c-.346-.174-2.046-1.01-2.364-1.124-.317-.116-.548-.174-.778.174-.232.346-.894 1.124-1.096 1.354-.202.232-.404.26-.75.086-.346-.174-1.462-.538-2.786-1.718-1.03-.918-1.724-2.052-1.926-2.398-.202-.346-.022-.532.152-.706.156-.154.346-.404.52-.606.174-.202.232-.346.346-.578.116-.232.058-.434-.028-.608-.086-.174-.778-1.876-1.066-2.568-.28-.674-.566-.582-.778-.594-.202-.012-.434-.014-.666-.014-.232 0-.608.086-.926.434-.318.346-1.21 1.184-1.21 2.886s1.238 3.348 1.412 3.578c.174.232 2.436 3.72 5.902 5.214.824.356 1.468.568 1.97.728.828.264 1.582.226 2.178.138.664-.1 2.046-.836 2.336-1.642.288-.808.288-1.5.202-1.644-.086-.144-.318-.232-.664-.406z"/></svg>
 </a>
-<div class="wa-tip">Escríbanos por WhatsApp</div>
+<div class="wa-tip">Escríbenos por WhatsApp</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -783,7 +700,7 @@ const _BMIL={mfg:'Manufactura',ret:'Retail / Consumo',fin:'Servicios Financieros
 const _BMSL={pyme:'PyME',med:'Empresa mediana',corp:'Corporativo'};
 function calcBM(){
   const p=document.getElementById('bm-p').value,i=document.getElementById('bm-i').value,t=document.getElementById('bm-t').value;
-  if(!p||!i||!t){showToast('Seleccione puesto, industria y tamaño de empresa.');return;}
+  if(!p||!i||!t){showToast('Selecciona puesto, industria y tamaño de empresa.');return;}
   const b=_BMD[p][t],m=_BMI[i];
   const lo=Math.round(b[0]*m),hi=Math.round(b[1]*m);
   const fmt=n=>'$'+(n*1000).toLocaleString('es-MX')+' MXN/mes';
@@ -795,8 +712,6 @@ function calcBM(){
 }
 function toggleMenu(){const b=document.getElementById('hb'),n=document.getElementById('nl');b.classList.toggle('open');n.classList.toggle('open');}
 function closeMenu(){document.getElementById('hb').classList.remove('open');document.getElementById('nl').classList.remove('open');}
-function togglePortal(e){e.stopPropagation();document.getElementById('pn-drop').classList.toggle('open');}
-document.addEventListener('click',()=>document.getElementById('pn-drop').classList.remove('open'));
 window.addEventListener('scroll',()=>{
   const pos=window.scrollY+100;
   const secs=[['metodologia'],['servicios'],['nosotros'],['insights'],['benchmark'],['contacto']];

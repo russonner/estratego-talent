@@ -11,10 +11,10 @@
  * If missing, still generates landings + empty job board so the build never fails.
  */
 import { createClient } from '@supabase/supabase-js'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { garantia, LEGAL, configJs, formVacante } from './sitio.mjs'
+import { garantia, LEGAL, configJs, formVacante, formGuia } from './sitio.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 // Saca el valor de env limpiando BOM (U+FEFF), zero-width y espacios. Un BOM al
@@ -69,6 +69,7 @@ const FOOT = `
     <a href="/reportes-ejecutivos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reportes ejecutivos</a> ·
     <a href="/red-global-npaworldwide/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Red global NPA</a> ·
     <a href="/sueldos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Sueldos</a> ·
+    <a href="/guia-salarial/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Guía Salarial 2027</a> ·
     <a href="/calculadoras/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Calculadoras</a> ·
     <a href="/insights/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Insights</a> ·
     <a href="/vacantes/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Vacantes</a>
@@ -92,7 +93,30 @@ const FOOT = `
   </div>
 </footer>`
 
-function page({ title, description, canonical, body, jsonLd = [], indexar = true }) {
+// Tipografías de marca y bloques de las páginas con texto editorial (headhunting y guía).
+const MARCA = `
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;text-wrap:balance}
+.pasos{list-style:none;margin:20px 0 0;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:0 0 22px 56px;margin:0}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1B3A5C;color:#fff;font:700 16px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}
+.pasos li:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:#B8D3D8}
+.pasos h3{margin:0 0 2px;padding-top:4px;font-size:17px;color:#1B3A5C}
+.pasos p{margin:0}
+.gs{max-width:1040px;margin:0 auto}
+.hero .gs{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
+.gs img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 16px 40px rgba(9,25,41,.45)}
+.gs-2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start;padding:48px 24px}
+.gs-2 h2{margin-top:0}
+.gs-l{list-style:none;margin:0}
+.gs-l li{padding:14px 0;margin:0;border-bottom:1px solid #ECE7DF;font-size:17px;line-height:1.5}
+@media(max-width:800px){.hero .gs,.gs-2{grid-template-columns:minmax(0,1fr);gap:32px}.hero .gs{padding:0}.gs img{max-width:240px}h1{font-size:29px}}
+</style>`
+
+function page({ title, description, canonical, body, jsonLd = [], indexar = true, imagen, marca = false }) {
   const blocks = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean)
   return `<!DOCTYPE html><html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -103,7 +127,8 @@ function page({ title, description, canonical, body, jsonLd = [], indexar = true
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="es_MX">
-<meta name="twitter:card" content="summary">
+${imagen ? `<meta property="og:image" content="${imagen.url}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(imagen.alt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${imagen.url}">` : '<meta name="twitter:card" content="summary">'}
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 93,27 93,73 50,96 7,73 7,27' fill='%23E8B4A0'/%3E%3Crect x='24' y='24' width='52' height='52' fill='%237BA7B0' rx='3'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%231B3A5C'/%3E%3C/svg%3E">
 ${blocks.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join('\n')}
 <style>
@@ -131,7 +156,7 @@ li{margin-bottom:6px}
 .faq summary::-webkit-details-marker{display:none}
 .faq p{padding:10px 0 16px;color:#5C6B78}
 .muted{color:#5C6B78}
-</style></head><body>
+</style>${marca ? MARCA : ''}</head><body>
 ${NAV}
 ${body}
 ${FOOT}
@@ -148,7 +173,7 @@ const LANDINGS = [
     title: 'Reclutamiento y Selección de Personal en Monterrey | Estratego Talent',
     description: 'Agencia de reclutamiento y selección en Monterrey especializada en mandos medios y posiciones directivas. Metodología propia, tiempo de cierre promedio de 30 días.',
     h1: 'Reclutamiento y selección de personal en Monterrey',
-    lead: 'Encontramos al talento que su empresa necesita en Monterrey y su zona metropolitana, con una metodología propia que va más allá del CV: evaluamos competencias, fit cultural e integridad.',
+    lead: 'Encontramos al talento que tu empresa necesita en Monterrey y su zona metropolitana, con una metodología propia que va más allá del CV: evaluamos competencias, fit cultural e integridad.',
     sections: [
       { h: '¿Qué hacemos?', html: `<p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de personal especializado, gerencial y directivo</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. La clave es elegir: ayudamos a las empresas a construir equipos sólidos con el talento exacto que necesitan.</p>
       <p>Cada proceso incluye definición del perfil real (no el de papel), búsqueda activa de candidatos pasivos, entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p>` },
@@ -168,7 +193,7 @@ const LANDINGS = [
       </ul>` },
     ],
     faq: [
-      { q: '¿Cuánto cuesta una agencia de reclutamiento en Monterrey?', a: 'El costo se calcula como un porcentaje del sueldo anual de la posición, y varía según el nivel del puesto y la dificultad de la búsqueda. Solicite una propuesta sin costo y le damos una cotización clara.' },
+      { q: '¿Cuánto cuesta una agencia de reclutamiento en Monterrey?', a: 'El costo se calcula como un porcentaje del sueldo anual de la posición, y varía según el nivel del puesto y la dificultad de la búsqueda. Solicita una propuesta sin costo y te damos una cotización clara.' },
       { q: '¿Cuánto tarda el proceso de reclutamiento?', a: 'Nuestro tiempo de cierre promedio es de 30 días desde el levantamiento del perfil hasta la presentación de candidatos finalistas. Las posiciones directivas pueden tomar un poco más.' },
       { q: '¿Ofrecen garantía?', a: garantia() },
       { q: '¿Atienden empresas fuera de Monterrey?', a: 'Sí, atendemos toda la zona metropolitana de Monterrey y posiciones en el resto de México y Latinoamérica.' },
@@ -180,21 +205,23 @@ const LANDINGS = [
     title: 'Headhunting y Búsqueda de Ejecutivos en Monterrey | Estratego Talent',
     description: 'Headhunting especializado en Monterrey para posiciones directivas y C-Suite. Búsqueda discreta de candidatos pasivos de alto nivel.',
     h1: 'Headhunting y búsqueda de ejecutivos en Monterrey',
-    lead: 'Búsqueda directa y confidencial de líderes para posiciones críticas. Llegamos a los ejecutivos que no están buscando empleo pero que pueden transformar su organización.',
+    lead: 'El mejor candidato para una dirección rara vez está aplicando a vacantes. Nuestra labor es identificarlo, contactarlo con discreción y despertar su interés en tu proyecto.',
+    marca: true,
     sections: [
-      { h: 'Búsqueda de ejecutivos de alto nivel', html: `<p>El <strong>headhunting</strong> es distinto al reclutamiento tradicional: el mejor candidato para una dirección rara vez está aplicando a vacantes. Nuestra labor es identificarlo, contactarlo con discreción y despertar su interés en su proyecto.</p>
-      <p>Trabajamos posiciones de <strong>Dirección General, Finanzas, Operaciones, Comercial, Recursos Humanos y Tecnología</strong> en Monterrey y Nuevo León.</p>` },
-      { h: 'Nuestro proceso de executive search', html: `<ul>
-        <li>Mapeo de mercado y empresas objetivo.</li>
-        <li>Identificación de candidatos pasivos calificados.</li>
-        <li>Primer contacto confidencial y manejo de la relación.</li>
-        <li>Evaluación profunda de competencias y motivaciones.</li>
-        <li>Acompañamiento en oferta, contraoferta y cierre.</li>
-      </ul>` },
+      { h: 'Búsqueda directa, confidencial y desde cero', html: `<p>Trabajamos posiciones de Dirección General, Finanzas, Operaciones, Comercial, Recursos Humanos y Tecnología en Monterrey y Nuevo León. Cada búsqueda inicia desde cero: definimos el perfil contigo, mapeamos el mercado y nos acercamos a candidatos pasivos. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p>` },
+      { h: 'Nuestro proceso de executive search', html: `<ol class="pasos">
+        <li><h3>Mapeo de mercado</h3><p>Delimitamos las empresas y los sectores donde hoy trabaja el perfil que necesitas.</p></li>
+        <li><h3>Identificación</h3><p>Localizamos a los candidatos que cumplen el perfil, aunque no estén buscando empleo.</p></li>
+        <li><h3>Primer contacto confidencial</h3><p>Nos acercamos con discreción, sin revelar el nombre de tu empresa en la primera etapa.</p></li>
+        <li><h3>Evaluación</h3><p>Evaluamos trayectoria, competencias y motivaciones, con psicometría validada.</p></li>
+        <li><h3>Oferta y cierre</h3><p>Acompañamos la oferta, el manejo de la contraoferta y el cierre hasta la contratación.</p></li>
+      </ol>` },
+      { h: 'Tiempos de una búsqueda directiva', html: `<p>En promedio presentamos finalistas en 30 días desde el levantamiento del perfil. Las posiciones de dirección y C-suite pueden tomar más tiempo: te lo decimos desde el inicio, con retroalimentación permanente.</p>` },
+      { h: 'Garantía de reposición de 12 meses', html: `<p>En posiciones de dirección y C-suite, si la persona contratada no permanece en el puesto durante los primeros 12 meses, repetimos la búsqueda sin costo adicional.</p>` },
     ],
     faq: [
       { q: '¿Qué diferencia al headhunting del reclutamiento normal?', a: 'El headhunting busca de forma directa y confidencial a candidatos pasivos de alto nivel, en lugar de esperar postulaciones. Es ideal para posiciones directivas y críticas.' },
-      { q: '¿Manejan la búsqueda con confidencialidad?', a: 'Sí. Tanto la identidad de su empresa como la de los candidatos se manejan con total discreción durante todo el proceso.' },
+      { q: '¿Manejan la búsqueda con confidencialidad?', a: 'Sí. Tanto la identidad de tu empresa como la de los candidatos se manejan con total discreción durante todo el proceso.' },
       { q: '¿Cuánto tarda la búsqueda?', a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de finalistas. Las posiciones directivas pueden tomar más tiempo.' },
       { q: '¿Ofrecen garantía de reposición?', a: garantia('direccion') },
     ],
@@ -205,7 +232,7 @@ const LANDINGS = [
     title: 'Estudios Socioeconómicos en Monterrey | Estratego Talent',
     description: 'Estudios socioeconómicos profesionales en Monterrey para procesos de selección y contratación. Visita domiciliaria, verificación de referencias y reporte detallado.',
     h1: 'Estudios socioeconómicos en Monterrey',
-    lead: 'Verifique la información de sus candidatos antes de contratar. Estudios socioeconómicos confiables que reducen el riesgo de una mala contratación.',
+    lead: 'Verifica la información de tus candidatos antes de contratar. Estudios socioeconómicos confiables que reducen el riesgo de una mala contratación.',
     sections: [
       { h: '¿Qué incluye un estudio socioeconómico?', html: `<ul>
         <li>Visita domiciliaria y verificación de entorno.</li>
@@ -225,9 +252,9 @@ const LANDINGS = [
   {
     slug: 'pruebas-psicometricas-monterrey',
     title: 'Pruebas Psicométricas en Monterrey | Estratego Talent',
-    description: 'Aplicación e interpretación de pruebas psicométricas en Monterrey: Cleaver DISC, aptitud cognitiva y valores. Reportes claros para su decisión de contratación.',
+    description: 'Aplicación e interpretación de pruebas psicométricas en Monterrey: Cleaver DISC, aptitud cognitiva y valores. Reportes claros para tu decisión de contratación.',
     h1: 'Pruebas psicométricas en Monterrey',
-    lead: 'Evalúe el comportamiento, la aptitud y los valores de sus candidatos con pruebas psicométricas aplicadas e interpretadas por especialistas.',
+    lead: 'Evalúa el comportamiento, la aptitud y los valores de tus candidatos con pruebas psicométricas aplicadas e interpretadas por especialistas.',
     sections: [
       { h: 'Pruebas que aplicamos', html: `<ul>
         <li><strong>Cleaver DISC</strong> — perfil de comportamiento y estilos (natural, adaptado y bajo estrés).</li>
@@ -249,7 +276,7 @@ const LANDINGS = [
     h1: 'Agencia de empleo en Monterrey',
     lead: 'Conectamos a las empresas de Monterrey con el talento que necesitan y a los profesionales con las oportunidades correctas, con un proceso de evaluación serio en ambos lados.',
     sections: [
-      { h: 'Para empresas', html: `<p>Como <strong>agencia de empleo en Monterrey</strong>, le ayudamos a cubrir vacantes con candidatos previamente evaluados en competencias, comportamiento e integridad. Cubrimos desde posiciones operativas hasta perfiles especializados y de mando.</p>` },
+      { h: 'Para empresas', html: `<p>Como <strong>agencia de empleo en Monterrey</strong>, te ayudamos a cubrir vacantes con candidatos previamente evaluados en competencias, comportamiento e integridad. Cubrimos desde posiciones operativas hasta perfiles especializados y de mando.</p>` },
       { h: 'Para candidatos', html: `<p>Si buscas empleo en Monterrey, únete a nuestra bolsa de talento. Te consideramos para vacantes que coinciden con tu perfil y te acompañamos durante el proceso de selección, sin costo para ti.</p>` },
       { h: '¿Por qué una agencia y no buscar por tu cuenta?', html: `<ul>
         <li>Acceso a vacantes que no se publican abiertamente.</li>
@@ -268,7 +295,7 @@ const LANDINGS = [
     title: 'Reclutamiento de Personal Operativo en Monterrey | Estratego Talent',
     description: 'Reclutamiento de personal operativo y de planta en Monterrey para manufactura, logística y producción. Procesos por volumen, rápidos y confiables.',
     h1: 'Reclutamiento de personal operativo en Monterrey',
-    lead: 'Cubrimos sus necesidades de personal operativo y de planta en Monterrey con procesos ágiles por volumen, sin sacrificar la verificación que evita rotación.',
+    lead: 'Cubrimos tus necesidades de personal operativo y de planta en Monterrey con procesos ágiles por volumen, sin sacrificar la verificación que evita rotación.',
     sections: [
       { h: 'Reclutamiento por volumen', html: `<p>El corredor industrial de Monterrey demanda <strong>personal operativo de forma constante</strong>. Manejamos procesos masivos para manufactura, logística y producción con tiempos de respuesta cortos.</p>` },
       { h: 'Rápido, pero verificado', html: `<p>Velocidad no significa improvisar. Validamos datos, referencias y, cuando aplica, aplicamos estudio socioeconómico para reducir la rotación temprana que tanto cuesta en operaciones.</p>` },
@@ -288,9 +315,9 @@ const LANDINGS = [
   {
     slug: 'reclutamiento-ti-tecnologia-monterrey',
     title: 'Reclutamiento de TI y Tecnología en Monterrey | Estratego Talent',
-    description: 'Reclutamiento especializado de perfiles de TI y tecnología en Monterrey: desarrolladores, datos, infraestructura y liderazgo tech. Compita por el mejor talento.',
+    description: 'Reclutamiento especializado de perfiles de TI y tecnología en Monterrey: desarrolladores, datos, infraestructura y liderazgo tech. Compite por el mejor talento.',
     h1: 'Reclutamiento de TI y tecnología en Monterrey',
-    lead: 'El talento tech tiene ofertas remotas internacionales sobre la mesa. Le ayudamos a identificarlo, atraerlo y cerrarlo antes que la competencia.',
+    lead: 'El talento tech tiene ofertas remotas internacionales sobre la mesa. Te ayudamos a identificarlo, atraerlo y cerrarlo antes que la competencia.',
     sections: [
       { h: 'Un mercado distinto', html: `<p>Monterrey es un hub tecnológico y los perfiles senior <strong>compiten con ofertas remotas en dólares</strong>. Reclutar tech requiere entender el stack, el mercado y las motivaciones de estos candidatos.</p>` },
       { h: 'Perfiles que reclutamos', html: `<ul>
@@ -299,7 +326,7 @@ const LANDINGS = [
         <li>Infraestructura, DevOps y ciberseguridad.</li>
         <li>Liderazgo: Tech Leads, Engineering Managers, CTO.</li>
       </ul>` },
-      { h: 'Cómo atraemos al talento pasivo', html: `<p>La mayoría de los buenos ingenieros no está aplicando. Los identificamos, los contactamos con un mensaje que respeta su tiempo y conectamos su proyecto con lo que realmente buscan: reto técnico, crecimiento y buen liderazgo.</p>` },
+      { h: 'Cómo atraemos al talento pasivo', html: `<p>La mayoría de los buenos ingenieros no está aplicando. Los identificamos, los contactamos con un mensaje que respeta su tiempo y conectamos tu proyecto con lo que realmente buscan: reto técnico, crecimiento y buen liderazgo.</p>` },
     ],
     faq: [
       { q: '¿Reclutan perfiles para trabajo remoto?', a: 'Sí. Reclutamos perfiles de TI presenciales, híbridos y remotos, en Monterrey y para equipos distribuidos.' },
@@ -312,7 +339,7 @@ const LANDINGS = [
     title: 'Headhunting en San Pedro Garza García | Estratego Talent',
     description: 'Headhunting y búsqueda de ejecutivos en San Pedro Garza García. Búsqueda directa y confidencial de directivos y C-Suite para corporativos de la zona.',
     h1: 'Headhunting en San Pedro Garza García',
-    lead: 'San Pedro concentra a los corporativos más importantes del norte del país. Buscamos de forma directa y confidencial a los líderes que pueden transformar su organización.',
+    lead: 'San Pedro concentra a los corporativos más importantes del norte del país. Buscamos de forma directa y confidencial a los líderes que pueden transformar tu organización.',
     sections: [
       { h: 'Executive search para corporativos', html: `<p>En <strong>San Pedro Garza García</strong> se ubican las matrices de algunas de las empresas más grandes de México. Para esas posiciones directivas, el mejor candidato rara vez está buscando: hay que ir por él con discreción y método.</p>` },
       { h: 'Posiciones que cubrimos', html: `<ul>
@@ -320,7 +347,7 @@ const LANDINGS = [
         <li>Direcciones de Finanzas, Operaciones, Comercial y RH.</li>
         <li>Posiciones de consejo y reportes a corporativo.</li>
       </ul>` },
-      { h: 'Confidencialidad total', html: `<p>Tanto la identidad de su empresa como la de los candidatos se manejan con absoluta discreción. Es indispensable en una comunidad empresarial tan conectada como la de San Pedro.</p>` },
+      { h: 'Confidencialidad total', html: `<p>Tanto la identidad de tu empresa como la de los candidatos se manejan con absoluta discreción. Es indispensable en una comunidad empresarial tan conectada como la de San Pedro.</p>` },
     ],
     faq: [
       { q: '¿Atienden corporativos en San Pedro Garza García?', a: 'Sí. Hacemos headhunting de posiciones directivas y ejecutivas para empresas con sede en San Pedro y toda la zona metropolitana de Monterrey.' },
@@ -338,7 +365,7 @@ function localLanding(zona) {
   return {
     slug: `reclutamiento-en-${slugZona(zona)}`,
     title: `Reclutamiento y Selección en ${zona} | Estratego Talent`,
-    description: `Agencia de reclutamiento y selección de personal en ${zona}, Nuevo León. Especialistas en mandos medios, gerenciales y directivos. Solicite una propuesta sin costo.`,
+    description: `Agencia de reclutamiento y selección de personal en ${zona}, Nuevo León. Especialistas en mandos medios, gerenciales y directivos. Solicita una propuesta sin costo.`,
     h1: `Reclutamiento y selección de personal en ${zona}`,
     lead: `Atraemos al mejor talento para empresas en ${zona} y toda la zona metropolitana de Monterrey, con una metodología que evalúa competencias, fit cultural e integridad.`,
     sections: [
@@ -400,7 +427,7 @@ function landingPage(l) {
     <span class="tag">${esc(l.serviceType)} · Monterrey</span>
     <h1>${esc(l.h1)}</h1>
     <p>${esc(l.lead)}</p>
-    ${directa ? '<a class="btn btn-sal" href="#vacante" style="margin:22px 10px 0 0">Cuéntenos su vacante</a><a class="btn btn-lin" href="#vacante" data-llamada style="margin-top:22px">Agendar una llamada</a>' : '<a class="btn btn-sal" href="https://portal.estratego.com.mx/contacto-empresas" style="margin-top:22px">Solicitar propuesta sin costo →</a>'}
+    ${directa ? '<a class="btn btn-sal" href="#vacante" style="margin:22px 10px 0 0">Cuéntanos tu vacante</a><a class="btn btn-lin" href="#vacante" data-llamada style="margin-top:22px">Agendar una llamada</a>' : '<a class="btn btn-sal" href="https://portal.estratego.com.mx/contacto-empresas" style="margin-top:22px">Solicitar propuesta sin costo →</a>'}
   </div></header>
   <div class="wrap">
     ${l.sections.map(s => `<h2>${esc(s.h)}</h2>${s.html}`).join('')}
@@ -410,11 +437,11 @@ function landingPage(l) {
       ${l.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
     </div>
 
-    ${directa ? `<h2 id="vacante" style="scroll-margin-top:80px">Cuéntenos su vacante</h2>
-    <p>Un consultor le responde en menos de 24 horas. No necesita crear una cuenta.</p>
+    ${directa ? `<h2 id="vacante" style="scroll-margin-top:80px">Cuéntanos tu vacante</h2>
+    <p>Un consultor te responde en menos de 24 horas. No necesitas crear una cuenta.</p>
     ${formVacante(l.slug)}` : `<div class="card" style="margin-top:32px;text-align:center">
       <h3 style="margin-top:0">¿Listo para empezar?</h3>
-      <p class="muted">Cuéntenos qué busca y le respondemos en menos de 24 horas.</p>
+      <p class="muted">Cuéntanos qué buscas y te respondemos en menos de 24 horas.</p>
       <a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Solicitar propuesta →</a>
     </div>`}
   </div>${directa ? '<link rel="stylesheet" href="/assets/vacante.css"><script src="/assets/config.js" defer></script><script src="/assets/vacante.js" defer></script>' : ''}`
@@ -422,8 +449,40 @@ function landingPage(l) {
     title: l.title,
     description: l.description,
     canonical: `${SITE}/${l.slug}.html`,
+    marca: l.marca,
     body,
     jsonLd: landingLD(l),
+  })
+}
+
+/* ===========================================================
+   Guía Salarial 2027  /guia-salarial/  (registro previo)
+   Textos en contenido/guia-salarial.json. Sin descarga hasta que exista el PDF.
+   =========================================================== */
+function guiaPage(t) {
+  return page({
+    title: t.titulo,
+    description: t.bajada,
+    canonical: `${SITE}/guia-salarial/`,
+    imagen: { url: `${SITE}/guia-salarial/guia-salarial-og-1200x630.png`, alt: t.titulo },
+    marca: true,
+    body: `
+  <header class="hero"><div class="gs">
+    <div>
+      <h1>${esc(t.titulo)}</h1>
+      <p>${esc(t.bajada)}</p>
+      <a class="btn btn-sal" href="#registro" style="margin-top:14px">${esc(t.boton)}</a>
+    </div>
+    <img src="/guia-salarial/guia-salarial-portada-1200x1553.webp" width="1200" height="1553" alt="Portada de la guía">
+  </div></header>
+  <div class="gs gs-2">
+    <section>
+      <h2>Qué incluye</h2>
+      <ul class="gs-l">${t.incluye.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </section>
+    <section id="registro" style="scroll-margin-top:80px">${formGuia(t)}</section>
+  </div>
+  <link rel="stylesheet" href="/assets/vacante.css"><script src="/assets/config.js" defer></script><script src="/assets/guia.js" defer></script>`,
   })
 }
 
@@ -592,7 +651,7 @@ function sueldoPage(s) {
     </div>
 
     <div class="card" style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <div><h3 style="margin-top:0">¿Representa a una empresa?</h3><p class="muted" style="font-size:14px">Le ayudamos a definir una oferta competitiva y atraer al mejor talento.</p><a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Solicitar propuesta →</a></div>
+      <div><h3 style="margin-top:0">¿Representa a una empresa?</h3><p class="muted" style="font-size:14px">Te ayudamos a definir una oferta competitiva y atraer al mejor talento.</p><a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Solicitar propuesta →</a></div>
       <div><h3 style="margin-top:0">¿Buscas empleo?</h3><p class="muted" style="font-size:14px">Únete a nuestra bolsa de talento y entérate de vacantes para tu perfil.</p><a class="btn btn-sal" href="https://portal.estratego.com.mx/postulacion">Postularme →</a></div>
     </div>
   </div>`
@@ -1025,6 +1084,7 @@ function sitemap(vacantes, articles = ARTICLES) {
   const urls = [
     { loc:`${SITE}/`, pri:'1.0' },
     ...LANDINGS.map(l => ({ loc:`${SITE}/${l.slug}.html`, pri:'0.9' })),
+    { loc:`${SITE}/guia-salarial/`, pri:'0.8' },
     { loc:`${SITE}/sueldos/`, pri:'0.8' },
     ...SUELDOS.map(s => ({ loc:`${SITE}/sueldos/${s.slug}-monterrey.html`, pri:'0.8' })),
     { loc:`${SITE}/insights/`, pri:'0.7' },
@@ -1046,6 +1106,9 @@ async function main() {
 
   // Landing pages
   for (const l of LANDINGS) await writeFile(join(ROOT, `${l.slug}.html`), landingPage(l))
+
+  await mkdir(join(ROOT, 'guia-salarial'), { recursive: true })
+  await writeFile(join(ROOT, 'guia-salarial', 'index.html'), guiaPage(JSON.parse(await readFile(join(ROOT, 'contenido', 'guia-salarial.json'), 'utf8'))))
 
   // Salary guides (live benchmarks from Supabase, fallback to static)
   SUELDOS = await fetchSueldos()
