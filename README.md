@@ -81,6 +81,12 @@ Configurados en `.claude/launch.json`:
 
 ## Historial de sesiones
 
+### 31 dic 2026 — Recorte de redundancias
+- **Portada:** fuera el WhatsApp de la primera pantalla (queda el flotante), «Ya tengo cuenta», «Enviar correo», «Explorar tabulador completo», la franja con un solo botón en inglés (ahora es enlace en Contacto), los resúmenes de Insights y los enlaces del pie que repetían el menú.
+- **30 días** es siempre el plazo para presentar finalistas; ya no se le llama «tiempo de cierre».
+- **Headhunting:** el botón del menú lleva al formulario de la misma página. **Red global y reportes:** sin emojis ni dato duplicado.
+- **Pendiente:** respaldo de 95%, 30 días y «posiciones cerradas 2025–2026» (benchmark y guía).
+
 ### 31 dic 2026 — Fase 1, entregas de textos integradas
 - Portada, `/headhunting-monterrey.html` y nueva página `/guia-salarial/` (registro previo, sin descarga) con los textos de Muse.
 - Todo el sitio pasó de usted a **tú**; hay una prueba que lo vigila.

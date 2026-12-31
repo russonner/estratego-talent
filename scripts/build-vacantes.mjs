@@ -116,7 +116,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;text-wrap:balance}
 @media(max-width:800px){.hero .gs,.gs-2{grid-template-columns:minmax(0,1fr);gap:32px}.hero .gs{padding:0}.gs img{max-width:240px}h1{font-size:29px}}
 </style>`
 
-function page({ title, description, canonical, body, jsonLd = [], indexar = true, imagen, marca = false }) {
+function page({ title, description, canonical, body, jsonLd = [], indexar = true, imagen, marca = false, formulario = false }) {
   const blocks = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean)
   return `<!DOCTYPE html><html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -157,7 +157,7 @@ li{margin-bottom:6px}
 .faq p{padding:10px 0 16px;color:#5C6B78}
 .muted{color:#5C6B78}
 </style>${marca ? MARCA : ''}</head><body>
-${NAV}
+${formulario ? NAV.replace('https://portal.estratego.com.mx/contacto-empresas', '#vacante').replace('Solicitar propuesta', 'Cuéntanos tu vacante') : NAV}
 ${body}
 ${FOOT}
 ${WA_FLOAT}
@@ -171,7 +171,7 @@ const LANDINGS = [
   {
     slug: 'reclutamiento-y-seleccion-monterrey',
     title: 'Reclutamiento y Selección de Personal en Monterrey | Estratego Talent',
-    description: 'Agencia de reclutamiento y selección en Monterrey especializada en mandos medios y posiciones directivas. Metodología propia, tiempo de cierre promedio de 30 días.',
+    description: 'Agencia de reclutamiento y selección en Monterrey especializada en mandos medios y posiciones directivas. Metodología propia y finalistas en 30 días en promedio.',
     h1: 'Reclutamiento y selección de personal en Monterrey',
     lead: 'Encontramos al talento que tu empresa necesita en Monterrey y su zona metropolitana, con una metodología propia que va más allá del CV: evaluamos competencias, fit cultural e integridad.',
     sections: [
@@ -186,7 +186,7 @@ const LANDINGS = [
         <li>Construcción y real estate</li>
       </ul>` },
       { h: '¿Por qué Estratego Talent?', html: `<ul>
-        <li><strong>Tiempo de cierre promedio de 30 días</strong> por vacante.</li>
+        <li><strong>Finalistas en 30 días</strong> en promedio.</li>
         <li>Cada búsqueda empieza desde cero, con el perfil real del puesto.</li>
         <li>95% de candidatos colocados con retención mayor a 12 meses.</li>
         <li><strong>Garantía de reposición:</strong> 6 meses en posiciones gerenciales y 12 meses en dirección y C-suite.</li>
@@ -194,7 +194,7 @@ const LANDINGS = [
     ],
     faq: [
       { q: '¿Cuánto cuesta una agencia de reclutamiento en Monterrey?', a: 'El costo se calcula como un porcentaje del sueldo anual de la posición, y varía según el nivel del puesto y la dificultad de la búsqueda. Solicita una propuesta sin costo y te damos una cotización clara.' },
-      { q: '¿Cuánto tarda el proceso de reclutamiento?', a: 'Nuestro tiempo de cierre promedio es de 30 días desde el levantamiento del perfil hasta la presentación de candidatos finalistas. Las posiciones directivas pueden tomar un poco más.' },
+      { q: '¿Cuánto tarda el proceso de reclutamiento?', a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de candidatos finalistas. Las posiciones directivas pueden tomar un poco más.' },
       { q: '¿Ofrecen garantía?', a: garantia() },
       { q: '¿Atienden empresas fuera de Monterrey?', a: 'Sí, atendemos toda la zona metropolitana de Monterrey y posiciones en el resto de México y Latinoamérica.' },
     ],
@@ -381,7 +381,7 @@ function localLanding(zona) {
     ],
     faq: [
       { q: `¿Atienden empresas en ${zona}?`, a: `Sí. Damos servicio de reclutamiento y selección a empresas en ${zona} y toda la zona metropolitana de Monterrey, Nuevo León.` },
-      { q: '¿Cuánto tarda el proceso?', a: 'Nuestro tiempo de cierre promedio es de 30 días desde el levantamiento del perfil hasta la presentación de finalistas.' },
+      { q: '¿Cuánto tarda el proceso?', a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de finalistas.' },
       { q: '¿Ofrecen garantía de reposición?', a: garantia() },
     ],
     serviceType: 'Reclutamiento y selección de personal',
@@ -450,6 +450,7 @@ function landingPage(l) {
     description: l.description,
     canonical: `${SITE}/${l.slug}.html`,
     marca: l.marca,
+    formulario: directa,
     body,
     jsonLd: landingLD(l),
   })
@@ -974,7 +975,7 @@ const ARTICLES = [
       { h: 'Cómo acelerar sin perder calidad', html: `<p>Define el perfil real desde el inicio, acota a pocos tomadores de decisión, agiliza las agendas y apóyate en evaluaciones en línea para filtrar rápido. Una agencia con red de candidatos pasivos reduce el tiempo de búsqueda.</p>` },
     ],
     faq: [
-      { q: '¿Cuál es el tiempo de cierre promedio de Estratego Talent?', a: 'Nuestro promedio es de alrededor de 30 días para mandos medios, desde el levantamiento del perfil hasta la presentación de finalistas. Las posiciones directivas pueden tomar más.' },
+      { q: '¿En cuánto tiempo presenta finalistas Estratego Talent?', a: 'Nuestro promedio es de alrededor de 30 días para mandos medios, desde el levantamiento del perfil hasta la presentación de finalistas. Las posiciones directivas pueden tomar más.' },
     ],
   },
   {

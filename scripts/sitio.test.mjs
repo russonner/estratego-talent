@@ -106,3 +106,25 @@ test('headhunting Monterrey: propuesta, cinco pasos, tiempos y garantía de 12 m
 test('domicilio: el mismo en portada, servicios y páginas por puesto', () => {
   for (const f of ['index.html', 'headhunting-monterrey.html', 'guia-salarial/index.html', 'reclutamiento/director-general-en-monterrey.html']) assert.ok(visible(lee(f)).includes(DOMICILIO), f)
 })
+
+test('portada sin botones ni textos de sobra', () => {
+  const h = lee('index.html'), v = visible(h), veces = (s, x) => s.split(x).length - 1
+  const seccion = id => h.slice(h.indexOf(`id="${id}"`), h.indexOf('</section>', h.indexOf(`id="${id}"`)))
+  const nav = h.slice(h.indexOf('<nav>'), h.indexOf('</nav>')), pie = h.slice(h.indexOf('<footer>'), h.indexOf('</footer>'))
+  assert.equal(veces(seccion('hero'), 'wa.me'), 0, 'WhatsApp en la primera pantalla: ya está el flotante')
+  assert.equal(veces(h, 'portal.estratego.com.mx/login'), 1, 'un solo acceso al portal')
+  assert.doesNotMatch(h, /portal\.estratego\.com\.mx\/tabulador/, 'el tabulador completo incluye puestos operativos')
+  assert.doesNotMatch(v, /Ya tengo cuenta|Enviar correo|sin importar el nivel del puesto/)
+  assert.doesNotMatch(h, /class="intl"/, 'franja vacía con un solo botón')
+  const anclas = s => [...s.matchAll(/href="(#[a-z-]+)"/g)].map(m => m[1])
+  assert.deepEqual(anclas(pie).filter(a => a !== '#hero' && anclas(nav).includes(a)), [], 'el pie no repite el menú')
+  assert.match(seccion('contacto'), /mailto:[^>]*U\.S\. Inquiry[^>]*>Contact us in English/)
+})
+
+test('30 días es el plazo para presentar finalistas, no el de cierre', () => {
+  assert.deepEqual(paginas.filter(f => /cierre promedio(<\/strong>)? (es )?de (<strong>)?30 días/i.test(lee(f))), [])
+})
+
+test('headhunting: el botón del menú lleva al formulario de la misma página', () => {
+  for (const f of ['headhunting-monterrey.html', 'headhunting-san-pedro-garza-garcia.html']) assert.doesNotMatch(lee(f), /contacto-empresas/, f)
+})
