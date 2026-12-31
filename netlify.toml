@@ -22,3 +22,48 @@
   from = "/embedded-recruiting"
   to = "/reclutamiento-y-seleccion-monterrey.html"
   status = 301
+
+[[redirects]]
+  from = "/triage-ia"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301
+
+[[redirects]]
+  from = "/reportes-ejecutivos"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301
+
+[[redirects]]
+  from = "/red-global-npaworldwide"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301
+
+[[redirects]]
+  from = "/manufactura-automotriz-nl"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301
+
+[[redirects]]
+  from = "/headhunting-monterrey.html"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301
+
+[[redirects]]
+  from = "/agencia-de-empleo-monterrey.html"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301
+
+[[redirects]]
+  from = "/reclutamiento-de-personal-operativo-monterrey.html"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301
+
+[[redirects]]
+  from = "/servicios-financieros-san-pedro"
+  to = "/reclutamiento-en-san-pedro-garza-garcia.html"
+  status = 301
+
+[[redirects]]
+  from = "/headhunting-san-pedro-garza-garcia.html"
+  to = "/reclutamiento-en-san-pedro-garza-garcia.html"
+  status = 301

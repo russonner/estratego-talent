@@ -37,6 +37,26 @@ li{margin-bottom:6px}
 .faq summary::-webkit-details-marker{display:none}
 .faq p{padding:10px 0 16px;color:#5C6B78}
 .muted{color:#5C6B78}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;text-wrap:balance}
+.pasos{list-style:none;margin:20px 0 0;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:0 0 22px 56px;margin:0}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1B3A5C;color:#fff;font:700 16px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}
+.pasos li:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:#B8D3D8}
+.pasos h3{margin:0 0 2px;padding-top:4px;font-size:17px;color:#1B3A5C}
+.pasos p{margin:0}
+.gs{max-width:1040px;margin:0 auto}
+.hero .gs{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
+.gs img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 16px 40px rgba(9,25,41,.45)}
+.gs-2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start;padding:48px 24px}
+.gs-2 h2{margin-top:0}
+.gs-l{list-style:none;margin:0}
+.gs-l li{padding:14px 0;margin:0;border-bottom:1px solid #ECE7DF;font-size:17px;line-height:1.5}
+@media(max-width:800px){.hero .gs,.gs-2{grid-template-columns:minmax(0,1fr);gap:32px}.hero .gs{padding:0}.gs img{max-width:240px}h1{font-size:29px}}
 </style></head><body>
 
 <nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 36px;background:#091929;position:sticky;top:0;z-index:100">
@@ -46,7 +66,7 @@ li{margin-bottom:6px}
   </a>
   <div style="display:flex;gap:18px;align-items:center">
     <a href="/vacantes/" style="font-size:13px;color:#B8D3D8;text-decoration:none">Vacantes</a>
-    <a href="https://portal.estratego.com.mx/contacto-empresas" style="font-size:12px;font-weight:600;background:#E8B4A0;color:#0F2540;padding:8px 16px;border-radius:8px;text-decoration:none">Solicitar propuesta</a>
+    <a href="#vacante" style="font-size:12px;font-weight:600;background:#E8B4A0;color:#0F2540;padding:8px 16px;border-radius:8px;text-decoration:none">Cuéntanos tu vacante</a>
   </div>
 </nav>
 
@@ -54,11 +74,17 @@ li{margin-bottom:6px}
     <span class="tag">Reclutamiento y selección de personal · Monterrey</span>
     <h1>Reclutamiento y selección de personal en Monterrey</h1>
     <p>Encontramos al talento que tu empresa necesita en Monterrey y su zona metropolitana, con una metodología propia que va más allá del CV: evaluamos competencias, fit cultural e integridad.</p>
-    <a class="btn btn-sal" href="https://portal.estratego.com.mx/contacto-empresas" style="margin-top:22px">Solicitar propuesta sin costo →</a>
+    <a class="btn btn-sal" href="#vacante" style="margin:22px 10px 0 0">Cuéntanos tu vacante</a><a class="btn btn-lin" href="#vacante" data-llamada style="margin-top:22px">Agendar una llamada</a>
   </div></header>
   <div class="wrap">
     <h2>¿Qué hacemos?</h2><p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de personal especializado, gerencial y directivo</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. La clave es elegir: ayudamos a las empresas a construir equipos sólidos con el talento exacto que necesitan.</p>
-      <p>Cada proceso incluye definición del perfil real (no el de papel), búsqueda activa de candidatos pasivos, entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p><h2>Industrias que atendemos</h2><ul>
+      <p>Cada proceso incluye definición del perfil real (no el de papel), búsqueda activa de candidatos pasivos, entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p><h2>Búsqueda directa y confidencial</h2><p>El mejor candidato para una gerencia o una dirección rara vez está aplicando a vacantes. Cada búsqueda inicia desde cero: definimos el perfil contigo, mapeamos el mercado y nos acercamos a quien ya está trabajando. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p><h2>Nuestro proceso</h2><ol class="pasos">
+        <li><h3>Mapeo de mercado</h3><p>Delimitamos las empresas y los sectores donde hoy trabaja el perfil que necesitas.</p></li>
+        <li><h3>Identificación</h3><p>Localizamos a los candidatos que cumplen el perfil, aunque no estén buscando empleo.</p></li>
+        <li><h3>Primer contacto confidencial</h3><p>Nos acercamos con discreción, sin revelar el nombre de tu empresa en la primera etapa.</p></li>
+        <li><h3>Evaluación</h3><p>Evaluamos trayectoria, competencias y motivaciones, con psicometría validada.</p></li>
+        <li><h3>Oferta y cierre</h3><p>Acompañamos la oferta, el manejo de la contraoferta y el cierre hasta la contratación.</p></li>
+      </ol><h2>Industrias que atendemos</h2><ul>
         <li>Manufactura y producción</li>
         <li>Servicios financieros y fintech</li>
         <li>Logística y supply chain</li>
@@ -77,23 +103,31 @@ li{margin-bottom:6px}
       <details><summary>¿Cuánto cuesta una agencia de reclutamiento en Monterrey?</summary><p>El costo se calcula como un porcentaje del sueldo anual de la posición, y varía según el nivel del puesto y la dificultad de la búsqueda. Solicita una propuesta sin costo y te damos una cotización clara.</p></details><details><summary>¿Cuánto tarda el proceso de reclutamiento?</summary><p>En promedio, 30 días desde el levantamiento del perfil hasta la presentación de candidatos finalistas. Las posiciones directivas pueden tomar un poco más.</p></details><details><summary>¿Ofrecen garantía?</summary><p>Sí. La garantía de reposición es de 6 meses en posiciones gerenciales y de 12 meses en dirección y C-suite, sin costo adicional. En los demás niveles cubre el periodo de prueba.</p></details><details><summary>¿Atienden empresas fuera de Monterrey?</summary><p>Sí, atendemos toda la zona metropolitana de Monterrey y posiciones en el resto de México y Latinoamérica.</p></details>
     </div>
 
-    <div class="card" style="margin-top:32px;text-align:center">
-      <h3 style="margin-top:0">¿Listo para empezar?</h3>
-      <p class="muted">Cuéntanos qué buscas y te respondemos en menos de 24 horas.</p>
-      <a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Solicitar propuesta →</a>
-    </div>
+    <h2 id="vacante" style="scroll-margin-top:80px">Cuéntanos tu vacante</h2>
+    <p>Un consultor te responde en menos de 24 horas. No necesitas crear una cuenta.</p>
+    <form class="fv" data-pagina="reclutamiento-y-seleccion-monterrey" novalidate>
+  <div class="fv-g">
+    <label>Empresa<input name="empresa" autocomplete="organization" maxlength="160" required></label>
+    <label>Nombre<input name="nombre" autocomplete="name" maxlength="160" required></label>
+    <label>Correo<input name="correo" type="email" autocomplete="email" maxlength="200" required></label>
+    <label>Teléfono <span data-opcional>(opcional)</span><input name="telefono" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="fv-a">Puesto que necesitas cubrir<input name="puesto" maxlength="200" placeholder="Por ejemplo, director de operaciones" required></label>
+    <label>¿Cómo prefieres que te respondamos?<select name="medio"><option>Correo</option><option>Llamada</option><option>WhatsApp</option></select></label>
+    <label data-horario hidden>Día y hora que te acomodan<input name="horario" maxlength="120" placeholder="Por ejemplo, martes por la tarde"></label>
   </div>
+  <label class="fv-x" aria-hidden="true">No llenes este campo<input name="sitio" tabindex="-1" autocomplete="off"></label>
+  <label class="fv-c"><input type="checkbox" name="privacidad" required><span>Acepto el <a href="https://portal.estratego.com.mx/aviso-de-privacidad" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
+  <p class="fv-e" role="alert" hidden></p>
+  <button type="submit">Enviar</button>
+</form>
+  </div><link rel="stylesheet" href="/assets/vacante.css"><script src="/assets/config.js" defer></script><script src="/assets/vacante.js" defer></script>
 
 <footer style="background:#091929;color:rgba(255,255,255,.6);padding:36px;text-align:center;font-size:13px;line-height:1.9">
   <div style="margin-bottom:8px">
     <a href="/reclutamiento-y-seleccion-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento Monterrey</a> ·
-    <a href="/headhunting-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Headhunting</a> ·
     <a href="/reclutamiento-ti-tecnologia-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento TI</a> ·
     <a href="/estudios-socioeconomicos-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Estudios socioeconómicos</a> ·
     <a href="/pruebas-psicometricas-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Psicometría</a> ·
-    <a href="/triage-ia/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Triage IA</a> ·
-    <a href="/reportes-ejecutivos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reportes ejecutivos</a> ·
-    <a href="/red-global-npaworldwide/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Red global NPA</a> ·
     <a href="/sueldos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Sueldos</a> ·
     <a href="/guia-salarial/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Guía Salarial 2027</a> ·
     <a href="/calculadoras/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Calculadoras</a> ·

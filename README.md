@@ -30,7 +30,7 @@ Se ejecuta en el build de Vercel (`npm run build`). Lee de Supabase con `SUPABAS
   tabla está vacía, usa `SUELDOS_FALLBACK` (array estático). Genera FAQPage + BreadcrumbList JSON-LD.
 - **Bolsa de empleo** ← tabla `vacantes` (`publica = true`, `status = activa`). Genera **JobPosting**
   schema para Google Jobs.
-- **Landings** de servicios + locales (reclutamiento, headhunting, psicometría, estudios — Monterrey).
+- **Landings** de servicios + locales (reclutamiento, TI, psicometría, estudios — Monterrey).
 - **Sitemap unificado** + `index.html` con Organization + LocalBusiness JSON-LD.
 
 > ⚠️ Editar un benchmark en el portal (`/admin/sueldos`) actualiza la base, pero la guía estática se
@@ -81,13 +81,19 @@ Configurados en `.claude/launch.json`:
 
 ## Historial de sesiones
 
+### 31 dic 2026 — Solo seis servicios (decisión de Alejandro)
+- **Quedan:** reclutamiento y selección, reclutamiento de TI, psicometría, estudios socioeconómicos (sin precio), desarrollo organizacional, y análisis y estructura de sueldos y salarios.
+- **Retirados y redirigidos** (`vercel.json`): Headhunting (2 páginas), Triage IA, Reportes ejecutivos, Red global NPA, Manufactura, Servicios Financieros, Personal operativo y Agencia de empleo. También sale «Equipo consultivo». Una prueba vigila que no regresen.
+- Los cinco pasos, la confidencialidad y el formulario de Headhunting pasaron a `/reclutamiento-y-seleccion-monterrey.html`.
+- Con las páginas por sector salieron cifras y testimonios sin respaldo.
+
 ### 31 dic 2026 — Sueldos con fuente correcta y enfoque de alto perfil
 - **Benchmark y Guía Salarial:** dicen «estimación de mercado»; ya no afirman salir de cierres propios (no hay cierres registrados: tabulador con 0 muestras). La portada de la guía pierde «Datos de cierres reales».
 - **Benchmark:** solo empresa mediana y corporativo.
 - **Pie de servicios:** sin «Agencia de empleo» ni «Personal operativo»; las páginas siguen vivas y en el sitemap.
 - **Triage IA:** el ejemplo ya no nombra empresas reales.
 - **Retirados Talent Sprints y Embedded** (decisión de Alejandro: no reconoce esa oferta). Sus direcciones llevan a Reclutamiento Monterrey. Los módulos del panel interno siguen en `estratego-app`.
-- **Pendiente de Alejandro:** revisar los demás servicios y precios publicados; respaldo de 95% y 30 días.
+- **Pendiente de Alejandro:** respaldo de 95% y 30 días.
 
 ### 31 dic 2026 — Recorte de redundancias
 - **Portada:** fuera el WhatsApp de la primera pantalla (queda el flotante), «Ya tengo cuenta», «Enviar correo», «Explorar tabulador completo», la franja con un solo botón en inglés (ahora es enlace en Contacto), los resúmenes de Insights y los enlaces del pie que repetían el menú.

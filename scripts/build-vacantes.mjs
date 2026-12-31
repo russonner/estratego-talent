@@ -57,13 +57,9 @@ const FOOT = `
 <footer style="background:#091929;color:rgba(255,255,255,.6);padding:36px;text-align:center;font-size:13px;line-height:1.9">
   <div style="margin-bottom:8px">
     <a href="/reclutamiento-y-seleccion-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento Monterrey</a> ·
-    <a href="/headhunting-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Headhunting</a> ·
     <a href="/reclutamiento-ti-tecnologia-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento TI</a> ·
     <a href="/estudios-socioeconomicos-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Estudios socioeconómicos</a> ·
     <a href="/pruebas-psicometricas-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Psicometría</a> ·
-    <a href="/triage-ia/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Triage IA</a> ·
-    <a href="/reportes-ejecutivos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reportes ejecutivos</a> ·
-    <a href="/red-global-npaworldwide/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Red global NPA</a> ·
     <a href="/sueldos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Sueldos</a> ·
     <a href="/guia-salarial/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Guía Salarial 2027</a> ·
     <a href="/calculadoras/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Calculadoras</a> ·
@@ -89,7 +85,7 @@ const FOOT = `
   </div>
 </footer>`
 
-// Tipografías de marca y bloques de las páginas con texto editorial (headhunting y guía).
+// Tipografías de marca y bloques de las páginas con texto editorial (reclutamiento y guía).
 const MARCA = `
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -170,9 +166,19 @@ const LANDINGS = [
     description: 'Agencia de reclutamiento y selección en Monterrey especializada en mandos medios y posiciones directivas. Metodología propia y finalistas en 30 días en promedio.',
     h1: 'Reclutamiento y selección de personal en Monterrey',
     lead: 'Encontramos al talento que tu empresa necesita en Monterrey y su zona metropolitana, con una metodología propia que va más allá del CV: evaluamos competencias, fit cultural e integridad.',
+    marca: true,
+    formulario: true,
     sections: [
       { h: '¿Qué hacemos?', html: `<p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de personal especializado, gerencial y directivo</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. La clave es elegir: ayudamos a las empresas a construir equipos sólidos con el talento exacto que necesitan.</p>
       <p>Cada proceso incluye definición del perfil real (no el de papel), búsqueda activa de candidatos pasivos, entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p>` },
+      { h: 'Búsqueda directa y confidencial', html: `<p>El mejor candidato para una gerencia o una dirección rara vez está aplicando a vacantes. Cada búsqueda inicia desde cero: definimos el perfil contigo, mapeamos el mercado y nos acercamos a quien ya está trabajando. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p>` },
+      { h: 'Nuestro proceso', html: `<ol class="pasos">
+        <li><h3>Mapeo de mercado</h3><p>Delimitamos las empresas y los sectores donde hoy trabaja el perfil que necesitas.</p></li>
+        <li><h3>Identificación</h3><p>Localizamos a los candidatos que cumplen el perfil, aunque no estén buscando empleo.</p></li>
+        <li><h3>Primer contacto confidencial</h3><p>Nos acercamos con discreción, sin revelar el nombre de tu empresa en la primera etapa.</p></li>
+        <li><h3>Evaluación</h3><p>Evaluamos trayectoria, competencias y motivaciones, con psicometría validada.</p></li>
+        <li><h3>Oferta y cierre</h3><p>Acompañamos la oferta, el manejo de la contraoferta y el cierre hasta la contratación.</p></li>
+      </ol>` },
       { h: 'Industrias que atendemos', html: `<ul>
         <li>Manufactura y producción</li>
         <li>Servicios financieros y fintech</li>
@@ -195,33 +201,6 @@ const LANDINGS = [
       { q: '¿Atienden empresas fuera de Monterrey?', a: 'Sí, atendemos toda la zona metropolitana de Monterrey y posiciones en el resto de México y Latinoamérica.' },
     ],
     serviceType: 'Reclutamiento y selección de personal',
-  },
-  {
-    slug: 'headhunting-monterrey',
-    title: 'Headhunting y Búsqueda de Ejecutivos en Monterrey | Estratego Talent',
-    description: 'Headhunting especializado en Monterrey para posiciones directivas y C-Suite. Búsqueda discreta de candidatos pasivos de alto nivel.',
-    h1: 'Headhunting y búsqueda de ejecutivos en Monterrey',
-    lead: 'El mejor candidato para una dirección rara vez está aplicando a vacantes. Nuestra labor es identificarlo, contactarlo con discreción y despertar su interés en tu proyecto.',
-    marca: true,
-    sections: [
-      { h: 'Búsqueda directa, confidencial y desde cero', html: `<p>Trabajamos posiciones de Dirección General, Finanzas, Operaciones, Comercial, Recursos Humanos y Tecnología en Monterrey y Nuevo León. Cada búsqueda inicia desde cero: definimos el perfil contigo, mapeamos el mercado y nos acercamos a candidatos pasivos. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p>` },
-      { h: 'Nuestro proceso de executive search', html: `<ol class="pasos">
-        <li><h3>Mapeo de mercado</h3><p>Delimitamos las empresas y los sectores donde hoy trabaja el perfil que necesitas.</p></li>
-        <li><h3>Identificación</h3><p>Localizamos a los candidatos que cumplen el perfil, aunque no estén buscando empleo.</p></li>
-        <li><h3>Primer contacto confidencial</h3><p>Nos acercamos con discreción, sin revelar el nombre de tu empresa en la primera etapa.</p></li>
-        <li><h3>Evaluación</h3><p>Evaluamos trayectoria, competencias y motivaciones, con psicometría validada.</p></li>
-        <li><h3>Oferta y cierre</h3><p>Acompañamos la oferta, el manejo de la contraoferta y el cierre hasta la contratación.</p></li>
-      </ol>` },
-      { h: 'Tiempos de una búsqueda directiva', html: `<p>En promedio presentamos finalistas en 30 días desde el levantamiento del perfil. Las posiciones de dirección y C-suite pueden tomar más tiempo: te lo decimos desde el inicio, con retroalimentación permanente.</p>` },
-      { h: 'Garantía de reposición de 12 meses', html: `<p>En posiciones de dirección y C-suite, si la persona contratada no permanece en el puesto durante los primeros 12 meses, repetimos la búsqueda sin costo adicional.</p>` },
-    ],
-    faq: [
-      { q: '¿Qué diferencia al headhunting del reclutamiento normal?', a: 'El headhunting busca de forma directa y confidencial a candidatos pasivos de alto nivel, en lugar de esperar postulaciones. Es ideal para posiciones directivas y críticas.' },
-      { q: '¿Manejan la búsqueda con confidencialidad?', a: 'Sí. Tanto la identidad de tu empresa como la de los candidatos se manejan con total discreción durante todo el proceso.' },
-      { q: '¿Cuánto tarda la búsqueda?', a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de finalistas. Las posiciones directivas pueden tomar más tiempo.' },
-      { q: '¿Ofrecen garantía de reposición?', a: garantia('direccion') },
-    ],
-    serviceType: 'Headhunting ejecutivo',
   },
   {
     slug: 'estudios-socioeconomicos-monterrey',
@@ -266,49 +245,6 @@ const LANDINGS = [
     serviceType: 'Pruebas psicométricas',
   },
   {
-    slug: 'agencia-de-empleo-monterrey',
-    title: 'Agencia de Empleo en Monterrey | Estratego Talent',
-    description: 'Agencia de empleo en Monterrey que conecta a empresas con talento evaluado para posiciones operativas, especializadas y de mando. Bolsa de talento activa.',
-    h1: 'Agencia de empleo en Monterrey',
-    lead: 'Conectamos a las empresas de Monterrey con el talento que necesitan y a los profesionales con las oportunidades correctas, con un proceso de evaluación serio en ambos lados.',
-    sections: [
-      { h: 'Para empresas', html: `<p>Como <strong>agencia de empleo en Monterrey</strong>, te ayudamos a cubrir vacantes con candidatos previamente evaluados en competencias, comportamiento e integridad. Cubrimos desde posiciones operativas hasta perfiles especializados y de mando.</p>` },
-      { h: 'Para candidatos', html: `<p>Si buscas empleo en Monterrey, únete a nuestra bolsa de talento. Te consideramos para vacantes que coinciden con tu perfil y te acompañamos durante el proceso de selección, sin costo para ti.</p>` },
-      { h: '¿Por qué una agencia y no buscar por tu cuenta?', html: `<ul>
-        <li>Acceso a vacantes que no se publican abiertamente.</li>
-        <li>Evaluación profesional que respalda tu candidatura.</li>
-        <li>Acompañamiento real durante todo el proceso.</li>
-      </ul>` },
-    ],
-    faq: [
-      { q: '¿Cobran a los candidatos?', a: 'No. El servicio para candidatos es gratuito. A las empresas se les cobra por la búsqueda y selección.' },
-      { q: '¿Qué tipo de vacantes manejan?', a: 'Posiciones operativas, especializadas, gerenciales y directivas en Monterrey y su zona metropolitana.' },
-    ],
-    serviceType: 'Agencia de empleo',
-  },
-  {
-    slug: 'reclutamiento-de-personal-operativo-monterrey',
-    title: 'Reclutamiento de Personal Operativo en Monterrey | Estratego Talent',
-    description: 'Reclutamiento de personal operativo y de planta en Monterrey para manufactura, logística y producción. Procesos por volumen, rápidos y confiables.',
-    h1: 'Reclutamiento de personal operativo en Monterrey',
-    lead: 'Cubrimos tus necesidades de personal operativo y de planta en Monterrey con procesos ágiles por volumen, sin sacrificar la verificación que evita rotación.',
-    sections: [
-      { h: 'Reclutamiento por volumen', html: `<p>El corredor industrial de Monterrey demanda <strong>personal operativo de forma constante</strong>. Manejamos procesos masivos para manufactura, logística y producción con tiempos de respuesta cortos.</p>` },
-      { h: 'Rápido, pero verificado', html: `<p>Velocidad no significa improvisar. Validamos datos, referencias y, cuando aplica, aplicamos estudio socioeconómico para reducir la rotación temprana que tanto cuesta en operaciones.</p>` },
-      { h: 'Perfiles que cubrimos', html: `<ul>
-        <li>Operadores de producción y maquinaria.</li>
-        <li>Personal de almacén y logística.</li>
-        <li>Técnicos de mantenimiento.</li>
-        <li>Supervisores de línea y de turno.</li>
-      </ul>` },
-    ],
-    faq: [
-      { q: '¿Manejan contrataciones por volumen?', a: 'Sí. Tenemos procesos diseñados para cubrir múltiples posiciones operativas en plazos cortos, frecuentes en la industria de Monterrey.' },
-      { q: '¿Cómo reducen la rotación en personal operativo?', a: 'Con verificación de datos y referencias, evaluación de permanencia y, cuando aplica, estudio socioeconómico antes de la contratación.' },
-    ],
-    serviceType: 'Reclutamiento de personal operativo',
-  },
-  {
     slug: 'reclutamiento-ti-tecnologia-monterrey',
     title: 'Reclutamiento de TI y Tecnología en Monterrey | Estratego Talent',
     description: 'Reclutamiento especializado de perfiles de TI y tecnología en Monterrey: desarrolladores, datos, infraestructura y liderazgo tech. Compite por el mejor talento.',
@@ -330,29 +266,6 @@ const LANDINGS = [
     ],
     serviceType: 'Reclutamiento de TI y tecnología',
   },
-  {
-    slug: 'headhunting-san-pedro-garza-garcia',
-    title: 'Headhunting en San Pedro Garza García | Estratego Talent',
-    description: 'Headhunting y búsqueda de ejecutivos en San Pedro Garza García. Búsqueda directa y confidencial de directivos y C-Suite para corporativos de la zona.',
-    h1: 'Headhunting en San Pedro Garza García',
-    lead: 'San Pedro concentra a los corporativos más importantes del norte del país. Buscamos de forma directa y confidencial a los líderes que pueden transformar tu organización.',
-    sections: [
-      { h: 'Executive search para corporativos', html: `<p>En <strong>San Pedro Garza García</strong> se ubican las matrices de algunas de las empresas más grandes de México. Para esas posiciones directivas, el mejor candidato rara vez está buscando: hay que ir por él con discreción y método.</p>` },
-      { h: 'Posiciones que cubrimos', html: `<ul>
-        <li>Dirección General y dirección de unidad de negocio.</li>
-        <li>Direcciones de Finanzas, Operaciones, Comercial y RH.</li>
-        <li>Posiciones de consejo y reportes a corporativo.</li>
-      </ul>` },
-      { h: 'Confidencialidad total', html: `<p>Tanto la identidad de tu empresa como la de los candidatos se manejan con absoluta discreción. Es indispensable en una comunidad empresarial tan conectada como la de San Pedro.</p>` },
-    ],
-    faq: [
-      { q: '¿Atienden corporativos en San Pedro Garza García?', a: 'Sí. Hacemos headhunting de posiciones directivas y ejecutivas para empresas con sede en San Pedro y toda la zona metropolitana de Monterrey.' },
-      { q: '¿El proceso es confidencial?', a: 'Totalmente. La identidad de la empresa y de los candidatos se maneja con discreción durante todo el proceso.' },
-      { q: '¿Cuánto tarda la búsqueda?', a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de finalistas. Las posiciones directivas pueden tomar más tiempo.' },
-      { q: '¿Ofrecen garantía de reposición?', a: garantia('direccion') },
-    ],
-    serviceType: 'Headhunting ejecutivo',
-  },
 ]
 
 // Landings locales por zona (SEO local "reclutamiento en <zona>")
@@ -369,10 +282,11 @@ function localLanding(zona) {
       <p>Cada búsqueda incluye definición del perfil real, búsqueda de candidatos pasivos, entrevistas por competencias, psicometría y verificación de referencias.</p>` },
       { h: `Servicios para empresas en ${zona}`, html: `<ul>
         <li>Reclutamiento y selección de personal</li>
-        <li>Headhunting de posiciones directivas</li>
-        <li>Estudios socioeconómicos con visita domiciliaria</li>
+        <li>Reclutamiento de TI</li>
         <li>Pruebas psicométricas validadas</li>
-        <li>Encuestas y benchmarking de sueldos</li>
+        <li>Estudios socioeconómicos con visita domiciliaria</li>
+        <li>Desarrollo organizacional</li>
+        <li>Análisis y estructura de sueldos y salarios</li>
       </ul>` },
     ],
     faq: [
@@ -417,7 +331,7 @@ function landingLD(l) {
 }
 
 function landingPage(l) {
-  const directa = /^headhunting-/.test(l.slug) // formulario en la página, sin pasar por el portal
+  const directa = l.formulario // formulario en la página, sin pasar por el portal
   const body = `
   <header class="hero"><div class="in">
     <span class="tag">${esc(l.serviceType)} · Monterrey</span>
@@ -1070,7 +984,7 @@ function insightsHub(articles = ARTICLES) {
     <p class="muted" style="font-size:14px">${esc(a.description)}</p></a>`).join('')
   return page({
     title: 'Insights — Reclutamiento y talento en Monterrey | Estratego Talent',
-    description: 'Artículos prácticos sobre reclutamiento, selección, headhunting y gestión de talento en Monterrey y México.',
+    description: 'Artículos prácticos sobre reclutamiento, selección y gestión de talento en Monterrey y México.',
     canonical: `${SITE}/insights/`,
     jsonLd: { '@context':'https://schema.org', '@type':'CollectionPage', name:'Insights — Estratego Talent', url:`${SITE}/insights/` },
     body: `<header class="hero"><div class="in"><span class="tag">Insights</span><h1>Perspectiva del mercado de talento</h1><p>Ideas prácticas sobre reclutamiento, selección y liderazgo en Monterrey y México.</p></div></header><div class="wrap">${items}</div>`,
