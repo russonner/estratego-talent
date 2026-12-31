@@ -1,0 +1,33 @@
+.fv{background:#fff;border:1px solid #ECE7DF;border-radius:16px;padding:24px;color:#1B2A38;text-align:left}
+.fv [hidden]{display:none}
+.fv-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fv label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#1B2A38}
+.fv label span{font-weight:400;color:#4F5F6D}
+.fv .fv-g label:has([data-opcional]){display:grid;grid-template-columns:auto 1fr;column-gap:5px}
+.fv .fv-g label:has([data-opcional]) input{grid-column:1/-1}
+.fv-g input,.fv-g select{width:100%;height:46px;padding:0 12px;font:400 16px/1.2 'Inter',-apple-system,'Segoe UI',sans-serif;color:#1B2A38;background:#fff;border:1px solid #8A97A3;border-radius:8px}
+.fv input::placeholder{color:#66737F}
+.fv-g input:focus-visible,.fv-g select:focus-visible,.fv button:focus-visible,.fv-c input:focus-visible{outline:3px solid #7BA7B0;outline-offset:1px}
+.fv [aria-invalid=true]{border-color:#B3402A}
+.fv .fv-a{grid-column:1/-1}
+.fv .fv-x{position:absolute;left:-9999px}
+.fv .fv-c{flex-direction:row;align-items:center;gap:10px;margin-top:16px;min-height:44px}
+.fv-c input{width:20px;height:20px;flex-shrink:0;accent-color:#1B3A5C}
+.fv-c a{color:#1B3A5C}
+.fv-e{color:#9A3320;font-size:14px;font-weight:600;margin:8px 0 0}
+.fv button{margin-top:12px;min-height:48px;padding:0 28px;font:700 16px 'Plus Jakarta Sans','Inter',-apple-system,sans-serif;color:#fff;background:#1B3A5C;border:0;border-radius:10px;cursor:pointer}
+.fv button:hover{background:#0F2540}
+.fv button:disabled{opacity:.6;cursor:default}
+.fv-ok{background:#fff;border:1px solid #ECE7DF;border-radius:16px;padding:28px 24px;color:#1B2A38}
+.fv-ok h3{font-size:20px;color:#1B3A5C;margin:0 0 6px}
+.fv-ok p{font-size:16px;line-height:1.6;margin:0}
+@media(max-width:600px){.fv{padding:18px}.fv-g{grid-template-columns:1fr}.fv button{width:100%}}
+.ps-l{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:28px 44px;margin-top:28px}
+.ps-l img{height:40px;width:auto;max-width:150px;object-fit:contain}
+.ps-t,.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:28px}
+.ps-t blockquote{font-size:17px;line-height:1.6;color:#1B2A38}
+.ps-t figcaption,.ps-s{font-size:14px;color:#4F5F6D;margin-top:8px}
+.ps-t p,.eq p{font-size:15px;line-height:1.6;color:#2C3340}
+.ps-t h3,.eq h3{font-size:17px;color:#1B3A5C}
+.eq img{border-radius:50%;object-fit:cover;margin-bottom:12px}
+.eq a{color:#1B3A5C;font-size:14px;font-weight:600}

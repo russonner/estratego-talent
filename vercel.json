@@ -6,7 +6,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/hub", "destination": "https://portal.estratego.com.mx/hub" },
-    { "source": "/hub/:path*", "destination": "https://portal.estratego.com.mx/hub/:path*" }
+    { "source": "/hub/:path*", "destination": "https://portal.estratego.com.mx/hub/:path*" },
+    { "source": "/api/enviar-notificacion", "destination": "https://portal.estratego.com.mx/api/enviar-notificacion" }
   ],
   "redirects": [
     { "source": "/unete/:slug", "destination": "/unete?ref=:slug", "permanent": false }

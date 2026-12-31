@@ -15,6 +15,11 @@
 - `index.html` — landing principal (CSS y JS inline)
 - `scripts/build-vacantes.mjs` — **motor SEO** (Node): genera landings de servicios/locales,
   hub + guías de sueldos, bolsa de empleo y sitemap. Ver sección "Motor SEO".
+- `scripts/sitio.mjs` — piezas compartidas: **garantía por nivel** (única fuente de los meses), enlaces legales y formulario corto
+- `scripts/build-portada.mjs` — pinta en `index.html` el formulario, la prueba social y el equipo
+- `contenido/prueba-social.json` y `contenido/equipo.json` — material de clientes y equipo; **vacío = la sección no aparece**
+- `assets/vacante.js` — envía el formulario a `clientes` (prospecto web) y avisa por correo; `assets/config.js` se genera al publicar
+- `npm test` — revisa el sitio generado (correr después de `npm run build`)
 - `vercel.json` — `{ buildCommand: "npm run build", outputDirectory: ".", framework: null }`
 - Salidas generadas: `sueldos/*.html`, `vacantes/*.html`, `*.html` de landings, `sitemap.xml`
 
@@ -115,3 +120,13 @@ Configurados en `.claude/launch.json`:
 ### Sesión 4 — 2026-12-28
 - **Bolsa pública más cuidada:** `fetchVacantes()` usa la función `vacantes_publicadas()` del portal (migración 077) y, mientras no exista, lee como antes. En ambos casos ya no publica el perfil interno (`ideal_profile`) ni el nombre del cliente cuando la búsqueda es confidencial.
 - **Portada nueva, publicada:** título «Elegir bien a quien dirige.» y subtítulo «Una decisión que marca el rumbo.» (PR #1).
+
+### Sesión 5 — 2026-12-31 (Fase 1 del plan comercial, bloque 1)
+- **Portada:** cifras en la primera pantalla (30 días, 95%, garantía 6 y 12 meses, 20+ años), formulario «Cuéntenos su vacante» sin cuenta y opción de llamada. Se quitó «100% búsqueda personalizada» y la frase suelta en inglés.
+- **Un solo discurso:** búsqueda desde cero primero, el portal como respaldo. Fuera «más de 5,000 perfiles».
+- **Garantía por nivel** en portada, servicios y páginas por puesto. Embedded (90 días) y Talent Sprints conservan la suya.
+- **/vacantes/** sin posiciones: `noindex` y fuera del mapa; vuelve sola cuando haya vacantes.
+- **/sueldos/:** las preguntas para buscadores son las mismas que se ven (antes diferían y parecían duplicadas).
+- **Trato de usted** en páginas para empresas; candidatos, calculadoras y artículos siguen de tú.
+- **Aviso de privacidad y derechos ARCO** en todas las páginas.
+- Pendiente: textos finales y portada de la Guía Salarial (Muse); domicilio, términos, clientes y equipo (Alejandro).
