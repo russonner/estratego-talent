@@ -81,7 +81,7 @@ Configurados en `.claude/launch.json`:
 
 ## Historial de sesiones
 
-### 31 dic 2026 — Rediseño de portada y base visual común (propuesta, espera aprobación de Alejandro)
+### 31 dic 2026 — Rediseño de portada y base visual común (opción A, aprobada por Alejandro)
 - **Portada nueva:** «¿En manos de quién pones tu empresa?», para dueños y alta dirección. Un botón, tres datos con respaldo, servicios y proceso en listas, garantía 12/6 y formulario al final.
 - **Base común** (`scripts/sitio.mjs`: `BASE_CSS`, `nav`, `FUENTES`): mismo menú, tipografía, botones y WhatsApp discreto en todas las páginas.
 - **Sin 95% de permanencia ni 30 días promedio** en todo el sitio: no hay registro que los respalde.
