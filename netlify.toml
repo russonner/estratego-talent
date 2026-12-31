@@ -12,3 +12,13 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/talent-sprints"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301
+
+[[redirects]]
+  from = "/embedded-recruiting"
+  to = "/reclutamiento-y-seleccion-monterrey.html"
+  status = 301

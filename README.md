@@ -86,7 +86,8 @@ Configurados en `.claude/launch.json`:
 - **Benchmark:** solo empresa mediana y corporativo.
 - **Pie de servicios:** sin «Agencia de empleo» ni «Personal operativo»; las páginas siguen vivas y en el sitemap.
 - **Triage IA:** el ejemplo ya no nombra empresas reales.
-- **Pendiente de Alejandro:** unir Talent Sprints y Embedded; respaldo de 95% y 30 días.
+- **Retirados Talent Sprints y Embedded** (decisión de Alejandro: no reconoce esa oferta). Sus direcciones llevan a Reclutamiento Monterrey. Los módulos del panel interno siguen en `estratego-app`.
+- **Pendiente de Alejandro:** revisar los demás servicios y precios publicados; respaldo de 95% y 30 días.
 
 ### 31 dic 2026 — Recorte de redundancias
 - **Portada:** fuera el WhatsApp de la primera pantalla (queda el flotante), «Ya tengo cuenta», «Enviar correo», «Explorar tabulador completo», la franja con un solo botón en inglés (ahora es enlace en Contacto), los resúmenes de Insights y los enlaces del pie que repetían el menú.
@@ -145,7 +146,7 @@ Configurados en `.claude/launch.json`:
 ### Sesión 5 — 2026-12-31 (Fase 1 del plan comercial, bloque 1)
 - **Portada:** cifras en la primera pantalla (30 días, 95%, garantía 6 y 12 meses, 20+ años), formulario «Cuéntenos su vacante» sin cuenta y opción de llamada. Se quitó «100% búsqueda personalizada» y la frase suelta en inglés.
 - **Un solo discurso:** búsqueda desde cero primero, el portal como respaldo. Fuera «más de 5,000 perfiles».
-- **Garantía por nivel** en portada, servicios y páginas por puesto. Embedded (90 días) y Talent Sprints conservan la suya.
+- **Garantía por nivel** en portada, servicios y páginas por puesto.
 - **/vacantes/** sin posiciones: `noindex` y fuera del mapa; vuelve sola cuando haya vacantes.
 - **/sueldos/:** las preguntas para buscadores son las mismas que se ven (antes diferían y parecían duplicadas).
 - **Trato de usted** en páginas para empresas; candidatos, calculadoras y artículos siguen de tú.
