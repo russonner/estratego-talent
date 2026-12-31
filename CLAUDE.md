@@ -56,6 +56,8 @@ Sitio web de Estratego Talent en `index.html`. Single-file HTML+CSS+JS.
 | 30 | 🔄 Recruitment Funnel Optimizer | Identificar cuellos de botella en procesos de selección activos: tiempo por etapa, tasa de rechazo, causas de abandono del candidato |
 
 ## Preguntas al usuario (regla permanente de Alejandro)
+- **Siempre en ventana**, también la pregunta con la que se cierra un mensaje. Nunca solo en texto.
+- Si no contesta, la pregunta queda pendiente y se le vuelve a hacer en ventana en la siguiente oportunidad. Su silencio no es un sí.
 - Las preguntas se hacen **una a una, en orden, en ventana** (herramienta de preguntas con opciones), nunca varias juntas en texto.
 - Cada pregunta lleva el contexto necesario para responderla sin leer lo anterior: qué se encontró, qué se propone y qué implica cada opción.
 
