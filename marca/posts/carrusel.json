@@ -1,0 +1,10 @@
+{ "nombre": "carrusel", "formatos": ["post"], "laminas": [
+  { "tipo": "frase", "apoyo": "Cómo buscamos", "titulo": "Cada búsqueda empieza desde cero.", "texto": "Cinco pasos, de la primera conversación al cierre." },
+  { "tipo": "lista", "titulo": "Antes de elegir", "puntos": [
+    { "titulo": "Entendemos tu empresa", "texto": "Conocemos tu cultura, tu equipo y lo que hace que alguien funcione en ese puesto." },
+    { "titulo": "Acordamos a quién buscar", "texto": "Definimos contigo qué debe lograr esa persona y qué necesita para lograrlo." },
+    { "titulo": "Salimos al mercado", "texto": "Buscamos también entre quienes hoy no están buscando cambiar de empresa." } ] },
+  { "tipo": "lista", "titulo": "Para decidir", "inicio": 4, "puntos": [
+    { "titulo": "Evaluamos a fondo", "texto": "Conocemos la capacidad, los motivos y las expectativas de cada finalista, con psicometría validada." },
+    { "titulo": "Te acompañamos hasta el cierre", "texto": "Presentamos solo a quien recomendamos con convicción y seguimos contigo en la oferta y la contraoferta." } ] },
+  { "tipo": "cierre", "titulo": "Hablemos en privado.", "texto": "Cuéntanos a quién necesitas." } ] }

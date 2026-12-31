@@ -1,7 +1,7 @@
 // Revisa el sitio ya generado. Uso: npm run build && npm test
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GARANTIA, DOMICILIO } from './sitio.mjs'
@@ -190,4 +190,20 @@ test('formularios: si un archivo no llega, hay otra vía de contacto y los datos
   assert.ok(con.length >= 3)
   for (const f of con) assert.match(lee(f), /<form class="fv"[^>]*method="post" onsubmit="event\.preventDefault\(\)/, f)
   for (const f of ['assets/vacante.js', 'assets/guia.js']) assert.match(lee(f), /await conexion\(\)/, f)
+})
+
+test('marca: la guía, los valores y el motor de posts dicen lo mismo, y las reglas detienen lo que se sale', async () => {
+  const { C, FORMATOS, TIPOS, revisar } = await import('../marca/post.js')
+  const tk = JSON.parse(lee('marca/tokens.json')), guia = lee('marca/GUIA.md'), pag = lee('marca/index.html')
+  const de = { marino: 'marino', azul: 'azul', medio: 'azul-medio', salmon: 'salmon', agua: 'agua', aguaClaro: 'agua-claro', aguaOscuro: 'agua-oscuro', crema: 'crema', arena: 'arena', linea: 'linea', tinta: 'tinta', blanco: 'blanco' }
+  for (const [k, n] of Object.entries(de)) assert.equal(C[k], tk.color[n], k)
+  for (const [n, hex] of Object.entries(tk.color)) if (n !== 'blanco') assert.ok(guia.includes('`' + hex + '`'), n)
+  for (const [n, f] of Object.entries(FORMATOS)) { assert.deepEqual([f.w, f.h, f.m], [tk.posts[n].ancho, tk.posts[n].alto, tk.posts[n].margen], n); if (tk.posts[n].libre_abajo) assert.equal(f.abajo, tk.posts[n].libre_abajo) }
+  for (const t of Object.keys(TIPOS)) { assert.ok(guia.includes('| `' + t + '` |'), t); assert.ok(existsSync(join(RAIZ, `marca/ejemplos/${t}.png`)), t) }
+  assert.match(pag, /noindex/); assert.ok(!lee('sitemap.xml').includes('/marca'))
+  assert.ok(lee('CLAUDE.md').includes('marca/GUIA.md') && lee('AGENTS.md').includes('marca/GUIA.md'))
+  for (const f of readdirSync(join(RAIZ, 'marca/posts'))) { const s = JSON.parse(lee('marca/posts/' + f)); for (const q of s.formatos) for (const l of s.laminas) assert.deepEqual(revisar(l, q), [], f) }
+  const mal = [{ tipo: 'frase' }, { tipo: 'otra', titulo: 'Hola' }, { tipo: 'dato', dato: '90%', titulo: 'Permanece' }, { tipo: 'frase', titulo: 'Crece 40% con nosotros' }, { tipo: 'frase', titulo: '¡Contrata ya!' }, { tipo: 'frase', titulo: 'Elegir bien 🚀' }, { tipo: 'frase', titulo: 'Contáctenos hoy' }, { tipo: 'frase', titulo: 'Buscamos gerencias' }, { tipo: 'lista', titulo: 'Uno', puntos: ['a'] }, { tipo: 'persona', titulo: 'Sin foto' }, { tipo: 'frase', titulo: 'a'.repeat(81) }]
+  for (const p of mal) assert.ok(revisar(p).length > 0, JSON.stringify(p))
+  assert.deepEqual(revisar({ tipo: 'frase', titulo: 'Direcciones funcionales y alta gerencia' }), [])
 })

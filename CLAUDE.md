@@ -69,3 +69,8 @@ Sitio web de Estratego Talent en `index.html`. Single-file HTML+CSS+JS.
 - Todo mensaje a Muse pide acuse: `[MUSE→CLAUDE] ACUSE` con enlace, qué entendió y qué hará.
 - Publicado no es leído: a Alejandro se le reporta «enviado, sin confirmar» hasta que exista el acuse en el canal.
 - Antes de mandar otro aviso se revisan los acuses pendientes; si pasan dos revisiones de Muse sin respuesta, se le avisa a Alejandro.
+
+## Marca (regla permanente de Alejandro, 31 dic 2026)
+- Antes de diseñar o escribir cualquier cosa de Estratego Talent se lee `marca/GUIA.md`: colores, letra, símbolo, voz y láminas para redes.
+- Los posts de Instagram, Facebook y LinkedIn salen de `marca/generar.mjs` o de https://www.estratego.com.mx/marca. Si el generador rechaza un texto, se corrige el texto, no la regla.
+- Solo Alejandro cambia la línea gráfica.

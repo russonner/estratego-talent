@@ -1,0 +1,2 @@
+{ "nombre": "busqueda", "formatos": ["post", "historia"], "laminas": [
+  { "tipo": "busqueda", "muestra": true, "apoyo": "Búsqueda confidencial", "titulo": "Nombre del puesto", "puntos": ["Ciudad y modalidad", "Qué debe lograr en su primer año", "Experiencia que no puede faltar"], "texto": "Con total confidencialidad y sin costo para ti." } ] }
