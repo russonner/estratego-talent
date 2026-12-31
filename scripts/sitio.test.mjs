@@ -82,6 +82,10 @@ test('portada sin repeticiones: un solo bloque de portal, sin panel interno', ()
 test('equipo: las semblanzas no llevan fechas ni años (regla de Alejandro)', () => {
   const textos = JSON.parse(lee('contenido/equipo.json')).flatMap(p => [p.puesto, p.semblanza, ...p.camino.flatMap(c => [c.lugar, c.papel])])
   assert.deepEqual(textos.filter(t => /\b(19|20)\d\d\b|\baños?\b|\bdécadas?\b/i.test(t)), [])
+  for (const p of JSON.parse(lee('contenido/equipo.json'))) {
+    assert.equal(p.camino[0].lugar, 'Estratego', `${p.nombre}: la trayectoria empieza por Estratego`)
+    assert.ok(p.camino.every(c => !/\bhoy\b/i.test(c.papel)), `${p.nombre}: la trayectoria no dice «hoy»`)
+  }
 })
 
 test('prueba social y equipo: sin material no hay sección; con material, escapa el texto', async () => {
