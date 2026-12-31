@@ -58,3 +58,9 @@ Sitio web de Estratego Talent en `index.html`. Single-file HTML+CSS+JS.
 ## Preguntas al usuario (regla permanente de Alejandro)
 - Las preguntas se hacen **una a una, en orden, en ventana** (herramienta de preguntas con opciones), nunca varias juntas en texto.
 - Cada pregunta lleva el contexto necesario para responderla sin leer lo anterior: qué se encontró, qué se propone y qué implica cada opción.
+
+## Nivel de análisis (regla permanente de Alejandro, dic 2026)
+- Todo pedido se analiza a fondo, con las mejores herramientas y agentes especializados disponibles (UX, RH, mensaje, técnica), antes de proponer.
+- Todo cambio visual se revisa en celular, tableta, laptop y monitor grande, en vertical y horizontal.
+- Sin cabos sueltos: se revisan enlaces, textos repetidos, páginas relacionadas, accesibilidad y producción; lo que quede pendiente se dice.
+- El público son dueños y altos directivos: el nivel de texto y diseño se mide contra las mejores firmas de búsqueda ejecutiva.

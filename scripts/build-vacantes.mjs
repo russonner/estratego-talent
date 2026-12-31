@@ -14,7 +14,7 @@ import { createClient } from '@supabase/supabase-js'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { garantia, LEGAL, configJs, formVacante, formGuia } from './sitio.mjs'
+import { garantia, LEGAL, configJs, formVacante, formGuia, nav, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 // Saca el valor de env limpiando BOM (U+FEFF), zero-width y espacios. Un BOM al
@@ -32,29 +32,17 @@ const LOGO = `${SITE}/logo.png`
    =========================================================== */
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
 
-const NAV = `
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 36px;background:#091929;position:sticky;top:0;z-index:100">
-  <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none">
-    <svg width="26" height="26" viewBox="0 0 100 100"><polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="#E8B4A0"/><rect x="24" y="24" width="52" height="52" fill="#7BA7B0" rx="3"/><circle cx="50" cy="50" r="16" fill="#1B3A5C"/></svg>
-    <span style="font-size:13px;font-weight:600;letter-spacing:.18em;color:#fff;text-transform:uppercase">Estratego Talent</span>
-  </a>
-  <div style="display:flex;gap:18px;align-items:center">
-    <a href="/vacantes/" style="font-size:13px;color:#B8D3D8;text-decoration:none">Vacantes</a>
-    <a href="https://portal.estratego.com.mx/contacto-empresas" style="font-size:12px;font-weight:600;background:#E8B4A0;color:#0F2540;padding:8px 16px;border-radius:8px;text-decoration:none">Solicitar propuesta</a>
-  </div>
-</nav>`
+const NAV = nav()
 
 const WA_NUM = '5218183663346'
 const WA_MSG = 'Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Estratego%20Talent.'
 const WA_FLOAT = `
-<a href="https://wa.me/${WA_NUM}?text=${WA_MSG}" target="_blank" rel="noopener" aria-label="WhatsApp de Estratego Talent"
-  style="position:fixed;right:18px;bottom:18px;z-index:200;display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:600;font-size:14px;text-decoration:none;padding:12px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.22)">
+<aside aria-label="Contacto rápido"><a class="wf" href="https://wa.me/${WA_NUM}?text=${WA_MSG}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.478.649 4.8 1.785 6.813L2 30l7.418-1.744A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm6.334 19.336c-.346-.174-2.046-1.01-2.364-1.124-.317-.116-.548-.174-.778.174-.232.346-.894 1.124-1.096 1.354-.202.232-.404.26-.75.086-.346-.174-1.462-.538-2.786-1.718-1.03-.918-1.724-2.052-1.926-2.398-.202-.346-.022-.532.152-.706.156-.154.346-.404.52-.606.174-.202.232-.346.346-.578.116-.232.058-.434-.028-.608-.086-.174-.778-1.876-1.066-2.568-.28-.674-.566-.582-.778-.594-.202-.012-.434-.014-.666-.014-.232 0-.608.086-.926.434-.318.346-1.21 1.184-1.21 2.886s1.238 3.348 1.412 3.578c.174.232 2.436 3.72 5.902 5.214.824.356 1.468.568 1.97.728.828.264 1.582.226 2.178.138.664-.1 2.046-.836 2.336-1.642.288-.808.288-1.5.202-1.644-.086-.144-.318-.232-.664-.406z"/></svg>
-  <span style="white-space:nowrap">WhatsApp</span>
-</a>`
+</a></aside>`
 
 const FOOT = `
-<footer style="background:#091929;color:rgba(255,255,255,.6);padding:36px;text-align:center;font-size:13px;line-height:1.9">
+<footer style="background:#091929;color:rgba(255,255,255,.75);padding:48px 24px;text-align:center;font-size:14px;line-height:1.9">
   <div style="margin-bottom:8px">
     <a href="/reclutamiento-y-seleccion-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento Monterrey</a> ·
     <a href="/reclutamiento-ti-tecnologia-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento TI</a> ·
@@ -63,7 +51,7 @@ const FOOT = `
     <a href="/sueldos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Sueldos</a> ·
     <a href="/guia-salarial/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Guía Salarial 2027</a> ·
     <a href="/calculadoras/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Calculadoras</a> ·
-    <a href="/insights/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Insights</a> ·
+    <a href="/insights/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Artículos</a> ·
     <a href="/vacantes/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Vacantes</a>
   </div>
   <div style="margin-bottom:12px;display:flex;gap:16px;justify-content:center">
@@ -73,28 +61,17 @@ const FOOT = `
     <a href="https://x.com/estrategotalent" target="_blank" rel="noopener" aria-label="X" style="color:#B8D3D8"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h2.9l-6.34 7.25L21.5 21h-5.84l-4.57-5.98L5.86 21H2.96l6.78-7.75L2.5 3h6l4.13 5.46L17.5 3zm-1.02 16.2h1.6L7.6 4.7H5.88l10.6 14.5z"/></svg></a>
   </div>
   ${LEGAL}
-  © ${new Date().getFullYear()} Estratego Talent · Reclutamiento y selección de personal en Monterrey, Nuevo León.
+  © ${new Date().getFullYear()} Estratego Talent. La Clave Es Elegir.
   <!-- powered-trapecio -->
-  <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:rgba(255,255,255,.42);flex-wrap:wrap">
-    <span>Powered by</span>
-    <a href="https://trapecio.io" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.7);text-decoration:none;font-weight:600">
-      <svg width="15" height="15" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M4 14 L50 14 L43 38 L13 38 Z" fill="#00E6A4"/><path d="M30 44 L72 44 L66 68 L37 68 Z" fill="#00E6A4" opacity="0.5"/></svg>
-      <span style="letter-spacing:.14em">TRAPECIO</span>
-    </a>
-    <span style="opacity:.75">· Tecnología que transforma</span>
-  </div>
+  ${POWERED}
 </footer>`
 
 // Tipografías de marca y bloques de las páginas con texto editorial (reclutamiento y guía).
 const MARCA = `
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif}
-h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;text-wrap:balance}
 .pasos{list-style:none;margin:20px 0 0;counter-reset:p}
 .pasos li{counter-increment:p;position:relative;padding:0 0 22px 56px;margin:0}
-.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1B3A5C;color:#fff;font:700 16px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1B3A5C;color:#fff;font:600 16px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}
 .pasos li:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:#B8D3D8}
 .pasos h3{margin:0 0 2px;padding-top:4px;font-size:17px;color:#1B3A5C}
 .pasos p{margin:0}
@@ -105,7 +82,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;text-wrap:balance}
 .gs-2 h2{margin-top:0}
 .gs-l{list-style:none;margin:0}
 .gs-l li{padding:14px 0;margin:0;border-bottom:1px solid #ECE7DF;font-size:17px;line-height:1.5}
-@media(max-width:800px){.hero .gs,.gs-2{grid-template-columns:minmax(0,1fr);gap:32px}.hero .gs{padding:0}.gs img{max-width:240px}h1{font-size:29px}}
+@media(max-width:800px){.hero .gs,.gs-2{grid-template-columns:minmax(0,1fr);gap:32px}.hero .gs{padding:0}.gs img{max-width:240px}}
 </style>`
 
 function page({ title, description, canonical, body, jsonLd = [], indexar = true, imagen, marca = false, formulario = false }) {
@@ -123,6 +100,7 @@ ${imagen ? `<meta property="og:image" content="${imagen.url}"><meta property="og
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${imagen.url}">` : '<meta name="twitter:card" content="summary">'}
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 93,27 93,73 50,96 7,73 7,27' fill='%23E8B4A0'/%3E%3Crect x='24' y='24' width='52' height='52' fill='%237BA7B0' rx='3'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%231B3A5C'/%3E%3C/svg%3E">
 ${blocks.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join('\n')}
+${FUENTES}
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#FAF8F6;color:#1B2A38;line-height:1.7}
@@ -142,15 +120,16 @@ li{margin-bottom:6px}
 .btn:hover{background:#0F2540}
 .btn-sal{background:#E8B4A0;color:#0F2540}
 .btn-sal:hover{background:#F2D0C3}
-.btn-lin{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .card{background:#fff;border:1px solid #ECE7DF;border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(27,42,56,.04);margin-bottom:14px}
 .faq summary{cursor:pointer;font-weight:600;color:#1B3A5C;padding:14px 0;border-bottom:1px solid #ECE7DF;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq p{padding:10px 0 16px;color:#5C6B78}
 .muted{color:#5C6B78}
-</style>${marca ? MARCA : ''}</head><body>
-${formulario ? NAV.replace('https://portal.estratego.com.mx/contacto-empresas', '#vacante').replace('Solicitar propuesta', 'Cuéntanos tu vacante') : NAV}
+${BASE_CSS}</style>${marca ? MARCA : ''}</head><body>
+${formulario ? nav({ href: '#vacante' }) : NAV}
+<main>
 ${body}
+</main>
 ${FOOT}
 ${WA_FLOAT}
 </body></html>`
@@ -163,15 +142,15 @@ const LANDINGS = [
   {
     slug: 'reclutamiento-y-seleccion-monterrey',
     title: 'Reclutamiento y Selección de Personal en Monterrey | Estratego Talent',
-    description: 'Agencia de reclutamiento y selección en Monterrey especializada en mandos medios y posiciones directivas. Metodología propia y finalistas en 30 días en promedio.',
+    description: 'Consultoría de reclutamiento y selección en Monterrey para direcciones, gerencias y especialistas. Búsqueda confidencial, desde cero y con garantía de hasta 12 meses.',
     h1: 'Reclutamiento y selección de personal en Monterrey',
-    lead: 'Encontramos al talento que tu empresa necesita en Monterrey y su zona metropolitana, con una metodología propia que va más allá del CV: evaluamos competencias, fit cultural e integridad.',
+    lead: 'Buscamos a quien va a dirigir, administrar o resolver lo más importante de tu empresa. Desde cero, con total confidencialidad y con garantía de reposición.',
     marca: true,
     formulario: true,
     sections: [
-      { h: '¿Qué hacemos?', html: `<p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de personal especializado, gerencial y directivo</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. La clave es elegir: ayudamos a las empresas a construir equipos sólidos con el talento exacto que necesitan.</p>
-      <p>Cada proceso incluye definición del perfil real (no el de papel), búsqueda activa de candidatos pasivos, entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p>` },
-      { h: 'Búsqueda directa y confidencial', html: `<p>El mejor candidato para una gerencia o una dirección rara vez está aplicando a vacantes. Cada búsqueda inicia desde cero: definimos el perfil contigo, mapeamos el mercado y nos acercamos a quien ya está trabajando. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p>` },
+      { h: '¿Qué hacemos?', html: `<p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de personal especializado, gerencial y directivo</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. Cada búsqueda se diseña para una sola posición y una sola empresa.</p>
+      <p>Acordamos contigo qué debe lograr esa persona, salimos a buscarla y la conocemos a fondo: entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p>` },
+      { h: 'Búsqueda directa y confidencial', html: `<p>Quien hoy dirige bien rara vez está buscando empleo. Por eso empezamos desde cero: definimos contigo a quién buscar, mapeamos el mercado y nos acercamos a quien ya está trabajando. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p>` },
       { h: 'Nuestro proceso', html: `<ol class="pasos">
         <li><h3>Mapeo de mercado</h3><p>Delimitamos las empresas y los sectores donde hoy trabaja el perfil que necesitas.</p></li>
         <li><h3>Identificación</h3><p>Localizamos a los candidatos que cumplen el perfil, aunque no estén buscando empleo.</p></li>
@@ -188,15 +167,15 @@ const LANDINGS = [
         <li>Construcción y real estate</li>
       </ul>` },
       { h: '¿Por qué Estratego Talent?', html: `<ul>
-        <li><strong>Finalistas en 30 días</strong> en promedio.</li>
-        <li>Cada búsqueda empieza desde cero, con el perfil real del puesto.</li>
-        <li>95% de candidatos colocados con retención mayor a 12 meses.</li>
+        <li><strong>Más de 20 años</strong> buscando a quienes dirigen empresas medianas y grandes.</li>
+        <li><strong>Cada búsqueda empieza desde cero</strong>, con total confidencialidad.</li>
+        <li><strong>Te acompañamos hasta el cierre</strong>, incluida la contraoferta.</li>
         <li><strong>Garantía de reposición:</strong> 6 meses en posiciones gerenciales y 12 meses en dirección y C-suite.</li>
       </ul>` },
     ],
     faq: [
-      { q: '¿Cuánto cuesta una agencia de reclutamiento en Monterrey?', a: 'El costo se calcula como un porcentaje del sueldo anual de la posición, y varía según el nivel del puesto y la dificultad de la búsqueda. Solicita una propuesta sin costo y te damos una cotización clara.' },
-      { q: '¿Cuánto tarda el proceso de reclutamiento?', a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de candidatos finalistas. Las posiciones directivas pueden tomar un poco más.' },
+      { q: '¿Cuánto cuesta una búsqueda?', a: 'El costo se calcula como un porcentaje del sueldo anual de la posición, y varía según el nivel del puesto y la dificultad de la búsqueda. Solicita una propuesta sin costo y te damos una cotización clara.' },
+      { q: '¿Cuánto tarda el proceso de reclutamiento?', a: 'Depende del nivel y de qué tan específica es la posición. Al definir la búsqueda te damos un calendario con fechas.' },
       { q: '¿Ofrecen garantía?', a: garantia() },
       { q: '¿Atienden empresas fuera de Monterrey?', a: 'Sí, atendemos toda la zona metropolitana de Monterrey y posiciones en el resto de México y Latinoamérica.' },
     ],
@@ -274,12 +253,12 @@ function localLanding(zona) {
   return {
     slug: `reclutamiento-en-${slugZona(zona)}`,
     title: `Reclutamiento y Selección en ${zona} | Estratego Talent`,
-    description: `Agencia de reclutamiento y selección de personal en ${zona}, Nuevo León. Especialistas en mandos medios, gerenciales y directivos. Solicita una propuesta sin costo.`,
+    description: `Consultoría de reclutamiento y selección en ${zona}, Nuevo León: direcciones, gerencias y especialistas. Búsqueda confidencial y con garantía.`,
     h1: `Reclutamiento y selección de personal en ${zona}`,
-    lead: `Atraemos al mejor talento para empresas en ${zona} y toda la zona metropolitana de Monterrey, con una metodología que evalúa competencias, fit cultural e integridad.`,
+    lead: `Buscamos a directores, gerentes y especialistas para empresas de ${zona}. Desde cero, con total confidencialidad y con garantía de reposición.`,
     sections: [
       { h: `Reclutamiento especializado en ${zona}`, html: `<p>En Estratego Talent ayudamos a las empresas de <strong>${zona}</strong> a cubrir posiciones especializadas, gerenciales y directivas con candidatos evaluados a profundidad. Conocemos el mercado laboral local y la dinámica industrial de la región.</p>
-      <p>Cada búsqueda incluye definición del perfil real, búsqueda de candidatos pasivos, entrevistas por competencias, psicometría y verificación de referencias.</p>` },
+      <p>Acordamos contigo qué debe lograr esa persona, salimos a buscarla y la conocemos a fondo: entrevistas por competencias, psicometría y verificación de referencias.</p>` },
       { h: `Servicios para empresas en ${zona}`, html: `<ul>
         <li>Reclutamiento y selección de personal</li>
         <li>Reclutamiento de TI</li>
@@ -291,7 +270,7 @@ function localLanding(zona) {
     ],
     faq: [
       { q: `¿Atienden empresas en ${zona}?`, a: `Sí. Damos servicio de reclutamiento y selección a empresas en ${zona} y toda la zona metropolitana de Monterrey, Nuevo León.` },
-      { q: '¿Cuánto tarda el proceso?', a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de finalistas.' },
+      { q: '¿Cuánto tarda el proceso?', a: 'Depende del nivel y de qué tan específica es la posición. Al definir la búsqueda te damos un calendario con fechas.' },
       { q: '¿Ofrecen garantía de reposición?', a: garantia() },
     ],
     serviceType: 'Reclutamiento y selección de personal',
@@ -337,7 +316,7 @@ function landingPage(l) {
     <span class="tag">${esc(l.serviceType)} · Monterrey</span>
     <h1>${esc(l.h1)}</h1>
     <p>${esc(l.lead)}</p>
-    ${directa ? '<a class="btn btn-sal" href="#vacante" style="margin:22px 10px 0 0">Cuéntanos tu vacante</a><a class="btn btn-lin" href="#vacante" data-llamada style="margin-top:22px">Agendar una llamada</a>' : '<a class="btn btn-sal" href="https://portal.estratego.com.mx/contacto-empresas" style="margin-top:22px">Solicitar propuesta sin costo →</a>'}
+    ${directa ? '<a class="btn btn-sal" href="#vacante" data-llamada style="margin-top:22px">Hablemos en privado</a>' : '<a class="btn btn-sal" href="https://portal.estratego.com.mx/contacto-empresas" style="margin-top:22px">Hablemos en privado</a>'}
   </div></header>
   <div class="wrap">
     ${l.sections.map(s => `<h2>${esc(s.h)}</h2>${s.html}`).join('')}
@@ -347,12 +326,12 @@ function landingPage(l) {
       ${l.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
     </div>
 
-    ${directa ? `<h2 id="vacante" style="scroll-margin-top:80px">Cuéntanos tu vacante</h2>
-    <p>Un consultor te responde en menos de 24 horas. No necesitas crear una cuenta.</p>
+    ${directa ? `<h2 id="vacante" style="scroll-margin-top:80px">Cuéntanos a quién buscas</h2>
+    <p>Un consultor te responde en menos de 24 horas. Lo que nos cuentes se queda entre nosotros.</p>
     ${formVacante(l.slug)}` : `<div class="card" style="margin-top:32px;text-align:center">
       <h3 style="margin-top:0">¿Listo para empezar?</h3>
       <p class="muted">Cuéntanos qué buscas y te respondemos en menos de 24 horas.</p>
-      <a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Solicitar propuesta →</a>
+      <a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Cuéntanos a quién buscas</a>
     </div>`}
   </div>${directa ? '<link rel="stylesheet" href="/assets/vacante.css"><script src="/assets/config.js" defer></script><script src="/assets/vacante.js" defer></script>' : ''}`
   return page({
@@ -561,8 +540,8 @@ function sueldoPage(s) {
       ${sueldoFaqs(s).map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
     </div>
 
-    <div class="card" style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <div><h3 style="margin-top:0">¿Representa a una empresa?</h3><p class="muted" style="font-size:14px">Te ayudamos a definir una oferta competitiva y atraer al mejor talento.</p><a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Solicitar propuesta →</a></div>
+    <div class="card" style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px">
+      <div><h3 style="margin-top:0">¿Buscas a alguien para tu empresa?</h3><p class="muted" style="font-size:14px">Te ayudamos a definir una oferta competitiva y atraer al mejor talento.</p><a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Cuéntanos a quién buscas</a></div>
       <div><h3 style="margin-top:0">¿Buscas empleo?</h3><p class="muted" style="font-size:14px">Únete a nuestra bolsa de talento y entérate de vacantes para tu perfil.</p><a class="btn btn-sal" href="https://portal.estratego.com.mx/postulacion">Postularme →</a></div>
     </div>
   </div>`
@@ -579,7 +558,7 @@ function sueldosHub() {
   const year = new Date().getFullYear()
   const items = SUELDOS.map(s => `<a href="/sueldos/${s.slug}-monterrey.html" class="card" style="display:block;text-decoration:none">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <div><h3 style="margin:0 0 4px;color:#1B3A5C">${esc(s.puesto)}</h3><div class="muted" style="font-size:14px">${esc(s.area)}</div></div>
+      <div><h2 class="h3">${esc(s.puesto)}</h2><div class="muted" style="font-size:14px">${esc(s.area)}</div></div>
       <div class="muted" style="font-size:13px;text-align:right">${fmtRange(s.rangos.medio)} MXN/mes</div>
     </div></a>`).join('')
   return page({
@@ -878,14 +857,14 @@ const ARTICLES = [
     sections: [
       { h: 'Tiempos típicos por nivel', html: `<ul>
         <li><strong>Operativo:</strong> de días a un par de semanas, con buena oferta de talento activo.</li>
-        <li><strong>Mandos medios y especialistas:</strong> alrededor de 30 días desde el levantamiento del perfil.</li>
+        <li><strong>Gerencias y especialistas:</strong> de uno a dos meses, según qué tan escaso sea el perfil.</li>
         <li><strong>Directivos y C-Suite:</strong> de uno a tres meses, por la búsqueda de candidatos pasivos.</li>
       </ul>` },
       { h: 'Qué alarga el proceso', html: `<p>Perfiles mal definidos, demasiados entrevistadores, agendas lentas y decisiones que se posponen. El cuello de botella suele estar del lado de la empresa, no del candidato.</p>` },
       { h: 'Cómo acelerar sin perder calidad', html: `<p>Define el perfil real desde el inicio, acota a pocos tomadores de decisión, agiliza las agendas y apóyate en evaluaciones en línea para filtrar rápido. Una agencia con red de candidatos pasivos reduce el tiempo de búsqueda.</p>` },
     ],
     faq: [
-      { q: '¿En cuánto tiempo presenta finalistas Estratego Talent?', a: 'Nuestro promedio es de alrededor de 30 días para mandos medios, desde el levantamiento del perfil hasta la presentación de finalistas. Las posiciones directivas pueden tomar más.' },
+      { q: '¿En cuánto tiempo presenta finalistas Estratego Talent?', a: 'Depende del nivel y de qué tan específica es la posición. Al definir la búsqueda te damos un calendario con fechas.' },
     ],
   },
   {
@@ -897,7 +876,7 @@ const ARTICLES = [
     sections: [
       { h: '1. Metodología, no base de datos', html: `<p>Pregunta cómo definen el perfil y cómo buscan. Una agencia seria <strong>levanta el perfil real</strong> (no el de papel), busca candidatos pasivos y evalúa competencias e integridad, no solo revisa CVs de una base preexistente.</p>` },
       { h: '2. Honorarios y garantía claros', html: `<p>El estándar en México es un porcentaje del sueldo anual del puesto. Exige por escrito el porcentaje, los hitos de pago y la <strong>garantía de reposición</strong> si el candidato no concluye su periodo de prueba.</p>` },
-      { h: '3. Tiempo de cierre y comunicación', html: `<p>Pide su tiempo de cierre promedio (un buen referente son ~30 días para mandos medios) y cómo te reportan el avance. La falta de comunicación es la queja #1 de las empresas.</p>` },
+      { h: '3. Tiempo de cierre y comunicación', html: `<p>Pide un calendario con fechas y pregunta cómo te reportan el avance. La falta de comunicación es la queja #1 de las empresas.</p>` },
       { h: '4. Evaluación más allá del CV', html: `<p>Psicometría validada, verificación de referencias y, para posiciones de confianza, estudios socioeconómicos. Una mala contratación cuesta mucho más que el honorario.</p>` },
     ],
     faq: [
@@ -972,7 +951,7 @@ function articlePage(a) {
       <a href="https://wa.me/?text=${encodeURIComponent(a.title)}%20${encodeURIComponent(`${SITE}/insights/${a.slug}.html`)}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:600;color:#1B3A5C;text-decoration:none;border:1px solid #ECE7DF;border-radius:8px;padding:7px 14px">WhatsApp</a>
       <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(`${SITE}/insights/${a.slug}.html`)}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:600;color:#1B3A5C;text-decoration:none;border:1px solid #ECE7DF;border-radius:8px;padding:7px 14px">X</a>
     </div>
-    <div class="card" style="margin-top:24px"><h3 style="margin-top:0">¿Buscas talento o asesoría?</h3><p class="muted" style="font-size:14px">Cuéntanos tu necesidad y un consultor te contacta.</p><a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Solicitar propuesta →</a></div>
+    <div class="card" style="margin-top:24px"><h3 style="margin-top:0">¿Vas a contratar a alguien clave?</h3><p class="muted" style="font-size:14px">Un consultor te responde en menos de 24 horas.</p><a class="btn" href="https://portal.estratego.com.mx/contacto-empresas">Cuéntanos a quién buscas</a></div>
   </div>`
   return page({ title: `${a.title} | Estratego Talent`, description: a.description, canonical: `${SITE}/insights/${a.slug}.html`, jsonLd: articleLD(a), body })
 }
@@ -980,14 +959,14 @@ function articlePage(a) {
 function insightsHub(articles = ARTICLES) {
   const items = articles.map(a => `<a href="/insights/${a.slug}.html" class="card" style="display:block;text-decoration:none">
     <div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#4A7D88">${esc(a.cat)}</div>
-    <h3 style="margin:6px 0 6px;color:#1B3A5C">${esc(a.title)}</h3>
+    <h2 class="h3">${esc(a.title)}</h2>
     <p class="muted" style="font-size:14px">${esc(a.description)}</p></a>`).join('')
   return page({
     title: 'Insights — Reclutamiento y talento en Monterrey | Estratego Talent',
     description: 'Artículos prácticos sobre reclutamiento, selección y gestión de talento en Monterrey y México.',
     canonical: `${SITE}/insights/`,
     jsonLd: { '@context':'https://schema.org', '@type':'CollectionPage', name:'Insights — Estratego Talent', url:`${SITE}/insights/` },
-    body: `<header class="hero"><div class="in"><span class="tag">Insights</span><h1>Perspectiva del mercado de talento</h1><p>Ideas prácticas sobre reclutamiento, selección y liderazgo en Monterrey y México.</p></div></header><div class="wrap">${items}</div>`,
+    body: `<header class="hero"><div class="in"><span class="tag">Artículos</span><h1>Para decidir mejor a quién contratas</h1><p>Ideas prácticas sobre reclutamiento, selección y liderazgo en Monterrey y México.</p></div></header><div class="wrap">${items}</div>`,
   })
 }
 
