@@ -144,3 +144,13 @@ test('servicios: sin empresas reales en ejemplos inventados y pie sin páginas a
   assert.deepEqual(paginas.filter(f => enlaza.test(lee(f))), [])
   for (const s of ['agencia-de-empleo', 'reclutamiento-de-personal-operativo']) assert.ok(lee('sitemap.xml').includes(`/${s}-monterrey`), s)
 })
+
+test('Talent Sprints y Embedded retirados: sin páginas, enlaces ni menciones, y con redirección', () => {
+  assert.deepEqual(paginas.filter(f => /talent.?sprint|embedded.?recruit|>Embedded</i.test(lee(f))), [])
+  assert.doesNotMatch(lee('sitemap.xml'), /talent-sprints|embedded-recruiting/)
+  const { redirects } = JSON.parse(lee('vercel.json'))
+  for (const s of ['/talent-sprints', '/embedded-recruiting']) {
+    const r = redirects.find(x => x.source === s)
+    assert.equal(r?.destination, '/reclutamiento-y-seleccion-monterrey.html', s); assert.equal(r.permanent, true)
+  }
+})
