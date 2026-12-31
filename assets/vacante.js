@@ -1,4 +1,4 @@
-// Formulario «Cuéntanos tu vacante»: guarda el prospecto donde ya lo hace el portal y avisa al equipo.
+// Formulario «Cuéntanos a quién buscas»: guarda el prospecto donde ya lo hace el portal y avisa al equipo.
 (function () {
   const CONTACTO = 'Escríbenos por <a href="https://wa.me/5218183663346" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:contacto@estratego.com.mx">contacto@estratego.com.mx</a>.'
   const evento = (n, p) => window.gtag && window.gtag('event', n, p)
@@ -20,7 +20,7 @@
       aviso.hidden = true
       f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'))
       const v = k => c[k].value.trim()
-      for (const [k, t] of [['empresa', 'Escribe el nombre de tu empresa.'], ['nombre', 'Escribe tu nombre.'], ['correo', 'Escribe tu correo.'], ['telefono', 'Escribe tu teléfono para poder contactarte.'], ['puesto', 'Escribe el puesto que necesitas cubrir.']])
+      for (const [k, t] of [['empresa', 'Escribe el nombre de tu empresa.'], ['nombre', 'Escribe tu nombre.'], ['correo', 'Escribe tu correo.'], ['telefono', 'Escribe tu teléfono para poder contactarte.'], ['puesto', 'Escribe a quién buscas, por ejemplo director de operaciones.']])
         if (c[k].required && !v(k)) return error(t, c[k])
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo'))) return error('Revisa tu correo: parece incompleto.', c.correo)
       if (!c.privacidad.checked) return error('Para enviar, acepta el aviso de privacidad.', c.privacidad)
@@ -56,7 +56,7 @@
     })
   })
 
-  // «Agendar una llamada» lleva al formulario con la llamada ya elegida.
+  // «Hablemos en privado» lleva al formulario con la llamada ya elegida.
   document.querySelectorAll('[data-llamada]').forEach(b => b.addEventListener('click', () => {
     const f = document.querySelector('form.fv'); if (!f) return
     f.elements.medio.value = 'Llamada'; f.elements.medio.dispatchEvent(new Event('change'))

@@ -22,12 +22,11 @@ test('garantía: 6 meses gerencial, 12 dirección; en lo demás no promete meses
   assert.match(visible(lee('reclutamiento/director-general-en-monterrey.html')), /12 meses/)
 })
 
-test('portada: cifras arriba, sin relleno ni frase suelta en inglés', () => {
+test('portada: habla al dueño, solo cifras con respaldo y un camino claro al formulario', () => {
   const h = lee('index.html'), hero = h.slice(h.indexOf('id="hero"'), h.indexOf('</section>', h.indexOf('id="hero"')))
-  for (const c of ['30 días', '95%', '6 y 12 meses']) assert.ok(hero.includes(c), c)
-  assert.doesNotMatch(h, /100%<\/div><div class="l">Búsqueda|We manage the entire process/)
-  assert.ok(h.indexOf('id="vacante"') < h.indexOf('id="empresas-talento"'), 'el formulario va antes que el portal')
-  assert.ok(h.indexOf('id="metodologia"') < h.indexOf('id="empresas-talento"'), 'la búsqueda va antes que el portal')
+  assert.match(hero, /<h1>¿En manos de quién pones tu empresa\?<\/h1>/)
+  for (const c of ['20 años', '12 meses', 'href="#contacto"']) assert.ok(hero.includes(c), c)
+  assert.doesNotMatch(h, /unsplash|mandos (medios|gerenciales)|soluciones de talento|vacante para ti/i)
 })
 
 test('un solo discurso: nadie presume la base de 5,000 perfiles', () => {
@@ -55,9 +54,8 @@ test('todas las páginas enlazan el aviso de privacidad', () => {
   assert.deepEqual(paginas.filter(f => !lee(f).includes('portal.estratego.com.mx/aviso-de-privacidad')), [])
 })
 
-// Lo dirigido a empresas va de usted. Candidatos (únete, vacantes, calculadoras) y artículos quedan fuera.
 test('todo el sitio tutea: nadie recibe trato de usted', () => {
-  const usted = /(?<![\wáéíóúñ])([Uu]sted(es)?|[Cc]uéntenos|[Ee]scríbanos|[Cc]ontáctenos|[Ll]lámenos|[Dd]íganos|[Rr]egístrese|[Ss]olicite|[Ii]ngrese|[Cc]onsulte|[Ss]eleccione|[Ee]scriba|[Rr]evise|[Cc]otice|[Pp]ruebe|[Vv]erifique|[Ee]valúe|[Ee]ncuentre|Compita|Conozca|No (llene|necesita|encuentra)|(su|sus) (empresa(?! actual)|vacantes?|búsqueda|equipo de RH|Comité|cuenta|necesidades|solicitud|registro|correo|decisión|compañía|contrato)|[Ll]e (responde\w*|damos|ayudamos|enviamos|decimos|armamos|entregamos|devolvemos|asigna|atiende|respondamos))(?![\wáéíóúñ])/
+  const usted = /(?<![\wáéíóúñ])([Uu]sted(es)?|[Cc]uéntenos|[Ee]scríbanos|[Cc]ontáctenos|[Ll]lámenos|[Dd]íganos|[Rr]egístrese|[Ss]olicite|[Ii]ngrese|[Cc]onsulte|[Ss]eleccione|[Ee]scriba|[Rr]evise|[Cc]otice|[Pp]ruebe|[Vv]erifique|[Ee]valúe|[Rr]epresenta a una|[Ee]ncuentre|Compita|Conozca|No (llene|necesita|encuentra)|(su|sus) (empresa(?! actual)|vacantes?|búsqueda|equipo de RH|Comité|cuenta|necesidades|solicitud|registro|correo|decisión|compañía|contrato)|[Ll]e (responde\w*|damos|ayudamos|enviamos|decimos|armamos|entregamos|devolvemos|asigna|atiende|respondamos))(?![\wáéíóúñ])/
   const mal = []
   for (const f of [...paginas, 'assets/vacante.js', 'assets/guia.js', 'contenido/guia-salarial.json']) {
     const t = f.endsWith('.html') ? visible(lee(f)) + (lee(f).match(/content="[^"]*"|data-ok="[^"]*"/g) || []).join(' ') : lee(f)
@@ -69,9 +67,8 @@ test('todo el sitio tutea: nadie recibe trato de usted', () => {
 test('portada sin repeticiones: un solo bloque de portal, sin panel interno, una sola explicación de la garantía', () => {
   const h = lee('index.html'), v = visible(h), veces = x => v.split(x).length - 1
   assert.ok(!/Panel de administración|equipo interno/i.test(v), 'panel interno visible')
-  assert.equal(veces('también es nuestro cliente'), 1)
   assert.equal(veces('Dirección y C-suite'), 0)
-  for (const id of ['portal', 'garantia', 'nosotros', 'contacto', 'metodologia', 'servicios', 'insights', 'benchmark', 'talento', 'vacante']) assert.equal(h.split(`id="${id}"`).length, 2, id)
+  for (const id of ['hero', 'portal', 'garantia', 'nosotros', 'contacto', 'metodologia', 'servicios', 'insights', 'benchmark', 'talento', 'vacante']) assert.equal(h.split(`id="${id}"`).length, 2, id)
 })
 
 test('prueba social y equipo: sin material no hay sección; con material, escapa el texto', async () => {
@@ -114,8 +111,8 @@ test('portada sin botones ni textos de sobra', () => {
   assert.match(seccion('contacto'), /mailto:[^>]*U\.S\. Inquiry[^>]*>Contact us in English/)
 })
 
-test('30 días es el plazo para presentar finalistas, no el de cierre', () => {
-  assert.deepEqual(paginas.filter(f => /cierre promedio(<\/strong>)? (es )?de (<strong>)?30 días/i.test(lee(f))), [])
+test('sin 95% de permanencia ni 30 días promedio: no hay registro que los respalde', () => {
+  assert.deepEqual(paginas.filter(f => /95 ?%|(promedio|cierre|finalistas)[^.<]{0,40}30 días|30 días (en promedio|desde el levantamiento)|cientos de preguntas/i.test(lee(f))), [])
 })
 
 test('sueldos: nadie dice que salen de cierres propios, y el benchmark va por empresa mediana y corporativo', () => {
@@ -129,7 +126,7 @@ test('sueldos: nadie dice que salen de cierres propios, y el benchmark va por em
 
 test('servicios: solo los seis que ofrece Estratego', () => {
   const h = lee('index.html'), sec = h.slice(h.indexOf('id="servicios"'), h.indexOf('</section>', h.indexOf('id="servicios"')))
-  assert.deepEqual([...sec.matchAll(/class="sv"><h3>([^<]+)/g)].map(m => m[1]), ['Reclutamiento y selección', 'Reclutamiento de TI', 'Psicometría',
+  assert.deepEqual([...sec.matchAll(/<h3>([^<]+)/g)].map(m => m[1]), ['Reclutamiento y selección', 'Reclutamiento de TI', 'Psicometría',
     'Estudios socioeconómicos', 'Desarrollo organizacional', 'Análisis y estructura de sueldos y salarios'])
   assert.doesNotMatch(h, /equipo consultivo|headhunting/i)
 })
@@ -161,4 +158,18 @@ test('reclutamiento Monterrey: búsqueda confidencial, cinco pasos y formulario 
   assert.equal([...h.matchAll(/<li><h3>/g)].length, 5)
   assert.match(h, /<h2>Búsqueda directa y confidencial<\/h2>/)
   assert.match(h, /id="vacante"/); assert.doesNotMatch(h, /contacto-empresas/)
+})
+
+test('base común: contenido principal marcado, menú que cabe a 320 px y pie legible', () => {
+  for (const f of paginas) {
+    const h = lee(f)
+    assert.equal(h.split('<main').length, 2, `${f}: debe tener un <main>`)
+    assert.doesNotMatch(h, /rgba\(255,255,255,\.42\)|font-size:11px;color:rgba/, `${f}: pie ilegible`)
+    if (/>Vacantes<\/a>\s*<a [^>]*>(Solicitar propuesta|Cuéntanos)/.test(h)) assert.match(h, /class="nv"/, `${f}: menú sin la hoja común`)
+  }
+})
+
+test('no se ofrece nada fuera de los seis servicios, y las imágenes de marca existen', () => {
+  assert.deepEqual(paginas.filter(f => /outplacement|paquetes de salida|headhunting-(monterrey|san)/i.test(lee(f))), [])
+  for (const f of ['logo.png', 'og-estratego.png']) assert.ok(readFileSync(join(RAIZ, f)).length > 5000, f)
 })

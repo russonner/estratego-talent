@@ -13,7 +13,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { garantia, LEGAL, NIVEL_PUESTO } from './sitio.mjs'
+import { garantia, LEGAL, NIVEL_PUESTO, nav, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, 'reclutamiento')
@@ -306,23 +306,14 @@ li{margin-bottom:6px}
 .faq[open] p{padding:10px 0 16px;color:#5C6B78}
 .cross{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .cross a{display:block;background:#fff;border:1px solid #ECE7DF;border-radius:12px;padding:14px 16px;text-decoration:none;color:#1B2A38;font-size:14px}
-.cross a:hover{border-color:#1B3A5C;background:#FAFAF8}`
+.cross a:hover{border-color:#1B3A5C;background:#FAFAF8}
+${BASE_CSS}`
 }
 
-const NAV = `
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 36px;background:#091929;position:sticky;top:0;z-index:100">
-  <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none">
-    <svg width="26" height="26" viewBox="0 0 100 100"><polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="#E8B4A0"/><rect x="24" y="24" width="52" height="52" fill="#7BA7B0" rx="3"/><circle cx="50" cy="50" r="16" fill="#1B3A5C"/></svg>
-    <span style="font-size:13px;font-weight:600;letter-spacing:.18em;color:#fff;text-transform:uppercase">Estratego Talent</span>
-  </a>
-  <div style="display:flex;gap:18px;align-items:center">
-    <a href="/vacantes/" style="font-size:13px;color:#B8D3D8;text-decoration:none">Vacantes</a>
-    <a href="https://portal.estratego.com.mx/contacto-empresas" style="font-size:12px;font-weight:600;background:#E8B4A0;color:#0F2540;padding:8px 16px;border-radius:8px;text-decoration:none">Solicitar propuesta</a>
-  </div>
-</nav>`
+const NAV = nav()
 
 const FOOT = `
-<footer style="background:#091929;color:rgba(255,255,255,.6);padding:36px;text-align:center;font-size:13px;line-height:1.9">
+<footer style="background:#091929;color:rgba(255,255,255,.75);padding:48px 24px;text-align:center;font-size:14px;line-height:1.9">
   <div style="margin-bottom:8px">
     <a href="/reclutamiento-y-seleccion-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento Monterrey</a> ·
     <a href="/estudios-socioeconomicos-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Estudios socioeconómicos</a> ·
@@ -330,20 +321,13 @@ const FOOT = `
     <a href="/sueldos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Sueldos</a> ·
     <a href="/calculadoras/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Calculadoras</a> ·
     <a href="/reclutamiento/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Búsquedas por puesto</a> ·
-    <a href="/insights/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Insights</a> ·
+    <a href="/insights/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Artículos</a> ·
     <a href="/vacantes/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Vacantes</a>
   </div>
   ${LEGAL}
-  © ${new Date().getFullYear()} Estratego Talent · Reclutamiento y selección de personal en Monterrey, Nuevo León.
+  © ${new Date().getFullYear()} Estratego Talent. La Clave Es Elegir.
   <!-- powered-trapecio -->
-  <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:rgba(255,255,255,.42);flex-wrap:wrap">
-    <span>Powered by</span>
-    <a href="https://trapecio.io" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.7);text-decoration:none;font-weight:600">
-      <svg width="15" height="15" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M4 14 L50 14 L43 38 L13 38 Z" fill="#00E6A4"/><path d="M30 44 L72 44 L66 68 L37 68 Z" fill="#00E6A4" opacity="0.5"/></svg>
-      <span style="letter-spacing:.14em">TRAPECIO</span>
-    </a>
-    <span style="opacity:.75">· Tecnología que transforma</span>
-  </div>
+  ${POWERED}
 </footer>`
 
 /* ===========================================================
@@ -353,7 +337,7 @@ function renderLanding(puesto, ciudad) {
   const url = `${SITE}/reclutamiento/${puesto.slug}-en-${ciudad.slug}.html`
   const h1 = `Reclutamiento de ${puesto.nombre} en ${ciudad.nombre}`
   const titulo = `${h1} | Estratego Talent`
-  const descripcion = `Buscamos y seleccionamos ${puesto.nombre} para empresas en ${ciudad.extendido}. Sueldo de mercado, perfil ideal y proceso de evaluación serio. Tiempo de cierre 30 días.`
+  const descripcion = `Buscamos y seleccionamos ${puesto.nombre} para empresas en ${ciudad.extendido}. Búsqueda confidencial, evaluación a fondo y garantía de reposición.`
 
   const industriasComunes = intersect(puesto.industrias.map(s => s.toLowerCase()), ciudad.industriasFuertes.map(s => s.toLowerCase()))
   const industriaFraseList = industriasComunes.length
@@ -371,7 +355,7 @@ function renderLanding(puesto, ciudad) {
     },
     {
       q: `¿Cuánto tarda Estratego en cubrir una vacante de ${puesto.nombre.toLowerCase()}?`,
-      a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de candidatos finalistas. Para posiciones directivas o muy especializadas puede extenderse a 45-60 días.',
+      a: 'Depende del nivel y de qué tan específica es la posición. Al definir la búsqueda te damos un calendario con fechas.',
     },
     {
       q: `¿Atienden empresas en ${ciudad.extendido}?`,
@@ -414,7 +398,7 @@ function renderLanding(puesto, ciudad) {
 <header class="hero"><div class="in">
   <span class="tag">Reclutamiento especializado · ${esc(ciudad.nombre)}</span>
   <h1>${esc(h1)}</h1>
-  <p>Encontramos al ${esc(puesto.nombre.toLowerCase())} que tu empresa necesita en ${esc(ciudad.extendido)}, con un proceso de evaluación que va más allá del CV.</p>
+  <p>Encontramos al ${esc(puesto.nombre.toLowerCase())} que tu empresa necesita en ${esc(ciudad.extendido)}, con total confidencialidad y una evaluación a fondo de cada finalista.</p>
 </div></header>
 
 <div class="wrap">
@@ -445,9 +429,9 @@ function renderLanding(puesto, ciudad) {
 
   <h2>Nuestro proceso para esta búsqueda</h2>
   <ol style="margin:0 0 14px 22px">
-    <li><strong>Levantamiento del perfil</strong> — sesión con el área contratante para definir el perfil real, no el de papel.</li>
-    <li><strong>Búsqueda activa y filtrado</strong> — búsqueda directa en ${esc(ciudad.nombre)} desde cero, con apoyo de candidatos validados en nuestro portal.</li>
-    <li><strong>Entrevista por competencias</strong> — evaluación estructurada del fit técnico y conductual.</li>
+    <li><strong>Levantamiento del perfil</strong> — sesión con el área contratante para acordar qué debe lograr esa persona.</li>
+    <li><strong>Búsqueda activa y filtrado</strong> — búsqueda directa en ${esc(ciudad.nombre)}, desde cero.</li>
+    <li><strong>Entrevista por competencias</strong> — evaluación estructurada de su capacidad técnica y su forma de trabajar.</li>
     <li><strong>Pruebas psicométricas</strong> — Cleaver, aptitud cognitiva y valores. Resultados interpretados por especialista.</li>
     <li><strong>Estudio socioeconómico</strong> — verificación de datos, referencias y entorno.</li>
     <li><strong>Presentación de finalistas</strong> — terna ya validada con reporte completo de cada candidato.</li>
@@ -455,12 +439,12 @@ function renderLanding(puesto, ciudad) {
   </ol>
 
   <h2>Garantía y compromiso</h2>
-  <p>${esc(garantia(NIVEL_PUESTO(puesto.slug)).replace(/^Sí\. /, ''))} Estamos comprometidos con tu contratación, no solo con cerrarla.</p>
+  <p>${esc(garantia(NIVEL_PUESTO(puesto.slug)).replace(/^Sí\. /, ''))}</p>
 
   <div class="card" style="background:#F4F1EC;border:none;margin:30px 0">
     <h3 style="margin:0 0 6px">¿Listo para buscar a tu próximo ${esc(puesto.nombre.toLowerCase())}?</h3>
-    <p style="margin:0 0 12px;color:#5C6B78">Solicita una propuesta sin costo. Te respondemos en menos de 24 horas con tiempos, costo y siguiente paso.</p>
-    <a href="https://portal.estratego.com.mx/contacto-empresas" class="btn" onclick="gtag('event','cta_click',{event_category:'reclutamiento_landing',event_label:'${esc(puesto.slug)}_${esc(ciudad.slug)}'})">Solicitar propuesta</a>
+    <p style="margin:0 0 12px;color:#5C6B78">Te respondemos en menos de 24 horas con tiempos, costo y siguiente paso.</p>
+    <a href="https://portal.estratego.com.mx/contacto-empresas" class="btn" onclick="gtag('event','cta_click',{event_category:'reclutamiento_landing',event_label:'${esc(puesto.slug)}_${esc(ciudad.slug)}'})">Cuéntanos a quién buscas</a>
   </div>
 
   <h2>Preguntas frecuentes</h2>
@@ -492,10 +476,13 @@ function renderLanding(puesto, ciudad) {
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCYEFGW93V"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCYEFGW93V');</script>
 ${jsonLd.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join('\n')}
+${FUENTES}
 <style>${shellCss()}</style>
 </head><body>
 ${NAV}
+<main>
 ${body}
+</main>
 ${FOOT}
 </body></html>`
 }
@@ -529,7 +516,7 @@ function renderHub() {
 <header class="hero"><div class="in">
   <span class="tag">Búsquedas especializadas</span>
   <h1>Reclutamiento por puesto y ciudad</h1>
-  <p>Encuentra el servicio de búsqueda exacto que tu empresa necesita: filtrado por puesto y por ciudad del área metropolitana de Monterrey.</p>
+  <p>Elige la posición y la ciudad. Cada búsqueda empieza desde cero, con total confidencialidad.</p>
 </div></header>
 
 <div class="wrap">
@@ -543,8 +530,8 @@ function renderHub() {
 
   <div class="card" style="background:#F4F1EC;border:none;margin-top:30px">
     <h3 style="margin:0 0 6px">¿No encuentras el puesto que buscas?</h3>
-    <p style="margin:0 0 12px;color:#5C6B78">Buscamos cualquier perfil especializado, gerencial o directivo en Nuevo León. Cuéntanos el puesto y te respondemos en menos de 24 horas.</p>
-    <a href="https://portal.estratego.com.mx/contacto-empresas" class="btn" onclick="gtag('event','cta_click',{event_category:'reclutamiento_landing',event_label:'hub_propuesta'})">Solicitar propuesta</a>
+    <p style="margin:0 0 12px;color:#5C6B78">Buscamos directores, gerentes y especialistas en Nuevo León. Cuéntanos a quién necesitas y te respondemos en menos de 24 horas.</p>
+    <a href="https://portal.estratego.com.mx/contacto-empresas" class="btn" onclick="gtag('event','cta_click',{event_category:'reclutamiento_landing',event_label:'hub_propuesta'})">Cuéntanos a quién buscas</a>
   </div>
 
 </div>`
@@ -563,10 +550,13 @@ function renderHub() {
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCYEFGW93V"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCYEFGW93V');</script>
 ${jsonLd.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join('\n')}
+${FUENTES}
 <style>${shellCss()}</style>
 </head><body>
 ${NAV}
+<main>
 ${body}
+</main>
 ${FOOT}
 </body></html>`
 }
