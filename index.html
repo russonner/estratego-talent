@@ -542,7 +542,6 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     </select>
     <select class="bm-sel" id="bm-t">
       <option value="">Tamaño de empresa</option>
-      <option value="pyme">PyME (50–499 empleados)</option>
       <option value="med">Mediana (500–2,000)</option>
       <option value="corp">Corporativo (+2,000)</option>
     </select>
@@ -554,7 +553,7 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <div class="la la-w">Rango salarial estimado · México 2026</div>
     <div class="bm-range" id="bm-range">—</div>
     <div class="bm-sub" id="bm-sub"></div>
-    <div class="bm-note">Compensación mensual bruta: sueldo base y prestaciones de ley, sin bono variable. Referencia basada en posiciones cerradas por Estratego Talent en 2025–2026; puede variar ±15% según perfil, zona y paquete total.</div>
+    <div class="bm-note">Compensación mensual bruta: sueldo base y prestaciones de ley, sin bono variable. Estimación de mercado de Estratego Talent; cambia según perfil, zona y paquete total.</div>
     <div style="margin-top:18px"><button class="bm-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">¿Necesitas ajustar tu oferta? Contáctanos →</button></div>
   </div>
 </section>
@@ -649,11 +648,11 @@ document.querySelectorAll('.sp,.sv,.ni,.csc,.ip,.isc').forEach((el,i)=>{
   _rObs.observe(el);
 });
 // Benchmark salarial
-const _BMD={ceo:{pyme:[80,150],med:[160,280],corp:[280,550]},cfo:{pyme:[70,130],med:[130,240],corp:[240,450]},coo:{pyme:[65,120],med:[120,220],corp:[220,420]},cco:{pyme:[60,110],med:[100,200],corp:[180,380]},chro:{pyme:[55,100],med:[95,180],corp:[160,320]},cto:{pyme:[70,130],med:[130,240],corp:[220,420]},gm:{pyme:[50,90],med:[85,160],corp:[150,280]},gcom:{pyme:[40,75],med:[65,130],corp:[120,220]},gops:{pyme:[40,70],med:[60,120],corp:[110,200]},gfin:{pyme:[45,80],med:[70,130],corp:[120,220]},grrhh:{pyme:[35,65],med:[60,115],corp:[100,190]}};
+const _BMD={ceo:{med:[160,280],corp:[280,550]},cfo:{med:[130,240],corp:[240,450]},coo:{med:[120,220],corp:[220,420]},cco:{med:[100,200],corp:[180,380]},chro:{med:[95,180],corp:[160,320]},cto:{med:[130,240],corp:[220,420]},gm:{med:[85,160],corp:[150,280]},gcom:{med:[65,130],corp:[120,220]},gops:{med:[60,120],corp:[110,200]},gfin:{med:[70,130],corp:[120,220]},grrhh:{med:[60,115],corp:[100,190]}};
 const _BMI={mfg:1.0,ret:0.9,fin:1.15,log:0.95,tec:1.1,hlt:1.05,con:0.95,agr:0.9};
 const _BML={ceo:'Director General / CEO',cfo:'Director de Finanzas / CFO',coo:'Director de Operaciones / COO',cco:'Director Comercial',chro:'Director de RRHH / CHRO',cto:'Director de Tecnología / CTO',gm:'Gerente General',gcom:'Gerente Comercial',gops:'Gerente de Operaciones',gfin:'Gerente Financiero',grrhh:'Gerente de RRHH'};
 const _BMIL={mfg:'Manufactura',ret:'Retail / Consumo',fin:'Servicios Financieros / Fintech',log:'Logística / Supply Chain',tec:'Tecnología / Software',hlt:'Healthcare / Salud',con:'Construcción / Real Estate',agr:'Agroindustria / Alimentos'};
-const _BMSL={pyme:'PyME',med:'Empresa mediana',corp:'Corporativo'};
+const _BMSL={med:'Empresa mediana',corp:'Corporativo'};
 function calcBM(){
   const p=document.getElementById('bm-p').value,i=document.getElementById('bm-i').value,t=document.getElementById('bm-t').value;
   if(!p||!i||!t){showToast('Selecciona puesto, industria y tamaño de empresa.');return;}

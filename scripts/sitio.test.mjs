@@ -128,3 +128,19 @@ test('30 días es el plazo para presentar finalistas, no el de cierre', () => {
 test('headhunting: el botón del menú lleva al formulario de la misma página', () => {
   for (const f of ['headhunting-monterrey.html', 'headhunting-san-pedro-garza-garcia.html']) assert.doesNotMatch(lee(f), /contacto-empresas/, f)
 })
+
+test('sueldos: nadie dice que salen de cierres propios, y el benchmark va por empresa mediana y corporativo', () => {
+  const datos = /(posiciones|vacantes) (cerradas por|que cerramos)|cierres reales|datos reales/i
+  assert.deepEqual([...paginas, 'contenido/guia-salarial.json'].filter(f => datos.test(lee(f))), [])
+  const h = lee('index.html')
+  assert.match(visible(h), /Estimación de mercado de Estratego Talent/)
+  assert.doesNotMatch(h, /pyme/i)
+  assert.match(lee('contenido/guia-salarial.json'), /estimación de mercado/i)
+})
+
+test('servicios: sin empresas reales en ejemplos inventados y pie sin páginas ajenas al alto perfil', () => {
+  assert.doesNotMatch(visible(lee('triage-ia/index.html')), /Cemex|FEMSA/i)
+  const enlaza = /href="\/(agencia-de-empleo|reclutamiento-de-personal-operativo)-monterrey\.html"/
+  assert.deepEqual(paginas.filter(f => enlaza.test(lee(f))), [])
+  for (const s of ['agencia-de-empleo', 'reclutamiento-de-personal-operativo']) assert.ok(lee('sitemap.xml').includes(`/${s}-monterrey`), s)
+})
