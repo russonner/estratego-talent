@@ -14,7 +14,7 @@ import { createClient } from '@supabase/supabase-js'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { garantia, LEGAL, configJs, formVacante, formGuia, nav, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
+import { GARANTIA, LEGAL, configJs, formVacante, formGuia, nav, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 // Saca el valor de env limpiando BOM (U+FEFF), zero-width y espacios. Un BOM al
@@ -142,9 +142,9 @@ const LANDINGS = [
   {
     slug: 'reclutamiento-y-seleccion-monterrey',
     title: 'Reclutamiento y Selección de Personal en Monterrey | Estratego Talent',
-    description: 'Consultoría de reclutamiento y selección en Monterrey para direcciones, gerencias y especialistas. Búsqueda confidencial, desde cero y con garantía de hasta 12 meses.',
+    description: 'Consultoría de reclutamiento y selección en Monterrey para direcciones, gerencias y especialistas. Búsqueda confidencial y desde cero.',
     h1: 'Reclutamiento y selección de personal en Monterrey',
-    lead: 'Buscamos a quien va a dirigir, administrar o resolver lo más importante de tu empresa. Desde cero, con total confidencialidad y con garantía de reposición.',
+    lead: 'Buscamos a quien va a dirigir, administrar o resolver lo más importante de tu empresa. Desde cero y con total confidencialidad.',
     marca: true,
     formulario: true,
     sections: [
@@ -167,16 +167,16 @@ const LANDINGS = [
         <li>Construcción y real estate</li>
       </ul>` },
       { h: '¿Por qué Estratego Talent?', html: `<ul>
-        <li><strong>Más de 20 años</strong> buscando a quienes dirigen empresas medianas y grandes.</li>
+        <li><strong>Desde 2012</strong> buscamos a quienes dirigen empresas medianas y grandes.</li>
         <li><strong>Cada búsqueda empieza desde cero</strong>, con total confidencialidad.</li>
         <li><strong>Te acompañamos hasta el cierre</strong>, incluida la contraoferta.</li>
-        <li><strong>Garantía de reposición:</strong> 6 meses en posiciones gerenciales y 12 meses en dirección y C-suite.</li>
+        <li><strong>Garantía de reposición:</strong> de 3 a 6 meses, según la posición.</li>
       </ul>` },
     ],
     faq: [
       { q: '¿Cuánto cuesta una búsqueda?', a: 'El costo se calcula como un porcentaje del sueldo anual de la posición, y varía según el nivel del puesto y la dificultad de la búsqueda. Solicita una propuesta sin costo y te damos una cotización clara.' },
       { q: '¿Cuánto tarda el proceso de reclutamiento?', a: 'Depende del nivel y de qué tan específica es la posición. Al definir la búsqueda te damos un calendario con fechas.' },
-      { q: '¿Ofrecen garantía?', a: garantia() },
+      { q: '¿Ofrecen garantía?', a: GARANTIA },
       { q: '¿Atienden empresas fuera de Monterrey?', a: 'Sí, atendemos toda la zona metropolitana de Monterrey y posiciones en el resto de México y Latinoamérica.' },
     ],
     serviceType: 'Reclutamiento y selección de personal',
@@ -255,7 +255,7 @@ function localLanding(zona) {
     title: `Reclutamiento y Selección en ${zona} | Estratego Talent`,
     description: `Consultoría de reclutamiento y selección en ${zona}, Nuevo León: direcciones, gerencias y especialistas. Búsqueda confidencial y con garantía.`,
     h1: `Reclutamiento y selección de personal en ${zona}`,
-    lead: `Buscamos a directores, gerentes y especialistas para empresas de ${zona}. Desde cero, con total confidencialidad y con garantía de reposición.`,
+    lead: `Buscamos a directores, gerentes y especialistas para empresas de ${zona}. Desde cero y con total confidencialidad.`,
     sections: [
       { h: `Reclutamiento especializado en ${zona}`, html: `<p>En Estratego Talent ayudamos a las empresas de <strong>${zona}</strong> a cubrir posiciones especializadas, gerenciales y directivas con candidatos evaluados a profundidad. Conocemos el mercado laboral local y la dinámica industrial de la región.</p>
       <p>Acordamos contigo qué debe lograr esa persona, salimos a buscarla y la conocemos a fondo: entrevistas por competencias, psicometría y verificación de referencias.</p>` },
@@ -271,7 +271,7 @@ function localLanding(zona) {
     faq: [
       { q: `¿Atienden empresas en ${zona}?`, a: `Sí. Damos servicio de reclutamiento y selección a empresas en ${zona} y toda la zona metropolitana de Monterrey, Nuevo León.` },
       { q: '¿Cuánto tarda el proceso?', a: 'Depende del nivel y de qué tan específica es la posición. Al definir la búsqueda te damos un calendario con fechas.' },
-      { q: '¿Ofrecen garantía de reposición?', a: garantia() },
+      { q: '¿Ofrecen garantía de reposición?', a: GARANTIA },
     ],
     serviceType: 'Reclutamiento y selección de personal',
   }

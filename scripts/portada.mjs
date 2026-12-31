@@ -25,15 +25,14 @@ export function pruebaSocial({ logos, testimonios, casos } = {}) {
 `
 }
 
-/** personas {nombre, puesto, trayectoria, foto, linkedin} */
+/** personas {nombre, puesto, trayectoria, foto, linkedin}. Sin foto o semblanza, la persona no aparece. */
 export function equipo(personas) {
-  const p = lista(personas).filter(x => x.nombre && x.puesto && x.trayectoria)
+  const p = lista(personas).filter(x => x.nombre && x.puesto && x.trayectoria && x.foto)
   if (!p.length) return ''
   return `
-<section class="sc sw" id="equipo">
-  <div class="la">Equipo</div>
-  <h2>Quién lleva su búsqueda</h2>
-  <div class="eq">${p.map(x => `<article>${x.foto ? `<img src="${esc(x.foto)}" alt="${esc(x.nombre)}" loading="lazy" width="96" height="96">` : ''}<h3>${esc(x.nombre)}</h3><p class="ps-s">${esc(x.puesto)}</p><p>${esc(x.trayectoria)}</p>${enlace(x.linkedin) ? `<a href="${enlace(x.linkedin)}" target="_blank" rel="noopener">LinkedIn de ${esc(x.nombre)}</a>` : ''}</article>`).join('')}</div>
+<section class="eq-s" id="equipo">
+  <h2>Quién lleva tu búsqueda.</h2>
+  <ul class="eq">${p.map(x => `<li><img src="${esc(x.foto)}" alt="${esc(x.nombre)}" loading="lazy" width="640" height="800"><h3>${esc(x.nombre)}</h3><p class="eq-p">${esc(x.puesto)}</p><p>${esc(x.trayectoria)}</p>${enlace(x.linkedin) ? `<a class="ln" href="${enlace(x.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn de ${esc(x.nombre)}">LinkedIn</a>` : ''}</li>`).join('')}</ul>
 </section>
 `
 }

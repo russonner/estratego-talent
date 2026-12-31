@@ -15,7 +15,7 @@
 - `index.html` — landing principal (CSS y JS inline)
 - `scripts/build-vacantes.mjs` — **motor SEO** (Node): genera landings de servicios/locales,
   hub + guías de sueldos, bolsa de empleo y sitemap. Ver sección "Motor SEO".
-- `scripts/sitio.mjs` — piezas compartidas: **garantía por nivel** (única fuente de los meses), enlaces legales y formulario corto
+- `scripts/sitio.mjs` — piezas compartidas: **garantía** (única fuente de los meses: 3 a 6 según la posición), enlaces legales y formulario corto
 - `scripts/build-portada.mjs` — pinta en `index.html` el formulario, la prueba social y el equipo
 - `contenido/prueba-social.json` y `contenido/equipo.json` — material de clientes y equipo; **vacío = la sección no aparece**
 - `assets/vacante.js` — envía el formulario a `clientes` (prospecto web) y avisa por correo; `assets/config.js` se genera al publicar
@@ -82,13 +82,17 @@ Configurados en `.claude/launch.json`:
 ## Historial de sesiones
 
 ### 31 dic 2026 — Rediseño de portada y base visual común (opción A, aprobada por Alejandro)
-- **Portada nueva:** «¿En manos de quién pones tu empresa?», para dueños y alta dirección. Un botón, tres datos con respaldo, servicios y proceso en listas, garantía 12/6 y formulario al final.
+- **Portada nueva:** «¿En manos de quién pones tu empresa?», para dueños y alta dirección. Un botón, tres datos con respaldo, servicios y proceso en listas, y formulario al final.
 - **Base común** (`scripts/sitio.mjs`: `BASE_CSS`, `nav`, `FUENTES`): mismo menú, tipografía, botones y WhatsApp discreto en todas las páginas.
 - **Sin 95% de permanencia ni 30 días promedio** en todo el sitio: no hay registro que los respalde.
 - **Corregido:** desborde a 320 px, contraste, `<main>`, jerarquía de títulos, campos sin etiqueta, trato de usted en sueldos, servicios ajenos en calculadoras, `logo.png` inexistente.
 - **Imagen al compartir:** `og-estratego.png`.
 - **Formularios blindados:** si no llega `config.js` se vuelve a pedir al enviar; si no llega el script, se ofrece WhatsApp o correo y los datos no pasan a la dirección web.
-- **Pendiente de Alejandro:** foto y semblanza, testimonios o logos de clientes, garantía en contrato, año de fundación.
+- **Garantía (decisión de Alejandro):** 3 a 6 meses según la posición. Fuera de la portada: 11 de 11 firmas revisadas no la mencionan en la suya. Queda en preguntas frecuentes de servicios.
+- **Equipo:** sección lista en `contenido/equipo.json` (nombre, puesto, trayectoria, foto, linkedin); aparece sola al llenarse.
+- **Sin nombres de clientes ni testimonios** (decisión de Alejandro).
+- **Pendiente de Alejandro:** foto y semblanza de las tres personas del equipo, y si suman más de 20 años de experiencia personal.
+- **Fundación: 2012** (dato de Alejandro). Se retiró «más de 20 años» como antigüedad de la firma.
 
 ### 31 dic 2026 — Solo seis servicios (decisión de Alejandro)
 - **Quedan:** reclutamiento y selección, reclutamiento de TI, psicometría, estudios socioeconómicos (sin precio), desarrollo organizacional, y análisis y estructura de sueldos y salarios.
