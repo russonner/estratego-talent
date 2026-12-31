@@ -3,7 +3,17 @@
   const CONTACTO = 'Escríbenos por <a href="https://wa.me/5218183663346" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:contacto@estratego.com.mx">contacto@estratego.com.mx</a>.'
   const evento = (n, p) => window.gtag && window.gtag('event', n, p)
 
+  // Si config.js no llegó con la página, se pide otra vez al enviar.
+  const conexion = async () => {
+    if (!window.ESTRATEGO) await new Promise(r => {
+      const s = document.createElement('script')
+      s.src = `/assets/config.js?r=${Date.now()}`; s.onload = s.onerror = r; document.head.append(s)
+    })
+    return window.ESTRATEGO || {}
+  }
+
   document.querySelectorAll('form.fv').forEach(f => {
+    f.onsubmit = null // ya no hace falta el respaldo de la página
     const c = f.elements, aviso = f.querySelector('.fv-e'), boton = f.querySelector('button')
     const conTelefono = () => c.medio.value !== 'Correo'
     const alCambiar = () => {
@@ -33,12 +43,12 @@
       }
       if (v('sitio')) return listo() // campo trampa: solo lo llenan los robots
 
-      const { url, key } = window.ESTRATEGO || {}
       const falla = () => error(`No pudimos enviar tu solicitud. ${CONTACTO}`)
-      if (!url || !key) return falla()
       const mensaje = [`Prefiere respuesta por: ${v('medio')}`, v('medio') === 'Llamada' && v('horario') && `Horario: ${v('horario')}`, `Página: ${f.dataset.pagina}`].filter(Boolean).join('. ')
       boton.disabled = true; boton.textContent = 'Enviando…'
       try {
+        const { url, key } = await conexion()
+        if (!url || !key) throw new Error('sin configuración')
         const r = await fetch(`${url}/rest/v1/clientes`, {
           method: 'POST',
           headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },

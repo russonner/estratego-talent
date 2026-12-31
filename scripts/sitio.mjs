@@ -24,7 +24,10 @@ export const LEGAL = `<div style="margin-bottom:12px">${DOMICILIO}</div>
   </div>`
 
 /** Formulario «Cuéntanos a quién buscas». Lo envía assets/vacante.js. */
-export const formVacante = pagina => `<form class="fv" data-pagina="${pagina}" novalidate>
+// Si el archivo que envía el formulario no llega, se ofrece otra vía y los datos nunca pasan a la dirección web.
+const RESPALDO = `method="post" onsubmit="event.preventDefault();var a=this.querySelector('.fv-e');a.hidden=false;a.innerHTML='No pudimos enviar tus datos. Escríbenos por &lt;a href=&quot;https://wa.me/5218183663346&quot;&gt;WhatsApp&lt;/a&gt; o a &lt;a href=&quot;mailto:contacto@estratego.com.mx&quot;&gt;contacto@estratego.com.mx&lt;/a&gt;.'"`
+
+export const formVacante = pagina => `<form class="fv" data-pagina="${pagina}" novalidate ${RESPALDO}>
   <div class="fv-g">
     <label>Empresa<input name="empresa" autocomplete="organization" maxlength="160" required></label>
     <label>Nombre<input name="nombre" autocomplete="name" maxlength="160" required></label>
@@ -41,7 +44,7 @@ export const formVacante = pagina => `<form class="fv" data-pagina="${pagina}" n
 </form>`
 
 /** Registro previo a la Guía Salarial. Lo envía assets/guia.js. */
-export const formGuia = t => `<form class="fv" data-guia data-ok="${t.confirmacion}" novalidate>
+export const formGuia = t => `<form class="fv" data-guia data-ok="${t.confirmacion}" novalidate ${RESPALDO}>
   <div class="fv-g" style="grid-template-columns:minmax(0,1fr)">
     <label>Nombre<input name="nombre" autocomplete="name" maxlength="160" required></label>
     <label>Empresa<input name="empresa" autocomplete="organization" maxlength="160" required></label>

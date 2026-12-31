@@ -87,6 +87,7 @@ Configurados en `.claude/launch.json`:
 - **Sin 95% de permanencia ni 30 días promedio** en todo el sitio: no hay registro que los respalde.
 - **Corregido:** desborde a 320 px, contraste, `<main>`, jerarquía de títulos, campos sin etiqueta, trato de usted en sueldos, servicios ajenos en calculadoras, `logo.png` inexistente.
 - **Imagen al compartir:** `og-estratego.png`.
+- **Formularios blindados:** si no llega `config.js` se vuelve a pedir al enviar; si no llega el script, se ofrece WhatsApp o correo y los datos no pasan a la dirección web.
 - **Pendiente de Alejandro:** foto y semblanza, testimonios o logos de clientes, garantía en contrato, año de fundación.
 
 ### 31 dic 2026 — Solo seis servicios (decisión de Alejandro)
