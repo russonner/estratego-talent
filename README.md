@@ -81,6 +81,10 @@ Configurados en `.claude/launch.json`:
 
 ## Historial de sesiones
 
+### 31 dic 2026 — Semblanza de Alejandro con su CV
+- `contenido/equipo.json`: semblanza y paso por CEMEX (2007 a 2017) tomados del CV que él entregó; texto aprobado por Alejandro.
+- **Se publica junto con las de Mónica y Susana**, cuando estén sus CV, para que las tres queden parejas.
+
 ### 31 dic 2026 — Fotos del equipo (aprobadas por Alejandro)
 - `assets/equipo/{monica,alejandro,susana}.webp`, 1024 × 1280. Originales en el Drive de Estratego, carpeta «Equipo — Sitio web».
 - Se retiró de `assets/vacante.css` la regla vieja que recortaba en óvalo las fotos de `.eq`; una prueba lo vigila.
