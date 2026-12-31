@@ -83,9 +83,11 @@ test('equipo: las semblanzas no llevan fechas ni años (regla de Alejandro)', ()
   const textos = JSON.parse(lee('contenido/equipo.json')).flatMap(p => [p.puesto, p.semblanza, ...p.camino.flatMap(c => [c.lugar, c.papel])])
   assert.deepEqual(textos.filter(t => /\b(19|20)\d\d\b|\baños?\b|\bdécadas?\b/i.test(t)), [])
   for (const p of JSON.parse(lee('contenido/equipo.json'))) {
-    assert.equal(p.camino[0].lugar, 'Estratego', `${p.nombre}: la trayectoria empieza por Estratego`)
+    const orden = p.nombre === 'Alejandro Martínez' ? ['CEMEX', 'Estratego', 'IPADE Business School'] : ['Estratego']
+    assert.deepEqual(p.camino.map(c => c.lugar).slice(0, orden.length), orden, `${p.nombre}: orden de la trayectoria`)
     assert.ok(p.camino.every(c => !/\bhoy\b/i.test(c.papel)), `${p.nombre}: la trayectoria no dice «hoy»`)
   }
+  assert.equal(lee('index.html').split('<li class="et"><strong>Estratego</strong>').length - 1, 3, 'el punto salmón marca Estratego en las tres')
 })
 
 test('prueba social y equipo: sin material no hay sección; con material, escapa el texto', async () => {

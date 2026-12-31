@@ -83,7 +83,7 @@ Configurados en `.claude/launch.json`:
 
 ### 31 dic 2026 — Semblanzas sin fechas ni años (regla de Alejandro)
 - `contenido/equipo.json`: se quitaron años y duraciones de las tres semblanzas y de su trayectoria. Una prueba lo impide en adelante.
-- Semblanza de Alejandro tomada de su CV y corregida por él. Cierra con su trabajo como Director Regional Norte del IPADE (texto suyo). Las trayectorias empiezan por Estratego (punto salmón) y no dicen «hoy».
+- Semblanza de Alejandro: texto suyo. Su trayectoria va CEMEX, Estratego, IPADE; las de Mónica y Susana empiezan por Estratego. El punto salmón marca Estratego en las tres.
 - Las semblanzas de Mónica y Susana se quedan como están (decisión de Alejandro).
 
 ### 31 dic 2026 — Fotos del equipo (aprobadas por Alejandro)
