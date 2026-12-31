@@ -130,8 +130,6 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:12px 3
 .cs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
 .cp{font-size:12px;font-weight:600;padding:12px 28px;background:var(--sal);color:var(--nv-d);border:none;border-radius:8px;cursor:pointer}
 .cc{font-size:12px;padding:12px 28px;background:transparent;color:white;border:0.5px solid rgba(255,255,255,0.35);border-radius:8px;cursor:pointer}
-.cw{font-size:12px;display:flex;align-items:center;gap:7px;padding:12px 20px;background:rgba(37,211,102,0.12);color:#4ade80;border:0.5px solid rgba(37,211,102,0.3);border-radius:8px;cursor:pointer;text-decoration:none;transition:background 0.15s}
-.cw:hover{background:rgba(37,211,102,0.2)}
 .hs{display:flex;gap:56px;justify-content:center;margin-top:56px;flex-wrap:wrap;border-top:0.5px solid rgba(255,255,255,0.15);padding-top:36px;position:relative;z-index:1}
 .st .n{font-size:22px;font-weight:600;color:var(--sal-l)}
 .st .l{font-size:10px;color:rgba(255,255,255,0.6);margin-top:3px;letter-spacing:0.06em;text-transform:uppercase;line-height:1.5}
@@ -141,14 +139,13 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:12px 3
 .hero .st{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .hero .st .n{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;line-height:1.15}
 .hero .st .l{font-size:13px;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.82);margin-top:6px}
-.cp,.cc,.cw{text-decoration:none;min-height:46px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.cp,.cc{text-decoration:none;min-height:46px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
 a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .nl a.nb:hover{background:var(--sal-l)}
 .cs-i{justify-content:flex-start;margin-top:24px}
 .v2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;max-width:1080px;margin:0 auto}
 .v2 .ld{font-size:16px}.v2-t{margin-top:16px}.v2-t a{color:var(--nv);font-weight:600}
 #vacante,#garantia,#empresas-talento,#metodologia,#servicios,#nosotros,#insights,#benchmark,#contacto{scroll-margin-top:60px}
-.intl{padding:32px 36px}.ict{margin-top:0}
 @media(max-width:800px){.v2{grid-template-columns:1fr;gap:24px}}
 @media(max-width:700px){.hero dl.hs{grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:28px;padding-top:22px;text-align:left}.hero .st .n{font-size:23px}}
 
@@ -199,9 +196,6 @@ a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .csc-meta{font-size:11px;color:var(--sal-l);padding-top:10px;border-top:0.5px solid rgba(255,255,255,0.08)}
 
 /* INTERNACIONAL */
-.intl{background:var(--nv);padding:72px 48px;position:relative;overflow:hidden}
-.intl::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:var(--tl);opacity:0.07;pointer-events:none}
-.intl::after{content:'';position:absolute;bottom:-60px;left:-60px;width:200px;height:200px;border-radius:50%;background:var(--sal);opacity:0.08;pointer-events:none}
 .i-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:var(--sal-l);font-weight:600;margin-bottom:12px}
 .i-ttl{font-size:clamp(18px,3vw,26px);font-weight:600;color:var(--hdk);line-height:1.3;max-width:640px;margin-bottom:10px}
 .i-ttl em{color:white;font-style:normal}
@@ -209,7 +203,6 @@ a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;margin-bottom:40px}
 .ip{border-radius:0;border:none;padding:28px 24px}
 .ip-i{width:40px;height:40px;border-radius:10px;background:rgba(232,180,160,0.15);border:0.5px solid rgba(232,180,160,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.ibr{display:flex;align-items:center;margin-bottom:40px;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden}
 .isd{flex:1;padding:24px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .isd .fl{font-size:28px;line-height:1}
 .isd .co{font-size:11px;font-weight:600;color:white;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px}
@@ -219,15 +212,7 @@ a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .iar span{font-size:10px;color:var(--tl-l);letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--sal);position:absolute;top:-3px;right:0;animation:sl 2s ease-in-out infinite}
 @keyframes sl{0%{right:100%}100%{right:0}}
-.ist{display:flex;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden}
-.iss{flex:1;padding:20px 16px;text-align:center;border-right:0.5px solid rgba(255,255,255,0.08)}
-.iss:last-child{border-right:none}
-.iss .n{font-size:18px;font-weight:600;color:var(--sal-l);line-height:1}
-.iss .l{font-size:10px;color:rgba(255,255,255,0.5);margin-top:5px;letter-spacing:0.06em;text-transform:uppercase;line-height:1.4}
-.ict{margin-top:36px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.icb{font-size:12px;font-weight:600;padding:12px 28px;background:var(--sal);color:var(--nv-d);border:none;border-radius:8px;cursor:pointer}
 .icl{font-size:12px;color:var(--tl-l)}
-@media(max-width:600px){.intl{padding:48px 20px}.ibr{flex-direction:column}.ist{flex-direction:column}.iss{border-right:none;border-bottom:0.5px solid rgba(255,255,255,0.08)}.iss:last-child{border-bottom:none}}
 
 /* FORMULARIO */
 .fm{max-width:480px;margin-top:32px;display:flex;flex-direction:column;gap:12px}
@@ -246,10 +231,9 @@ a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .ctc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .ctc-wa{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;font-size:14px;font-weight:600;padding:14px 28px;border-radius:8px;text-decoration:none;transition:background 0.15s}
 .ctc-wa:hover{background:#1ea855}
-.ctc-mail{display:inline-flex;align-items:center;background:var(--nv);color:#fff;font-size:14px;font-weight:600;padding:14px 28px;border-radius:8px;text-decoration:none;transition:background 0.15s}
-.ctc-mail:hover{background:#2A527A}
+.ctc-meta a{color:var(--nv);text-decoration:underline;text-underline-offset:3px}
 .ctc-meta{margin-top:18px;font-size:13px;color:var(--bd);font-weight:600}
-@media(max-width:600px){.ctc-actions{flex-direction:column}.ctc-wa,.ctc-mail{justify-content:center}}
+@media(max-width:600px){.ctc-actions{flex-direction:column}.ctc-wa{justify-content:center}}
 
 /* PORTAL ACCESS */
 .portal-nav{position:relative}
@@ -279,7 +263,6 @@ a.nb{text-decoration:none;color:var(--nv-d)!important;font-size:12px}
 .isc-cat{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#4A7D88;margin-bottom:10px}
 .isc-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--nv);line-height:1.35;margin-bottom:10px}
 .isc:hover .isc-title{color:#0F2540}
-.isc-desc{font-size:13px;color:#5C6B78;line-height:1.65}
 .isc-foot{padding:12px 22px;border-top:1px solid #ECE7DF;display:flex;justify-content:space-between;align-items:center}
 .isc-date{font-size:11px;color:#8A9199}
 .isc-arr{font-size:15px;color:#7BA7B0;transition:transform .2s}
@@ -328,7 +311,7 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     "Reclutamiento y selección",
     "Desarrollo organizacional",
     "Psicometría",
-    "Análisis de sueldos y salarios",
+    "Análisis de sueldos",
     "Estudios socioeconómicos",
     "Equipo consultivo"
   ],
@@ -359,7 +342,6 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
     <a href="#insights" onclick="closeMenu()">Insights</a>
     <a href="#benchmark" onclick="closeMenu()">Benchmark</a>
-    <a href="#contacto" onclick="closeMenu()">Contacto</a>
     <a class="nb" href="#vacante" onclick="closeMenu()">Cuéntanos tu vacante</a>
     <div class="portal-nav" id="portal-nav">
       <a class="pn-btn" href="https://portal.estratego.com.mx/login" target="_blank" rel="noopener">
@@ -375,14 +357,10 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
   <div class="ho1"></div><div class="ho2"></div>
   <div class="ht">Búsqueda de directivos y mandos gerenciales</div>
   <h1>Elegir bien a<br><em>quien dirige.</em></h1>
-  <p>Buscamos desde cero a quien va a dirigir tu empresa. Cada proceso inicia con tu cultura, tu perfil y tu mercado, no con una lista previa.</p>
+  <p>Buscamos desde cero a quien va a dirigir tu empresa, a partir de tu cultura, tu perfil y tu mercado.</p>
   <div class="cs">
     <a class="cp" href="#vacante">Cuéntanos tu vacante</a>
     <a class="cc" href="#vacante" data-llamada>Agendar una llamada</a>
-    <a class="cw" href="https://wa.me/5218183663346?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Estratego%20Talent." target="_blank">
-      <svg width="15" height="15" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.478.649 4.8 1.785 6.813L2 30l7.418-1.744A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm6.334 19.336c-.346-.174-2.046-1.01-2.364-1.124-.317-.116-.548-.174-.778.174-.232.346-.894 1.124-1.096 1.354-.202.232-.404.26-.75.086-.346-.174-1.462-.538-2.786-1.718-1.03-.918-1.724-2.052-1.926-2.398-.202-.346-.022-.532.152-.706.156-.154.346-.404.52-.606.174-.202.232-.346.346-.578.116-.232.058-.434-.028-.608-.086-.174-.778-1.876-1.066-2.568-.28-.674-.566-.582-.778-.594-.202-.012-.434-.014-.666-.014-.232 0-.608.086-.926.434-.318.346-1.21 1.184-1.21 2.886s1.238 3.348 1.412 3.578c.174.232 2.436 3.72 5.902 5.214.824.356 1.468.568 1.97.728.828.264 1.582.226 2.178.138.664-.1 2.046-.836 2.336-1.642.288-.808.288-1.5.202-1.644-.086-.144-.318-.232-.664-.406z"/></svg>
-      WhatsApp
-    </a>
   </div>
   <dl class="hs">
     <div class="st"><dt class="l">Promedio para presentar finalistas</dt><dd class="n">30 días</dd></div>
@@ -434,7 +412,6 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 
 <!-- GARANTÍA -->
 <section class="sc sw" id="garantia">
-  <div class="la">Garantía</div>
   <h2>Garantía de reposición</h2>
   <p class="ld">Si la persona contratada no permanece en el puesto durante el plazo de garantía, repetimos la búsqueda sin costo adicional. Seis meses en posiciones gerenciales y doce meses en dirección y C-suite.</p>
 </section>
@@ -444,12 +421,12 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
   <div class="la">Servicios</div>
   <h2>Soluciones de talento para organizaciones exigentes.</h2>
   <div class="sg">
-    <div class="sv"><h3>Reclutamiento y selección</h3><p>Búsqueda especializada y personalizada para perfiles técnicos, gerenciales y directivos.</p></div>
+    <div class="sv"><h3>Reclutamiento y selección</h3><p>Búsqueda especializada para perfiles técnicos, gerenciales y directivos.</p></div>
     <div class="sv"><h3>Desarrollo organizacional</h3><p>Diseño e implementación de programas de capacitación alineados a la cultura de la empresa.</p></div>
     <div class="sv"><h3>Equipo consultivo</h3><p>Acompañamiento estratégico en decisiones clave de talento humano.</p></div>
     <div class="sv"><h3>Psicometría</h3><p>Evaluaciones validadas que respaldan técnicamente las decisiones de selección.</p></div>
     <div class="sv"><h3>Estudios socioeconómicos</h3><p>Validación confiable y rigurosa de candidatos finalistas con visita domiciliaria.</p><a href="https://portal.estratego.com.mx/solicitar-estudio" style="display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:#E8B4A0;text-decoration:none">Solicitar en línea →</a></div>
-    <div class="sv"><h3>Análisis de sueldos y salarios</h3><p>Benchmarking salarial para diseñar esquemas competitivos y retener talento.</p></div>
+    <div class="sv"><h3>Análisis de sueldos</h3><p>Benchmarking salarial para diseñar esquemas competitivos y retener talento.</p></div>
   </div>
 </section>
 
@@ -457,10 +434,9 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <section class="sdm" id="empresas-talento">
   <div class="la la-w" id="portal">El portal</div>
   <h2 class="hd">Sigue tu búsqueda en línea.</h2>
-  <p class="lw2">Durante la búsqueda, ves en el portal a los finalistas, la etapa de cada uno y sus evaluaciones, y puedes dejar tus comentarios. También puedes consultar perfiles ya validados con psicometría, estudio socioeconómico y entrevista en video.</p>
+  <p class="lw2">Durante la búsqueda, ves en el portal a los finalistas, la etapa de cada uno y sus evaluaciones, y puedes dejar tus comentarios.</p>
   <div class="cs cs-i">
     <a class="cc" href="https://portal.estratego.com.mx/registro-empresa">Registrar mi empresa</a>
-    <a class="cc" href="https://portal.estratego.com.mx/login">Ya tengo cuenta</a>
   </div>
 </section>
 
@@ -468,33 +444,25 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
 <section class="sc sw" id="nosotros">
   <div class="la">Nosotros</div>
   <h2>Una consultoría con visión de largo plazo.</h2>
-  <p class="ld">Somos una firma de consultoría en atracción y desarrollo de talento, con más de dos décadas de práctica en el mercado nacional e internacional. Fallar en una colocación afecta vidas: esa convicción guía cada proceso, sin importar el nivel del puesto.</p>
+  <p class="ld">Somos una firma de consultoría en atracción y desarrollo de talento, con práctica nacional e internacional. Fallar en una colocación afecta vidas: esa convicción guía cada proceso.</p>
 </section>
 
 <!-- PRUEBA-SOCIAL --><!-- /PRUEBA-SOCIAL -->
 <!-- EQUIPO --><!-- /EQUIPO -->
 
-<!-- INTERNACIONAL -->
-<section class="intl">
-  <div class="ict">
-    <button class="icb" onclick="window.location.href='mailto:alejandro@estratego.com.mx?subject=U.S. Inquiry - Estratego Talent'">Contact us in English →</button>
-  </div>
-</section>
-
 <!-- CONTACTO -->
 <section class="sc sa" id="contacto">
   <div class="la">Contacto</div>
   <h2>Hablemos de tus necesidades de talento.</h2>
-  <p class="ld">Por WhatsApp te respondemos más rápido.</p>
   <div class="ctc-actions">
     <a class="ctc-wa" href="https://wa.me/5218183663346?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Estratego%20Talent." target="_blank" rel="noopener">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.13h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.82c0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
       Escríbenos por WhatsApp
     </a>
-    <a class="ctc-mail" href="mailto:alejandro@estratego.com.mx?subject=Consulta%20-%20Estratego%20Talent">Enviar correo</a>
   </div>
-  <p class="ctc-meta">+52 81 8366 3346 &nbsp;·&nbsp; alejandro@estratego.com.mx</p>
+  <p class="ctc-meta"><a href="tel:+528183663346">+52 81 8366 3346</a> &nbsp;·&nbsp; <a href="mailto:alejandro@estratego.com.mx?subject=Consulta%20-%20Estratego%20Talent">alejandro@estratego.com.mx</a></p>
   <p class="ctc-meta">Plutarco Elías Calles 140, San Pedro Garza García, Nuevo León</p>
+  <p class="ctc-meta"><a href="mailto:alejandro@estratego.com.mx?subject=U.S. Inquiry - Estratego Talent" lang="en">Contact us in English</a></p>
 </section>
 
 <!-- INSIGHTS -->
@@ -507,7 +475,6 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
       <div class="isc-top">
         <div class="isc-cat">Reclutamiento</div>
         <div class="isc-title">Cómo elegir una agencia de reclutamiento en Monterrey</div>
-        <p class="isc-desc">Los criterios que separan a un proveedor que llena vacantes de un socio que construye equipos: metodología, garantías y honorarios.</p>
       </div>
       <div class="isc-foot">
         <span class="isc-date">01 may 2026 · 4 min</span>
@@ -519,7 +486,6 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
       <div class="isc-top">
         <div class="isc-cat">Gestión de talento</div>
         <div class="isc-title">El costo oculto de una mala contratación</div>
-        <p class="isc-desc">Contratar a la persona equivocada cuesta mucho más que el sueldo. Rotación, capacitación perdida, impacto en equipo y en clientes.</p>
       </div>
       <div class="isc-foot">
         <span class="isc-date">15 abr 2026 · 3 min</span>
@@ -531,7 +497,6 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
       <div class="isc-top">
         <div class="isc-cat">Headhunting</div>
         <div class="isc-title">Headhunting vs. bolsa de trabajo: cuándo usar cada uno</div>
-        <p class="isc-desc">Para posiciones directivas, el mejor candidato rara vez está aplicando. La diferencia entre esperar y salir a buscarlo.</p>
       </div>
       <div class="isc-foot">
         <span class="isc-date">20 mar 2026 · 4 min</span>
@@ -584,7 +549,6 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
     <button class="bm-btn" onclick="calcBM()">Ver benchmark →</button>
-    <a href="https://portal.estratego.com.mx/tabulador" style="margin-top:20px;font-size:13px;font-weight:600;color:#B8D3D8;text-decoration:none;border:0.5px solid rgba(184,211,216,0.4);padding:12px 24px;border-radius:8px">Explorar tabulador completo →</a>
   </div>
   <div class="bm-res" id="bm-res">
     <div class="la la-w">Rango salarial estimado · México 2026</div>
@@ -601,7 +565,7 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <div style="flex:1;min-width:280px">
       <div class="la la-w" style="margin-bottom:8px">Para profesionales</div>
       <h2 style="font-size:23px;font-weight:700;color:#fff;margin:0 0 6px;line-height:1.25">¿Buscas tu próxima oportunidad?</h2>
-      <p style="font-size:14.5px;color:rgba(255,255,255,.72);margin:0;max-width:620px;line-height:1.55">Sube tu CV: lo analizamos con IA para perfilarte y te contactamos cuando haya una vacante para ti. Si validas tu perfil (psicometría, estudio socioeconómico y entrevista en video), te presentamos a las empresas de forma anonimizada.</p>
+      <p style="font-size:14.5px;color:rgba(255,255,255,.72);margin:0;max-width:620px;line-height:1.55">Sube tu CV: lo analizamos con IA y te contactamos cuando haya una vacante para ti.</p>
     </div>
     <a href="https://portal.estratego.com.mx/registro-profesional" style="display:inline-flex;align-items:center;gap:8px;background:#E8B4A0;color:#0F2540;font-weight:700;font-size:15px;padding:14px 28px;border-radius:10px;text-decoration:none;white-space:nowrap">
       Súmate a la red
@@ -617,20 +581,12 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <div><span class="lt" style="font-size:12px">Estratego</span><span class="ls">Talent</span></div>
   </a>
   <div class="ft-l">
-    <a href="#metodologia">Metodología</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#insights">Insights</a>
-    <a href="#benchmark">Benchmark</a>
-    <a href="#garantia">Garantía</a>
     <a href="#talento">Para profesionales</a>
     <a href="#empresas-talento">Portal para empresas</a>
     <a href="/guia-salarial/">Guía Salarial 2027</a>
     <a href="#contacto">Contacto</a>
     <a href="https://portal.estratego.com.mx/aviso-de-privacidad" target="_blank" rel="noopener">Aviso de Privacidad</a>
     <a href="https://portal.estratego.com.mx/arco" target="_blank" rel="noopener">Derechos ARCO</a>
-    <a href="mailto:alejandro@estratego.com.mx">Email</a>
-    <a href="https://wa.me/5218183663346?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Estratego%20Talent." target="_blank" style="color:#25D366;opacity:1">WhatsApp</a>
   </div>
   <div style="display:flex;gap:16px;align-items:center;margin:6px 0">
     <a href="https://www.linkedin.com/company/2554474/" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:#B8D3D8"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.31h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96v5.7H9v-12z"/></svg></a>
@@ -638,7 +594,7 @@ footer{padding:32px 36px;background:#091929;display:flex;justify-content:space-b
     <a href="https://www.facebook.com/ESTRATEGOTALENT/" target="_blank" rel="noopener" aria-label="Facebook" style="color:#B8D3D8"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.6l.4-3h-3V8.1c0-.87.24-1.46 1.5-1.46H17V3.96c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.42-3.9 4.02V10H8.2v3h2.56v8h2.74z"/></svg></a>
     <a href="https://x.com/estrategotalent" target="_blank" rel="noopener" aria-label="X" style="color:#B8D3D8"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h2.9l-6.34 7.25L21.5 21h-5.84l-4.57-5.98L5.86 21H2.96l6.78-7.75L2.5 3h6l4.13 5.46L17.5 3zm-1.02 16.2h1.6L7.6 4.7H5.88l10.6 14.5z"/></svg></a>
   </div>
-  <div class="ft-c">© 2026 Estratego Talent · Plutarco Elías Calles 140, San Pedro Garza García, Nuevo León</div>
+  <div class="ft-c">© 2026 Estratego Talent</div>
   <!-- powered-trapecio -->
   <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:rgba(255,255,255,.42);flex-wrap:wrap">
     <span>Powered by</span>

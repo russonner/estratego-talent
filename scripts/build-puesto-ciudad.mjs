@@ -372,7 +372,7 @@ function renderLanding(puesto, ciudad) {
     },
     {
       q: `¿Cuánto tarda Estratego en cubrir una vacante de ${puesto.nombre.toLowerCase()}?`,
-      a: 'Nuestro tiempo de cierre promedio es de 30 días desde el levantamiento del perfil hasta la presentación de candidatos finalistas. Para posiciones directivas o muy especializadas puede extenderse a 45-60 días.',
+      a: 'En promedio, 30 días desde el levantamiento del perfil hasta la presentación de candidatos finalistas. Para posiciones directivas o muy especializadas puede extenderse a 45-60 días.',
     },
     {
       q: `¿Atienden empresas en ${ciudad.extendido}?`,
