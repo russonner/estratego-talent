@@ -142,7 +142,7 @@ const LANDINGS = [
   {
     slug: 'reclutamiento-y-seleccion-monterrey',
     title: 'Reclutamiento y Selección de Personal en Monterrey | Estratego Talent',
-    description: 'Consultoría de reclutamiento y selección en Monterrey para direcciones, gerencias y especialistas. Búsqueda confidencial y desde cero.',
+    description: 'Consultoría de reclutamiento y selección en Monterrey para alta dirección, alta gerencia y especialistas. Búsqueda confidencial y desde cero.',
     h1: 'Reclutamiento y selección de personal en Monterrey',
     lead: 'Buscamos a quien va a dirigir, administrar o resolver lo más importante de tu empresa. Desde cero y con total confidencialidad.',
     marca: true,
@@ -253,11 +253,11 @@ function localLanding(zona) {
   return {
     slug: `reclutamiento-en-${slugZona(zona)}`,
     title: `Reclutamiento y Selección en ${zona} | Estratego Talent`,
-    description: `Consultoría de reclutamiento y selección en ${zona}, Nuevo León: direcciones, gerencias y especialistas. Búsqueda confidencial y con garantía.`,
+    description: `Consultoría de reclutamiento y selección en ${zona}, Nuevo León: alta dirección, alta gerencia y especialistas. Búsqueda confidencial y con garantía.`,
     h1: `Reclutamiento y selección de personal en ${zona}`,
-    lead: `Buscamos a directores, gerentes y especialistas para empresas de ${zona}. Desde cero y con total confidencialidad.`,
+    lead: `Buscamos alta dirección, alta gerencia y especialistas para empresas de ${zona}. Desde cero y con total confidencialidad.`,
     sections: [
-      { h: `Reclutamiento especializado en ${zona}`, html: `<p>En Estratego Talent ayudamos a las empresas de <strong>${zona}</strong> a cubrir posiciones especializadas, gerenciales y directivas con candidatos evaluados a profundidad. Conocemos el mercado laboral local y la dinámica industrial de la región.</p>
+      { h: `Reclutamiento especializado en ${zona}`, html: `<p>En Estratego Talent ayudamos a las empresas de <strong>${zona}</strong> a cubrir posiciones de alta dirección, alta gerencia y alta especialidad con candidatos evaluados a profundidad. Conocemos el mercado laboral local y la dinámica industrial de la región.</p>
       <p>Acordamos contigo qué debe lograr esa persona, salimos a buscarla y la conocemos a fondo: entrevistas por competencias, psicometría y verificación de referencias.</p>` },
       { h: `Servicios para empresas en ${zona}`, html: `<ul>
         <li>Reclutamiento y selección de personal</li>
@@ -881,7 +881,7 @@ const ARTICLES = [
     ],
     faq: [
       { q: '¿Cuánto cobra una agencia de reclutamiento en Monterrey?', a: 'Generalmente un porcentaje del sueldo anual del puesto, que varía según el nivel y la dificultad de la búsqueda. Pide una propuesta sin costo.' },
-      { q: '¿Conviene una agencia o reclutar internamente?', a: 'Para posiciones especializadas, gerenciales o directivas, una agencia con metodología y red de candidatos pasivos suele ser más rápida y reduce el riesgo de una mala contratación.' },
+      { q: '¿Conviene una agencia o reclutar internamente?', a: 'Para alta dirección, alta gerencia o alta especialidad, una agencia con metodología y red de candidatos pasivos suele ser más rápida y reduce el riesgo de una mala contratación.' },
     ],
   },
   {
