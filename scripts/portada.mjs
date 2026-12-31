@@ -40,7 +40,7 @@ export function equipo(personas) {
 <section class="eq-s" id="equipo">
   <div class="dos">
     <h2>Quién lleva tu búsqueda.</h2>
-    <p class="lee">Tres trayectorias distintas y un mismo criterio: elegir bien a quien va a dirigir.</p>
+    <p class="lee">Tres trayectorias distintas y un mismo criterio para evaluar.</p>
   </div>
   <ul class="eq">${p.map((x, i) => `
     <li>

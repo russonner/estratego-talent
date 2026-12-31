@@ -82,7 +82,7 @@ Configurados en `.claude/launch.json`:
 ## Historial de sesiones
 
 ### 31 dic 2026 — Rediseño de portada y base visual común (opción A, aprobada por Alejandro)
-- **Portada nueva:** «¿En manos de quién pones tu empresa?», para dueños y alta dirección. Un botón, tres datos con respaldo, servicios y proceso en listas, y formulario al final.
+- **Portada nueva:** «Elegir bien a quien dirige.» (frase elegida por Alejandro) y «Búsqueda ejecutiva de alta dirección». Un botón, los tres niveles que busca la firma (C-Level, direcciones funcionales y alta gerencia, alta especialidad; nunca «gerencias» a secas), servicios y proceso en listas, y formulario al final.
 - **Base común** (`scripts/sitio.mjs`: `BASE_CSS`, `nav`, `FUENTES`): mismo menú, tipografía, botones y WhatsApp discreto en todas las páginas.
 - **Sin 95% de permanencia ni 30 días promedio** en todo el sitio: no hay registro que los respalde.
 - **Corregido:** desborde a 320 px, contraste, `<main>`, jerarquía de títulos, campos sin etiqueta, trato de usted en sueldos, servicios ajenos en calculadoras, `logo.png` inexistente.

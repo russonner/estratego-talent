@@ -21,9 +21,15 @@ test('garantía: 3 a 6 meses según la posición, solo en páginas de servicio y
 
 test('portada: habla al dueño, solo cifras con respaldo y un camino claro al formulario', () => {
   const h = lee('index.html'), hero = h.slice(h.indexOf('id="hero"'), h.indexOf('</section>', h.indexOf('id="hero"')))
-  assert.match(hero, /<h1>¿En manos de quién pones tu empresa\?<\/h1>/)
-  for (const c of ['Desde 2012', 'href="#contacto"']) assert.ok(hero.includes(c), c)
+  assert.match(hero, /<h1>Elegir bien a quien dirige\.<\/h1>/)
+  for (const c of ['Búsqueda ejecutiva de alta dirección', 'C-Level: CEO, CFO, COO', 'Direcciones funcionales y alta gerencia', 'Posiciones de alta especialidad', 'href="#contacto"']) assert.ok(hero.includes(c), c)
+  assert.match(h, /Desde 2012/)
+  assert.equal((visible(h).match(/quien(es)? (las )?(va a )?dirig/gi) || []).length, 1, 'la frase de portada no se repite más abajo')
   assert.doesNotMatch(h, /unsplash|mandos (medios|gerenciales)|soluciones de talento|vacante para ti/i)
+})
+
+test('nivel: alta gerencia, nunca gerencias a secas', () => {
+  assert.deepEqual(paginas.filter(f => /direcciones, gerencias y especialistas|dirección y gerencias|Directores, gerentes y especialistas|directivos, gerentes y especialistas/i.test(lee(f))), [])
 })
 
 test('antigüedad: la firma se fundó en 2012 y nadie dice más de 20 años', () => {
