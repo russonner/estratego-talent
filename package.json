@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-vacantes.mjs && node scripts/build-puesto-ciudad.mjs"
+    "build": "node scripts/build-portada.mjs && node scripts/build-vacantes.mjs && node scripts/build-puesto-ciudad.mjs",
+    "test": "node --test scripts/sitio.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0"
