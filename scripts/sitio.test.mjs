@@ -1,7 +1,7 @@
 // Revisa el sitio ya generado. Uso: npm run build && npm test
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GARANTIA, DOMICILIO } from './sitio.mjs'
@@ -91,6 +91,14 @@ test('prueba social y equipo: sin material no hay sección; con material, escapa
   assert.match(equipo([{ nombre: 'A', puesto: 'B', semblanza: 'C', foto: '/a.jpg' }]), /<img src="\/a\.jpg" alt="A"/)
   assert.equal(rellena('<!-- X -->viejo<!-- /X -->', 'X', 'n'), '<!-- X -->n<!-- /X -->')
   assert.throws(() => rellena('nada', 'X', ''))
+})
+
+test('equipo: fotos completas en 4:5, sin el recorte redondo de la hoja vieja', () => {
+  assert.doesNotMatch(readFileSync('assets/vacante.css', 'utf8'), /\.eq img/)
+  for (const x of JSON.parse(readFileSync('contenido/equipo.json', 'utf8'))) if (x.foto) {
+    assert.match(x.foto, /^\/assets\/equipo\/[a-z]+\.webp$/)
+    assert.ok(statSync('.' + x.foto).size < 200_000, x.foto)
+  }
 })
 
 test('guía salarial: registro previo, con imagen para compartir y sin descarga', () => {
