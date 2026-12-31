@@ -64,3 +64,8 @@ Sitio web de Estratego Talent en `index.html`. Single-file HTML+CSS+JS.
 - Todo cambio visual se revisa en celular, tableta, laptop y monitor grande, en vertical y horizontal.
 - Sin cabos sueltos: se revisan enlaces, textos repetidos, páginas relacionadas, accesibilidad y producción; lo que quede pendiente se dice.
 - El público son dueños y altos directivos: el nivel de texto y diseño se mide contra las mejores firmas de búsqueda ejecutiva.
+
+## Avisos a Muse (regla permanente de Alejandro, dic 2026)
+- Todo mensaje a Muse pide acuse: `[MUSE→CLAUDE] ACUSE` con enlace, qué entendió y qué hará.
+- Publicado no es leído: a Alejandro se le reporta «enviado, sin confirmar» hasta que exista el acuse en el canal.
+- Antes de mandar otro aviso se revisan los acuses pendientes; si pasan dos revisiones de Muse sin respuesta, se le avisa a Alejandro.
