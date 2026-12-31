@@ -1,0 +1,21 @@
+{
+ "nombre": "5-mala-eleccion",
+ "formatos": [
+  "post",
+  "historia"
+ ],
+ "laminas": [
+  {
+   "tipo": "frase",
+   "fondo": "azul",
+   "apoyo": "Lo que cuesta equivocarse",
+   "titulo": "Una mala elección la paga toda la empresa."
+  }
+ ],
+ "textos": {
+  "linkedin": "Cuando una contratación directiva sale mal, lo primero que se cuenta es el sueldo. Es la parte fácil de medir.\n\nEl resto casi nunca aparece en un reporte: el equipo que dejó de proponer, el cliente que ya no se sintió atendido, los proyectos que se frenaron mientras se decidía qué hacer. Y la persona que contrataste, que dejó un buen lugar por uno donde no podía funcionar.\n\nMuchas veces no falló la experiencia. Falló algo que el currículum no dice: cómo decide, qué le mueve, si su forma de trabajar cabe en esa empresa.\n\nEso se puede conocer antes de firmar, con entrevistas por competencias, psicometría validada y referencias revisadas a fondo. Toma unos días más. Vale la pena frente a los meses que cuesta corregir.\n\nPiensa en la última contratación que no funcionó en tu empresa: ¿qué señal hubo y nadie comentó?\n\n#AltaDirección #BúsquedaEjecutiva #Psicometría",
+  "instagram": "El sueldo es lo que menos cuesta cuando te equivocas al elegir.\n\nLo resienten el equipo que dejó de proponer, el cliente que ya no se sintió atendido y la propia persona que contrataste.\n\nCómo decide, qué le mueve y si su forma de trabajar cabe en tu empresa se puede conocer antes de firmar.\n\n#AltaDirección #BúsquedaEjecutiva #Psicometría #Empresas",
+  "facebook": "Cuando alguien que dirige no era la persona indicada, lo notan todos: el equipo, los clientes y también quien aceptó el puesto.\n\nPor eso evaluamos a fondo antes de recomendar. El currículum cuenta lo que hizo; nosotros queremos saber cómo decide y qué le mueve.\n\n¿Qué señal aprendiste a no ignorar en una entrevista?\n\n#AltaDirección",
+  "alt": "Fondo azul con el símbolo de Estratego Talent. Texto: Una mala elección la paga toda la empresa."
+ }
+}

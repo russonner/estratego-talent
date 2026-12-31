@@ -1,0 +1,46 @@
+{
+ "nombre": "2-a-quien-buscar",
+ "formatos": [
+  "post"
+ ],
+ "laminas": [
+  {
+   "tipo": "frase",
+   "apoyo": "Antes de abrir una búsqueda",
+   "titulo": "Acuerda primero a quién necesitas."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Cuatro acuerdos antes de buscar",
+   "puntos": [
+    {
+     "titulo": "El resultado",
+     "texto": "Qué debe haber cambiado en la empresa después de su primer año."
+    },
+    {
+     "titulo": "Las decisiones",
+     "texto": "Qué puede decidir por su cuenta y qué debe consultar contigo."
+    },
+    {
+     "titulo": "El equipo",
+     "texto": "A quién recibe, a quién le reporta y qué relación tiene que cuidar."
+    },
+    {
+     "titulo": "Lo indispensable",
+     "texto": "Las tres experiencias que no pueden faltar. Lo demás se conversa."
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Hablemos en privado.",
+   "texto": "Cuéntanos a quién buscas."
+  }
+ ],
+ "textos": {
+  "linkedin": "Dos socios quieren contratar a quien dirija operaciones. Uno espera orden y control. El otro, que abra una planta. Entrevistan a la misma persona y salen con opiniones opuestas.\n\nLa diferencia estaba ahí desde antes de publicar el puesto: nunca acordaron a quién buscaban.\n\nAntes de abrir una búsqueda directiva conviene poner por escrito cuatro cosas:\n\n1. Qué debe haber cambiado en la empresa después de su primer año.\n2. Qué puede decidir por su cuenta.\n3. A qué equipo recibe y a quién le reporta.\n4. Qué experiencias son indispensables. Tres bastan.\n\nEs una conversación de una tarde y se nota en todo lo que sigue: las entrevistas miden lo mismo, los finalistas se comparan con el mismo criterio y la decisión se puede explicar.\n\n¿En tu empresa quién participa en esa conversación antes de empezar a buscar?\n\n#BúsquedaEjecutiva #AltaDirección #Liderazgo",
+  "instagram": "¿Todos en tu empresa buscan a la misma persona?\n\nAntes de abrir un puesto directivo, escribe qué debe lograr en un año, qué va a decidir, con quién va a trabajar y qué experiencia es indispensable. Si dos socios contestan distinto, todavía no es momento de entrevistar.\n\nGuarda este post para tu próxima búsqueda.\n\n#BúsquedaEjecutiva #AltaDirección #Dirección #Empresas",
+  "facebook": "Pasa seguido: dos socios entrevistan a la misma persona y salen con opiniones opuestas. Casi siempre es porque cada quien buscaba a alguien distinto.\n\nEn estas láminas están las cuatro cosas que conviene acordar antes de abrir un puesto directivo.\n\n¿Cuál de las cuatro es la que más discuten en tu empresa?\n\n#AltaDirección",
+  "alt": "Carrusel de tres láminas. Antes de abrir una búsqueda, acuerda el resultado del primer año, las decisiones, el equipo y la experiencia indispensable."
+ }
+}

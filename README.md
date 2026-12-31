@@ -81,6 +81,10 @@ Configurados en `.claude/launch.json`:
 
 ## Historial de sesiones
 
+### 31 dic 2026 — Contacto de empresas del portal y seis posts por aprobar
+- **Portal** (`estratego-app`, PR 31): `/contacto-empresas` con el diseño y el formulario del sitio, teléfono real, sin cifras sin respaldo ni «PyME».
+- **Seis posts por aprobar:** `marca/posts/enero-2027/`. Cada JSON lleva la imagen, los textos de las tres redes y el texto alternativo; una prueba revisa extensión, hashtags y reglas de voz. **Nada se publica sin aprobación de Alejandro.**
+
 ### 31 dic 2026 — Guía de marca y láminas para redes (pedido de Alejandro)
 - **Guía:** `marca/GUIA.md` (para cualquier IA), `marca/tokens.json` (valores) y https://www.estratego.com.mx/marca (visual, sin indexar).
 - **Posts:** `marca/post.js` dibuja seis láminas en tres formatos; lo usan la página y `marca/generar.mjs`. Rechaza emojis, exclamaciones, trato de usted, cifras sin fuente y personas sin foto. Los carruseles salen también en PDF para LinkedIn.

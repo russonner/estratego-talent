@@ -1,0 +1,43 @@
+{
+ "nombre": "6-primeros-90-dias",
+ "formatos": [
+  "post"
+ ],
+ "laminas": [
+  {
+   "tipo": "frase",
+   "fondo": "crema",
+   "apoyo": "Los primeros 90 días",
+   "titulo": "Elegir bien también es recibir bien."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Un plan para quien llega a dirigir",
+   "puntos": [
+    {
+     "titulo": "Días 1 a 30: entender",
+     "texto": "El negocio, el equipo y la historia de cada área. Todavía sin cambios."
+    },
+    {
+     "titulo": "Días 30 a 60: priorizar",
+     "texto": "Dos o tres prioridades, acordadas contigo y con su equipo."
+    },
+    {
+     "titulo": "Días 60 a 90: actuar",
+     "texto": "Primeros resultados visibles y un plan para el resto del año."
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Hablemos en privado.",
+   "texto": "Cuéntanos a quién buscas."
+  }
+ ],
+ "textos": {
+  "linkedin": "La persona indicada llega el lunes. Le das la computadora, la presentas en una junta y el martes ya le estás pidiendo resultados.\n\nAsí se complican muchas contrataciones que empezaron bien. Quien llega a dirigir necesita un plan para sus primeros 90 días, y conviene acordarlo antes de que firme.\n\nLos primeros 30 son para entender: el negocio, el equipo, lo que ya se intentó y por qué no funcionó. Sin cambios todavía.\n\nDel 30 al 60 toca priorizar. Dos o tres temas, no diez, acordados contigo y conversados con su equipo.\n\nDel 60 al 90 llegan los primeros resultados visibles y un plan para el resto del año.\n\nTu parte es estar: una conversación fija cada semana, y decirle pronto lo que no está funcionando.\n\n¿Qué te habría gustado que te explicaran en tus primeros 30 días en un puesto de dirección?\n\n#Onboarding #AltaDirección #Liderazgo",
+  "instagram": "Llegó el lunes y el martes ya le pedías resultados.\n\nQuien llega a dirigir necesita tiempo para entender, luego para priorizar y después para actuar. Acuerden ese plan antes de la firma y reserva una conversación fija cada semana.\n\nGuárdalo para quien esté por llegar a tu equipo.\n\n#Onboarding #AltaDirección #Liderazgo #Empresas",
+  "facebook": "Encontrar a la persona indicada es la mitad del trabajo. La otra mitad son sus primeros 90 días.\n\nEn estas láminas hay un plan sencillo para acompañar a quien llega a dirigir: primero entender, luego priorizar y después actuar.\n\n¿Cómo recibieron a la última persona que llegó a dirigir en tu empresa?\n\n#AltaDirección",
+  "alt": "Carrusel de tres láminas con un plan de 90 días para quien llega a dirigir: entender, priorizar y actuar."
+ }
+}
