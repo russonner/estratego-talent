@@ -90,6 +90,10 @@ Configurados en `.claude/launch.json`:
 - `assets/equipo/{monica,alejandro,susana}.webp`, 1024 × 1280. Originales en el Drive de Estratego, carpeta «Equipo — Sitio web».
 - Se retiró de `assets/vacante.css` la regla vieja que recortaba en óvalo las fotos de `.eq`; una prueba lo vigila.
 
+### 31 dic 2026 — Portada y textos de la Guía Salarial
+- Textos de Muse: «estimación de mercado», de C-Level a alta gerencia, sin «Mandos» ni cierres reales. Se editan en `contenido/guia-salarial.json`.
+- Portada según `marca/GUIA.md`: `node marca/portada-guia.mjs` genera PNG, PDF y WebP; la imagen para compartir sale de `marca/posts/guia-salarial.json`.
+
 ### 31 dic 2026 — Foto nueva de Alejandro en Equipo
 - `assets/equipo/alejandro.webp`: foto real entregada por Muse y aprobada por Alejandro. Las demás fotos y los textos no cambian.
 
