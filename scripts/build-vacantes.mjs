@@ -77,7 +77,7 @@ const MARCA = `
 .pasos p{margin:0}
 .gs{max-width:1040px;margin:0 auto}
 .hero .gs{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
-.gs img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 16px 40px rgba(9,25,41,.45)}
+.gs img{display:block;width:100%;height:auto;border-radius:4px}
 .gs-2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start;padding:48px 24px}
 .gs-2 h2{margin-top:0}
 .gs-l{list-style:none;margin:0}
