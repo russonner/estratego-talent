@@ -90,6 +90,12 @@ Configurados en `.claude/launch.json`:
 - `assets/equipo/{monica,alejandro,susana}.webp`, 1024 × 1280. Originales en el Drive de Estratego, carpeta «Equipo — Sitio web».
 - Se retiró de `assets/vacante.css` la regla vieja que recortaba en óvalo las fotos de `.eq`; una prueba lo vigila.
 
+### 1 ene 2027 — Un solo lenguaje en todo el sitio
+- **Sueldos:** /reclutamiento toma las cifras de /sueldos (`sueldos/rangos.json`, lo escribe `build-vacantes.mjs`; manda lo publicado en la base). Ya no se copian a mano.
+- **Proceso:** uno solo, el de la portada (`PROCESO` en `scripts/sitio.mjs`). El estudio socioeconómico es un servicio aparte.
+- **Niveles:** C-Level, direcciones funcionales, alta gerencia y alta especialidad también en vacantes, /unete, reclutamiento y artículos. /reclutamiento/ agrupa los puestos por nivel.
+- **Pie y nombres:** mismos enlaces en todas las páginas interiores (`ENLACES_PIE`); «Artículos» en vez de «Insights»; /sueldos ya no se llama «Guía salarial».
+
 ### 31 dic 2026 — Portada y textos de la Guía Salarial
 - Textos de Muse: «estimación de mercado», de C-Level a alta gerencia, sin «Mandos» ni cierres reales. Se editan en `contenido/guia-salarial.json`.
 - Portada según `marca/GUIA.md`: `node marca/portada-guia.mjs` genera PNG, PDF y WebP; la imagen para compartir sale de `marca/posts/guia-salarial.json`.

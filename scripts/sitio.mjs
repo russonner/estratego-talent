@@ -14,6 +14,32 @@ export const LEGAL = `<div style="margin-bottom:12px">${DOMICILIO}</div>
     <a href="${ARCO}" style="color:#B8D3D8;margin:0 8px">Derechos ARCO</a>
   </div>`
 
+/** Proceso de búsqueda. Es el de la portada; si cambia ahí, se cambia aquí (la prueba lo compara). */
+export const PROCESO = [
+  ['Entendemos tu empresa', 'Conocemos tu cultura, tu equipo y lo que hace que alguien funcione en ese puesto.'],
+  ['Acordamos a quién buscar', 'Definimos contigo qué debe lograr esa persona y qué necesita para lograrlo.'],
+  ['Salimos al mercado', 'Buscamos desde cero para cada posición, también entre quienes hoy no están buscando cambiar de empresa.'],
+  ['Evaluamos a fondo', 'Conocemos la capacidad, los motivos y las expectativas de cada finalista, con psicometría validada.'],
+  ['Te acompañamos hasta el cierre', 'Presentamos solo a quien recomendamos con convicción y seguimos contigo en la oferta y la contraoferta.'],
+]
+export const pasos = `<ol class="pasos">${PROCESO.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`
+
+/** Enlaces del pie de las páginas interiores. */
+export const ENLACES_PIE = [
+  ['/reclutamiento-y-seleccion-monterrey.html', 'Reclutamiento y selección'],
+  ['/reclutamiento-ti-tecnologia-monterrey.html', 'Reclutamiento de TI'],
+  ['/pruebas-psicometricas-monterrey.html', 'Psicometría'],
+  ['/estudios-socioeconomicos-monterrey.html', 'Estudios socioeconómicos'],
+  ['/#servicios', 'Todos los servicios'],
+  ['/reclutamiento/', 'Búsquedas por puesto'],
+  ['/sueldos/', 'Sueldos'],
+  ['/guia-salarial/', 'Guía Salarial 2027'],
+  ['/calculadoras/', 'Calculadoras'],
+  ['/insights/', 'Artículos'],
+  ['/vacantes/', 'Vacantes'],
+]
+export const enlacesPie = ENLACES_PIE.map(([r, n]) => `<a href="${r}" style="color:#B8D3D8;text-decoration:none;margin:0 8px">${n}</a>`).join(' ·\n    ')
+
 /** Formulario «Cuéntanos a quién buscas». Lo envía assets/vacante.js. */
 // Si el archivo que envía el formulario no llega, se ofrece otra vía y los datos nunca pasan a la dirección web.
 const RESPALDO = `method="post" onsubmit="event.preventDefault();var a=this.querySelector('.fv-e');a.hidden=false;a.innerHTML='No pudimos enviar tus datos. Escríbenos por &lt;a href=&quot;https://wa.me/5218183663346&quot;&gt;WhatsApp&lt;/a&gt; o a &lt;a href=&quot;mailto:contacto@estratego.com.mx&quot;&gt;contacto@estratego.com.mx&lt;/a&gt;.'"`
@@ -75,6 +101,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7B
 .nv .nv-c{font-size:15px;font-weight:600;background:#E8B4A0;color:#0F2540;padding:0 18px;border-radius:4px;white-space:nowrap}
 @media(max-width:600px){.nv{height:64px}.nv .nv-v{display:none}.nv .nv-c{padding:0 14px;font-size:14px}}
 @media(max-width:359px){.nv{padding:0 16px}.nv .nv-m{gap:8px}.nv-m b{letter-spacing:.1em}.nv .nv-c{padding:0 11px;font-size:13px}}
+.pasos{list-style:none;margin:20px 0 0;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:0 0 22px 56px;margin:0}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1B3A5C;color:#fff;font:600 16px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}
+.pasos li:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:#B8D3D8}
+.pasos h3{margin:0 0 2px;padding-top:4px;font-size:17px;color:#1B3A5C}
+.pasos p{margin:0}
 footer a{display:inline-block;padding:3px 0}
 .pbt{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:rgba(255,255,255,.7);flex-wrap:wrap}
 .pbt a{display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.14em}
