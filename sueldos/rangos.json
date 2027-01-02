@@ -1,0 +1,198 @@
+{
+ "gerente-de-operaciones": {
+  "junior": [
+   35000,
+   50000
+  ],
+  "medio": [
+   50000,
+   80000
+  ],
+  "senior": [
+   80000,
+   130000
+  ]
+ },
+ "gerente-de-recursos-humanos": {
+  "junior": [
+   35000,
+   55000
+  ],
+  "medio": [
+   55000,
+   85000
+  ],
+  "senior": [
+   85000,
+   130000
+  ]
+ },
+ "contralor": {
+  "junior": [
+   40000,
+   60000
+  ],
+  "medio": [
+   60000,
+   90000
+  ],
+  "senior": [
+   90000,
+   140000
+  ]
+ },
+ "ingeniero-de-procesos": {
+  "junior": [
+   22000,
+   35000
+  ],
+  "medio": [
+   35000,
+   55000
+  ],
+  "senior": [
+   55000,
+   80000
+  ]
+ },
+ "gerente-de-ventas": {
+  "junior": [
+   30000,
+   50000
+  ],
+  "medio": [
+   50000,
+   80000
+  ],
+  "senior": [
+   80000,
+   120000
+  ]
+ },
+ "desarrollador-de-software": {
+  "junior": [
+   25000,
+   45000
+  ],
+  "medio": [
+   45000,
+   75000
+  ],
+  "senior": [
+   75000,
+   110000
+  ]
+ },
+ "gerente-financiero": {
+  "junior": [
+   45000,
+   70000
+  ],
+  "medio": [
+   70000,
+   100000
+  ],
+  "senior": [
+   100000,
+   160000
+  ]
+ },
+ "analista-de-datos": {
+  "junior": [
+   25000,
+   40000
+  ],
+  "medio": [
+   40000,
+   60000
+  ],
+  "senior": [
+   60000,
+   90000
+  ]
+ },
+ "contador": {
+  "junior": [
+   18000,
+   28000
+  ],
+  "medio": [
+   28000,
+   45000
+  ],
+  "senior": [
+   45000,
+   70000
+  ]
+ },
+ "ingeniero-industrial": {
+  "junior": [
+   20000,
+   32000
+  ],
+  "medio": [
+   32000,
+   50000
+  ],
+  "senior": [
+   50000,
+   78000
+  ]
+ },
+ "gerente-de-logistica": {
+  "junior": [
+   35000,
+   52000
+  ],
+  "medio": [
+   52000,
+   80000
+  ],
+  "senior": [
+   80000,
+   125000
+  ]
+ },
+ "comprador": {
+  "junior": [
+   22000,
+   35000
+  ],
+  "medio": [
+   35000,
+   55000
+  ],
+  "senior": [
+   55000,
+   85000
+  ]
+ },
+ "gerente-de-calidad": {
+  "junior": [
+   30000,
+   46000
+  ],
+  "medio": [
+   46000,
+   72000
+  ],
+  "senior": [
+   72000,
+   115000
+  ]
+ },
+ "gerente-de-marketing": {
+  "junior": [
+   30000,
+   48000
+  ],
+  "medio": [
+   48000,
+   75000
+  ],
+  "senior": [
+   75000,
+   120000
+  ]
+ }
+}

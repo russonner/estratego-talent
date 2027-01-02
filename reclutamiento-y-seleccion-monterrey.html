@@ -62,6 +62,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7B
 .nv .nv-c{font-size:15px;font-weight:600;background:#E8B4A0;color:#0F2540;padding:0 18px;border-radius:4px;white-space:nowrap}
 @media(max-width:600px){.nv{height:64px}.nv .nv-v{display:none}.nv .nv-c{padding:0 14px;font-size:14px}}
 @media(max-width:359px){.nv{padding:0 16px}.nv .nv-m{gap:8px}.nv-m b{letter-spacing:.1em}.nv .nv-c{padding:0 11px;font-size:13px}}
+.pasos{list-style:none;margin:20px 0 0;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:0 0 22px 56px;margin:0}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1B3A5C;color:#fff;font:600 16px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}
+.pasos li:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:#B8D3D8}
+.pasos h3{margin:0 0 2px;padding-top:4px;font-size:17px;color:#1B3A5C}
+.pasos p{margin:0}
 footer a{display:inline-block;padding:3px 0}
 .pbt{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:rgba(255,255,255,.7);flex-wrap:wrap}
 .pbt a{display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.14em}
@@ -69,15 +75,9 @@ footer a{display:inline-block;padding:3px 0}
 .wf:hover{background:#091929}
 </style>
 <style>
-.pasos{list-style:none;margin:20px 0 0;counter-reset:p}
-.pasos li{counter-increment:p;position:relative;padding:0 0 22px 56px;margin:0}
-.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1B3A5C;color:#fff;font:600 16px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}
-.pasos li:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:#B8D3D8}
-.pasos h3{margin:0 0 2px;padding-top:4px;font-size:17px;color:#1B3A5C}
-.pasos p{margin:0}
 .gs{max-width:1040px;margin:0 auto}
 .hero .gs{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
-.gs img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 16px 40px rgba(9,25,41,.45)}
+.gs img{display:block;width:100%;height:auto;border-radius:4px}
 .gs-2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start;padding:48px 24px}
 .gs-2 h2{margin-top:0}
 .gs-l{list-style:none;margin:0}
@@ -101,14 +101,8 @@ footer a{display:inline-block;padding:3px 0}
     <a class="btn btn-sal" href="#vacante" data-llamada style="margin-top:22px">Hablemos en privado</a>
   </div></header>
   <div class="wrap">
-    <h2>¿Qué hacemos?</h2><p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de personal especializado, gerencial y directivo</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. Cada búsqueda se diseña para una sola posición y una sola empresa.</p>
-      <p>Acordamos contigo qué debe lograr esa persona, salimos a buscarla y la conocemos a fondo: entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p><h2>Búsqueda directa y confidencial</h2><p>Quien hoy dirige bien rara vez está buscando empleo. Por eso empezamos desde cero: definimos contigo a quién buscar, mapeamos el mercado y nos acercamos a quien ya está trabajando. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p><h2>Nuestro proceso</h2><ol class="pasos">
-        <li><h3>Mapeo de mercado</h3><p>Delimitamos las empresas y los sectores donde hoy trabaja el perfil que necesitas.</p></li>
-        <li><h3>Identificación</h3><p>Localizamos a los candidatos que cumplen el perfil, aunque no estén buscando empleo.</p></li>
-        <li><h3>Primer contacto confidencial</h3><p>Nos acercamos con discreción, sin revelar el nombre de tu empresa en la primera etapa.</p></li>
-        <li><h3>Evaluación</h3><p>Evaluamos trayectoria, competencias y motivaciones, con psicometría validada.</p></li>
-        <li><h3>Oferta y cierre</h3><p>Acompañamos la oferta, el manejo de la contraoferta y el cierre hasta la contratación.</p></li>
-      </ol><h2>Industrias que atendemos</h2><ul>
+    <h2>¿Qué hacemos?</h2><p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de C-Level, direcciones funcionales, alta gerencia y posiciones de alta especialidad</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. Cada búsqueda se diseña para una sola posición y una sola empresa.</p>
+      <p>Acordamos contigo qué debe lograr esa persona, salimos a buscarla y la conocemos a fondo: entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p><h2>Búsqueda directa y confidencial</h2><p>Quien hoy dirige bien rara vez está buscando empleo. Por eso empezamos desde cero: definimos contigo a quién buscar, mapeamos el mercado y nos acercamos a quien ya está trabajando, sin revelar el nombre de tu empresa en la primera etapa. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p><h2>Nuestro proceso</h2><ol class="pasos"><li><h3>Entendemos tu empresa</h3><p>Conocemos tu cultura, tu equipo y lo que hace que alguien funcione en ese puesto.</p></li><li><h3>Acordamos a quién buscar</h3><p>Definimos contigo qué debe lograr esa persona y qué necesita para lograrlo.</p></li><li><h3>Salimos al mercado</h3><p>Buscamos desde cero para cada posición, también entre quienes hoy no están buscando cambiar de empresa.</p></li><li><h3>Evaluamos a fondo</h3><p>Conocemos la capacidad, los motivos y las expectativas de cada finalista, con psicometría validada.</p></li><li><h3>Te acompañamos hasta el cierre</h3><p>Presentamos solo a quien recomendamos con convicción y seguimos contigo en la oferta y la contraoferta.</p></li></ol><h2>Industrias que atendemos</h2><ul>
         <li>Manufactura y producción</li>
         <li>Servicios financieros y fintech</li>
         <li>Logística y supply chain</li>
@@ -149,10 +143,12 @@ footer a{display:inline-block;padding:3px 0}
 
 <footer style="background:#091929;color:rgba(255,255,255,.75);padding:48px 24px;text-align:center;font-size:14px;line-height:1.9">
   <div style="margin-bottom:8px">
-    <a href="/reclutamiento-y-seleccion-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento Monterrey</a> ·
-    <a href="/reclutamiento-ti-tecnologia-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento TI</a> ·
-    <a href="/estudios-socioeconomicos-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Estudios socioeconómicos</a> ·
+    <a href="/reclutamiento-y-seleccion-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento y selección</a> ·
+    <a href="/reclutamiento-ti-tecnologia-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento de TI</a> ·
     <a href="/pruebas-psicometricas-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Psicometría</a> ·
+    <a href="/estudios-socioeconomicos-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Estudios socioeconómicos</a> ·
+    <a href="/#servicios" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Todos los servicios</a> ·
+    <a href="/reclutamiento/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Búsquedas por puesto</a> ·
     <a href="/sueldos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Sueldos</a> ·
     <a href="/guia-salarial/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Guía Salarial 2027</a> ·
     <a href="/calculadoras/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Calculadoras</a> ·
@@ -170,7 +166,7 @@ footer a{display:inline-block;padding:3px 0}
     <a href="https://portal.estratego.com.mx/aviso-de-privacidad" style="color:#B8D3D8;margin:0 8px">Aviso de privacidad</a> ·
     <a href="https://portal.estratego.com.mx/arco" style="color:#B8D3D8;margin:0 8px">Derechos ARCO</a>
   </div>
-  © 2026 Estratego Talent. La Clave Es Elegir.
+  © 2027 Estratego Talent. La Clave Es Elegir.
   <!-- powered-trapecio -->
   <div class="pbt">
     <span>Powered by</span>

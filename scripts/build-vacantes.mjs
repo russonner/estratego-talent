@@ -14,7 +14,7 @@ import { createClient } from '@supabase/supabase-js'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { GARANTIA, LEGAL, configJs, formVacante, formGuia, nav, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
+import { GARANTIA, LEGAL, configJs, formVacante, formGuia, nav, pasos, enlacesPie, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 // Saca el valor de env limpiando BOM (U+FEFF), zero-width y espacios. Un BOM al
@@ -44,15 +44,7 @@ const WA_FLOAT = `
 const FOOT = `
 <footer style="background:#091929;color:rgba(255,255,255,.75);padding:48px 24px;text-align:center;font-size:14px;line-height:1.9">
   <div style="margin-bottom:8px">
-    <a href="/reclutamiento-y-seleccion-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento Monterrey</a> ·
-    <a href="/reclutamiento-ti-tecnologia-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento TI</a> ·
-    <a href="/estudios-socioeconomicos-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Estudios socioeconómicos</a> ·
-    <a href="/pruebas-psicometricas-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Psicometría</a> ·
-    <a href="/sueldos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Sueldos</a> ·
-    <a href="/guia-salarial/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Guía Salarial 2027</a> ·
-    <a href="/calculadoras/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Calculadoras</a> ·
-    <a href="/insights/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Artículos</a> ·
-    <a href="/vacantes/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Vacantes</a>
+    ${enlacesPie}
   </div>
   <div style="margin-bottom:12px;display:flex;gap:16px;justify-content:center">
     <a href="https://www.linkedin.com/company/2554474/" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:#B8D3D8"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.31h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96v5.7H9v-12z"/></svg></a>
@@ -69,12 +61,6 @@ const FOOT = `
 // Tipografías de marca y bloques de las páginas con texto editorial (reclutamiento y guía).
 const MARCA = `
 <style>
-.pasos{list-style:none;margin:20px 0 0;counter-reset:p}
-.pasos li{counter-increment:p;position:relative;padding:0 0 22px 56px;margin:0}
-.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#1B3A5C;color:#fff;font:600 16px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}
-.pasos li:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:#B8D3D8}
-.pasos h3{margin:0 0 2px;padding-top:4px;font-size:17px;color:#1B3A5C}
-.pasos p{margin:0}
 .gs{max-width:1040px;margin:0 auto}
 .hero .gs{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
 .gs img{display:block;width:100%;height:auto;border-radius:4px}
@@ -148,16 +134,10 @@ const LANDINGS = [
     marca: true,
     formulario: true,
     sections: [
-      { h: '¿Qué hacemos?', html: `<p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de personal especializado, gerencial y directivo</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. Cada búsqueda se diseña para una sola posición y una sola empresa.</p>
+      { h: '¿Qué hacemos?', html: `<p>En Estratego Talent nos especializamos en <strong>reclutamiento y selección de C-Level, direcciones funcionales, alta gerencia y posiciones de alta especialidad</strong> para empresas en Monterrey, San Pedro, Apodaca, Santa Catarina y todo Nuevo León. Cada búsqueda se diseña para una sola posición y una sola empresa.</p>
       <p>Acordamos contigo qué debe lograr esa persona, salimos a buscarla y la conocemos a fondo: entrevistas por competencias, pruebas psicométricas y verificación de referencias.</p>` },
-      { h: 'Búsqueda directa y confidencial', html: `<p>Quien hoy dirige bien rara vez está buscando empleo. Por eso empezamos desde cero: definimos contigo a quién buscar, mapeamos el mercado y nos acercamos a quien ya está trabajando. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p>` },
-      { h: 'Nuestro proceso', html: `<ol class="pasos">
-        <li><h3>Mapeo de mercado</h3><p>Delimitamos las empresas y los sectores donde hoy trabaja el perfil que necesitas.</p></li>
-        <li><h3>Identificación</h3><p>Localizamos a los candidatos que cumplen el perfil, aunque no estén buscando empleo.</p></li>
-        <li><h3>Primer contacto confidencial</h3><p>Nos acercamos con discreción, sin revelar el nombre de tu empresa en la primera etapa.</p></li>
-        <li><h3>Evaluación</h3><p>Evaluamos trayectoria, competencias y motivaciones, con psicometría validada.</p></li>
-        <li><h3>Oferta y cierre</h3><p>Acompañamos la oferta, el manejo de la contraoferta y el cierre hasta la contratación.</p></li>
-      </ol>` },
+      { h: 'Búsqueda directa y confidencial', html: `<p>Quien hoy dirige bien rara vez está buscando empleo. Por eso empezamos desde cero: definimos contigo a quién buscar, mapeamos el mercado y nos acercamos a quien ya está trabajando, sin revelar el nombre de tu empresa en la primera etapa. La identidad de tu empresa y la de cada candidato se maneja con discreción siempre.</p>` },
+      { h: 'Nuestro proceso', html: pasos },
       { h: 'Industrias que atendemos', html: `<ul>
         <li>Manufactura y producción</li>
         <li>Servicios financieros y fintech</li>
@@ -414,7 +394,7 @@ const SUELDOS_FALLBACK = [
     demanda:'Muy alta. La competencia con empleadores remotos presiona los sueldos al alza.' },
   { slug:'gerente-financiero', puesto:'Gerente Financiero', area:'Finanzas y Contabilidad',
     rangos:{ junior:[45000,70000], medio:[70000,100000], senior:[100000,160000] },
-    resumen:'Dirige la planeación financiera, tesorería, financiamiento y relación con inversionistas. Es una de las posiciones gerenciales mejor remuneradas.',
+    resumen:'Dirige la planeación financiera, tesorería, financiamiento y relación con inversionistas. Es una de las posiciones de alta gerencia mejor remuneradas.',
     factores:['Tamaño de la empresa y complejidad financiera','Experiencia en M&A, financiamiento y FP&A','Inglés y manejo de corporativos','Industria'],
     demanda:'Constante para perfiles bilingües con experiencia en planeación financiera.' },
   { slug:'analista-de-datos', puesto:'Analista de Datos', area:'Tecnología',
@@ -515,7 +495,7 @@ function sueldoPage(s) {
   ]
   const body = `
   <header class="hero"><div class="in">
-    <span class="tag">Guía de sueldos · Monterrey ${year}</span>
+    <span class="tag">Sueldos · Monterrey ${year}</span>
     <h1>Sueldo de ${esc(s.puesto)} en Monterrey (${year})</h1>
     <p>${esc(s.resumen)}</p>
   </div></header>
@@ -527,7 +507,7 @@ function sueldoPage(s) {
         <tbody>${niveles.map(([n,r]) => `<tr style="border-top:1px solid #ECE7DF"><td style="padding:14px 18px">${n}</td><td style="padding:14px 18px;text-align:right;font-weight:600">${fmtRange(r)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
-    <p class="muted" style="font-size:13px">Cifras estimadas por Estratego Talent con base en el mercado del área metropolitana de Monterrey. El ingreso total puede variar por bonos, prestaciones superiores y esquema variable.</p>
+    <p class="muted" style="font-size:13px">Estimación de mercado de Estratego Talent para el área metropolitana de Monterrey. El ingreso total puede variar por bonos, prestaciones superiores y esquema variable.</p>
 
     <h2>¿Qué influye en el sueldo?</h2>
     <ul>${s.factores.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
@@ -562,11 +542,11 @@ function sueldosHub() {
       <div class="muted" style="font-size:13px;text-align:right">${fmtRange(s.rangos.medio)} MXN/mes</div>
     </div></a>`).join('')
   return page({
-    title: `Sueldos en Monterrey ${year} — Guía salarial por puesto | Estratego Talent`,
-    description: `Guía de sueldos en Monterrey ${year}: cuánto gana cada puesto por nivel de experiencia. Datos de mercado de Estratego Talent.`,
+    title: `Sueldos en Monterrey ${year} por puesto y nivel | Estratego Talent`,
+    description: `Sueldos en Monterrey ${year}: cuánto gana cada puesto por nivel de experiencia. Estimación de mercado de Estratego Talent.`,
     canonical: `${SITE}/sueldos/`,
-    jsonLd: { '@context':'https://schema.org', '@type':'CollectionPage', name:'Guía de sueldos en Monterrey', url:`${SITE}/sueldos/` },
-    body: `<header class="hero"><div class="in"><span class="tag">Guía salarial · Monterrey ${year}</span><h1>¿Cuánto se gana en Monterrey?</h1><p>Rangos salariales por puesto y nivel de experiencia, basados en el mercado del área metropolitana.</p></div></header><div class="wrap">${items}</div>`,
+    jsonLd: { '@context':'https://schema.org', '@type':'CollectionPage', name:'Sueldos en Monterrey por puesto', url:`${SITE}/sueldos/` },
+    body: `<header class="hero"><div class="in"><span class="tag">Sueldos por puesto · Monterrey ${year}</span><h1>¿Cuánto se gana en Monterrey?</h1><p>Rangos por puesto y nivel de experiencia en el área metropolitana. Estimación de mercado de Estratego Talent.</p></div></header><div class="wrap">${items}</div>`,
   })
 }
 
@@ -629,11 +609,11 @@ function jobListing(vacantes) {
       }).join('')
   return page({
     title: 'Vacantes en Monterrey | Bolsa de empleo — Estratego Talent',
-    description: 'Vacantes activas en Monterrey y Nuevo León: posiciones gerenciales, directivas y especializadas. Postúlate con Estratego Talent.',
+    description: 'Vacantes activas en Monterrey y Nuevo León: alta dirección, alta gerencia y posiciones de alta especialidad. Postúlate con Estratego Talent.',
     canonical: `${SITE}/vacantes/`,
     indexar: vacantes.length > 0,
     jsonLd: { '@context':'https://schema.org', '@type':'CollectionPage', name:'Vacantes — Estratego Talent', url:`${SITE}/vacantes/` },
-    body: `<header class="hero"><div class="in"><span class="tag">Bolsa de empleo</span><h1>Vacantes en Monterrey</h1><p>${vacantes.length ? `${vacantes.length} ${vacantes.length===1?'posición activa':'posiciones activas'} en reclutamiento` : 'Reclutamiento'} especializado, gerencial y directivo.</p></div></header><div class="wrap">${items}</div>`,
+    body: `<header class="hero"><div class="in"><span class="tag">Bolsa de empleo</span><h1>Vacantes en Monterrey</h1><p>${vacantes.length ? `${vacantes.length} ${vacantes.length===1?'posición activa':'posiciones activas'}. ` : ''}Alta dirección, alta gerencia y posiciones de alta especialidad.</p></div></header><div class="wrap">${items}</div>`,
   })
 }
 
@@ -672,7 +652,7 @@ async function fetchArticulos() {
       title: a.titulo,
       description: a.descripcion || '',
       date: String(a.published_at || a.created_at || new Date().toISOString()).slice(0, 10),
-      cat: a.categoria || 'Insights',
+      cat: a.categoria || 'Artículos',
       lead: a.descripcion || '',
       bodyHtml: a.contenido || '',
       faq: Array.isArray(a.faq) ? a.faq : [],
@@ -840,7 +820,7 @@ const ARTICLES = [
     lead: 'No todas las pruebas miden lo mismo. Elegir la correcta según el puesto te da información útil en lugar de un reporte que nadie usa.',
     sections: [
       { h: 'Posiciones operativas y de confianza', html: `<p>Prioriza <strong>valores e integridad</strong> y un perfil de comportamiento. Para puestos con manejo de recursos, complementa con un estudio socioeconómico.</p>` },
-      { h: 'Mandos medios y especialistas', html: `<p>Combina <strong>perfil de comportamiento (Cleaver DISC)</strong> con <strong>aptitud cognitiva</strong> para medir cómo trabaja y cómo resuelve problemas. Para roles comerciales, añade aptitud comercial.</p>` },
+      { h: 'Alta gerencia y especialistas', html: `<p>Combina <strong>perfil de comportamiento (Cleaver DISC)</strong> con <strong>aptitud cognitiva</strong> para medir cómo trabaja y cómo resuelve problemas. Para roles comerciales, añade aptitud comercial.</p>` },
       { h: 'Posiciones directivas', html: `<p>Suma <strong>liderazgo, juicio situacional</strong> y un perfil más profundo de personalidad. Aquí lo importante no es solo la aptitud, sino la toma de decisiones y el manejo de personas bajo presión.</p>` },
     ],
     faq: [
@@ -857,8 +837,8 @@ const ARTICLES = [
     sections: [
       { h: 'Tiempos típicos por nivel', html: `<ul>
         <li><strong>Operativo:</strong> de días a un par de semanas, con buena oferta de talento activo.</li>
-        <li><strong>Gerencias y especialistas:</strong> de uno a dos meses, según qué tan escaso sea el perfil.</li>
-        <li><strong>Directivos y C-Suite:</strong> de uno a tres meses, por la búsqueda de candidatos pasivos.</li>
+        <li><strong>Alta gerencia y especialistas:</strong> de uno a dos meses, según qué tan escaso sea el perfil.</li>
+        <li><strong>C-Level y direcciones funcionales:</strong> de uno a tres meses, por la búsqueda de candidatos pasivos.</li>
       </ul>` },
       { h: 'Qué alarga el proceso', html: `<p>Perfiles mal definidos, demasiados entrevistadores, agendas lentas y decisiones que se posponen. El cuello de botella suele estar del lado de la empresa, no del candidato.</p>` },
       { h: 'Cómo acelerar sin perder calidad', html: `<p>Define el perfil real desde el inicio, acota a pocos tomadores de decisión, agiliza las agendas y apóyate en evaluaciones en línea para filtrar rápido. Una agencia con red de candidatos pasivos reduce el tiempo de búsqueda.</p>` },
@@ -926,7 +906,7 @@ function articleLD(a) {
     { '@context':'https://schema.org', '@type':'FAQPage', mainEntity:(a.faq||[]).map(f => ({ '@type':'Question', name:f.q, acceptedAnswer:{ '@type':'Answer', text:f.a } })) },
     { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[
       { '@type':'ListItem', position:1, name:'Inicio', item:`${SITE}/` },
-      { '@type':'ListItem', position:2, name:'Insights', item:`${SITE}/insights/` },
+      { '@type':'ListItem', position:2, name:'Artículos', item:`${SITE}/insights/` },
       { '@type':'ListItem', position:3, name:a.title, item:`${SITE}/insights/${a.slug}.html` },
     ] },
   ]
@@ -936,7 +916,7 @@ function articlePage(a) {
   const fecha = new Date(a.date + 'T12:00:00').toLocaleDateString('es-MX', { day:'2-digit', month:'long', year:'numeric' })
   const body = `
   <header class="hero"><div class="in">
-    <a href="/insights/" style="color:#B8D3D8;font-size:13px;text-decoration:none">← Insights</a>
+    <a href="/insights/" style="color:#B8D3D8;font-size:13px;text-decoration:none">← Artículos</a>
     <span class="tag" style="margin-top:12px">${esc(a.cat)} · ${fecha}</span>
     <h1>${esc(a.title)}</h1>
     <p>${esc(a.lead)}</p>
@@ -962,10 +942,10 @@ function insightsHub(articles = ARTICLES) {
     <h2 class="h3">${esc(a.title)}</h2>
     <p class="muted" style="font-size:14px">${esc(a.description)}</p></a>`).join('')
   return page({
-    title: 'Insights — Reclutamiento y talento en Monterrey | Estratego Talent',
+    title: 'Artículos de reclutamiento y talento en Monterrey | Estratego Talent',
     description: 'Artículos prácticos sobre reclutamiento, selección y gestión de talento en Monterrey y México.',
     canonical: `${SITE}/insights/`,
-    jsonLd: { '@context':'https://schema.org', '@type':'CollectionPage', name:'Insights — Estratego Talent', url:`${SITE}/insights/` },
+    jsonLd: { '@context':'https://schema.org', '@type':'CollectionPage', name:'Artículos de Estratego Talent', url:`${SITE}/insights/` },
     body: `<header class="hero"><div class="in"><span class="tag">Artículos</span><h1>Para decidir mejor a quién contratas</h1><p>Ideas prácticas sobre reclutamiento, selección y liderazgo en Monterrey y México.</p></div></header><div class="wrap">${items}</div>`,
   })
 }
@@ -1004,6 +984,8 @@ async function main() {
   SUELDOS = await fetchSueldos()
   console.log(`  ${SUELDOS.length} guías de sueldos`)
   await mkdir(join(ROOT, 'sueldos'), { recursive: true })
+  // Mismas cifras para las páginas por puesto (build-puesto-ciudad.mjs): lo publicado en la base manda.
+  await writeFile(join(ROOT, 'sueldos', 'rangos.json'), JSON.stringify(Object.fromEntries([...SUELDOS_FALLBACK, ...SUELDOS].map(s => [s.slug, s.rangos])), null, 1) + '\n')
   await writeFile(join(ROOT, 'sueldos', 'index.html'), sueldosHub())
   for (const s of SUELDOS) await writeFile(join(ROOT, 'sueldos', `${s.slug}-monterrey.html`), sueldoPage(s))
 

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GARANTIA, DOMICILIO } from './sitio.mjs'
+import { GARANTIA, DOMICILIO, PROCESO, ENLACES_PIE } from './sitio.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lee = f => readFileSync(join(RAIZ, f), 'utf8')
@@ -245,5 +245,53 @@ test('los textos de cada post cumplen la guía en las tres redes', async () => {
       assert.deepEqual(revisar({ tipo: 'frase', titulo: 'x', apoyo: cuerpo }).filter(m => !/caracteres/.test(m)), [], `${a} ${red}`)
       assert.doesNotMatch(v, /—|garant[ií]a/i, `${a} ${red}`)
     }
+  }
+})
+
+test('lenguaje: los niveles y las palabras de la guía en todo el sitio', () => {
+  const todo = f => visible(lee(f)) + (lee(f).match(/content="[^"]*"/g) || []).join(' ') + lee(f).match(/<title>[^<]*/)[0]
+  assert.deepEqual(paginas.filter(f => !f.startsWith('marca/') && /capital humano/i.test(todo(f))), [])
+  assert.deepEqual(paginas.filter(f => /gerencial(es)?(,| y) directiv|gerenciales, directivas|directivo y gerencial|Gerencias y especialistas|en dirección, gerencia y/i.test(todo(f))), [])
+  assert.deepEqual(paginas.filter(f => !f.startsWith('insights/') && /mandos? medios?/i.test(todo(f))), [])
+  assert.deepEqual(paginas.filter(f => /\bInsights\b/.test(todo(f))), [], 'el menú dice Artículos')
+})
+
+test('proceso: uno solo, el de la portada, y el estudio socioeconómico va aparte', () => {
+  assert.equal(PROCESO.length, 5)
+  const puesto = paginas.filter(f => /^reclutamiento\/.+-en-.+\.html$/.test(f))
+  assert.equal(puesto.length, 120)
+  for (const f of ['index.html', 'reclutamiento-y-seleccion-monterrey.html', ...puesto]) for (const [h, p] of PROCESO) assert.ok(lee(f).includes(`<h3>${h}</h3><p>${p}</p>`), `${f}: ${h}`)
+  for (const f of puesto) {
+    assert.doesNotMatch(lee(f), /<strong>Estudio socioeconómico|psicometría, estudio socioeconómico/, f)
+    assert.match(lee(f), /estudio socioeconómico<\/a> es un servicio aparte/, f)
+  }
+})
+
+test('sueldos: las páginas por puesto dicen lo mismo que /sueldos', () => {
+  const celdas = f => [...lee(f).matchAll(/<td[^>]*>(\$[\d,]+ – \$[\d,]+)<\/td>/g)].map(m => m[1])
+  const con = paginas.filter(f => /^sueldos\/.+-monterrey\.html$/.test(f)).map(f => f.match(/^sueldos\/(.+)-monterrey/)[1])
+    .filter(s => existsSync(join(RAIZ, `reclutamiento/${s}-en-monterrey.html`)))
+  assert.ok(con.length >= 11, `${con.length} puestos en común`)
+  for (const s of con) for (const f of paginas.filter(x => x.startsWith(`reclutamiento/${s}-en-`))) {
+    const c = celdas(`sueldos/${s}-monterrey.html`)
+    assert.equal(c.length, 3); assert.deepEqual(celdas(f), c, f)
+    assert.ok(lee(f).includes(`href="/sueldos/${s}-monterrey.html"`), `${f}: enlaza su propia guía`)
+  }
+  for (const f of paginas.filter(x => /^reclutamiento\/.+-en-/.test(x))) assert.match(visible(lee(f)), /Estimación de mercado de Estratego Talent/, f)
+  assert.doesNotMatch(lee('sueldos/index.html').split('<footer')[0], /Guía salarial|Datos de mercado/i, 'no se confunde con la Guía Salarial 2027')
+})
+
+test('puestos: agrupados por los niveles de la guía', () => {
+  const h = lee('reclutamiento/index.html')
+  assert.deepEqual([...h.matchAll(/<h2[^>]*>([^<]+)/g)].map(m => m[1]), ['C-Level y direcciones funcionales', 'Alta gerencia', 'Alta especialidad'])
+  for (const s of ['analista-de-datos', 'ingeniero-de-procesos', 'jefe-de-mantenimiento', 'project-manager']) assert.match(lee(`reclutamiento/${s}-en-monterrey.html`), /<span class="tag">Alta especialidad · Monterrey/, s)
+})
+
+test('pie: los mismos enlaces en todas las páginas interiores', () => {
+  const rutas = ENLACES_PIE.map(([r]) => r)
+  for (const r of ['/reclutamiento-ti-tecnologia-monterrey.html', '/guia-salarial/', '/#servicios']) assert.ok(rutas.includes(r), r)
+  for (const f of paginas.filter(x => /^(reclutamiento|sueldos|insights|vacantes|calculadoras)\/|^(reclutamiento|estudios|pruebas)-/.test(x))) {
+    const s = lee(f), pie = s.slice(s.lastIndexOf('<footer'))
+    for (const [r, n] of ENLACES_PIE) assert.match(pie, new RegExp(`href="${r}"[^>]*>${n}<`), `${f}: ${n}`)
   }
 })

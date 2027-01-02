@@ -13,7 +13,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { GARANTIA, LEGAL, nav, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
+import { GARANTIA, LEGAL, nav, pasos, enlacesPie, BASE_CSS, POWERED, FUENTES } from './sitio.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, 'reclutamiento')
@@ -27,200 +27,189 @@ const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 const PUESTOS = [
   {
     slug: 'gerente-de-operaciones',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente de Operaciones',
     area: 'Operaciones',
-    sueldo: { min: 50000, max: 80000, senior: 110000 },
-    sueldoGuia: '/sueldos/gerente-de-operaciones-monterrey.html',
     perfil: 'Profesional con sólida experiencia en manufactura, lean manufacturing y liderazgo de equipos multidisciplinarios. Inglés intermedio es deseable en empresas con casa matriz internacional.',
     competencias: ['Liderazgo de equipos', 'Lean / Six Sigma', 'Gestión de KPIs operativos', 'Manejo presupuestal', 'Resolución de problemas'],
     industrias: ['manufactura', 'logística', 'agroindustria', 'consumo'],
   },
   {
     slug: 'gerente-financiero',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente Financiero',
     area: 'Finanzas y Contabilidad',
-    sueldo: { min: 70000, max: 100000, senior: 160000 },
-    sueldoGuia: '/sueldos/gerente-financiero-monterrey.html',
     perfil: 'CP, CPA o LAE con sólida experiencia en planeación financiera, tesorería y manejo de flujo de efectivo. Inglés indispensable en corporativos.',
     competencias: ['Planeación financiera', 'Tesorería', 'Análisis FP&A', 'Reporting a corporativo', 'Negociación bancaria'],
     industrias: ['servicios financieros', 'manufactura', 'tecnología', 'retail'],
   },
   {
     slug: 'gerente-de-ventas',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente de Ventas',
     area: 'Comercial',
-    sueldo: { min: 50000, max: 80000, senior: 130000 },
-    sueldoGuia: '/sueldos/gerente-de-ventas-monterrey.html',
     perfil: 'Profesional comercial con track record demostrable, experiencia liderando equipos de venta consultiva y manejo de cuentas corporativas.',
     competencias: ['Venta consultiva B2B', 'Liderazgo de equipos comerciales', 'Forecasting', 'CRM y pipeline management', 'Negociación'],
     industrias: ['tecnología', 'servicios financieros', 'industrial', 'consumo'],
   },
   {
     slug: 'gerente-de-recursos-humanos',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente de Recursos Humanos',
     area: 'Recursos Humanos',
-    sueldo: { min: 55000, max: 85000, senior: 130000 },
-    sueldoGuia: '/sueldos/gerente-de-recursos-humanos-monterrey.html',
     perfil: 'Profesional con experiencia integral en atracción, desarrollo, relaciones laborales y cumplimiento normativo (LFT, NOM-035, IMSS).',
     competencias: ['Atracción de talento', 'Desarrollo organizacional', 'Relaciones laborales', 'Cumplimiento LFT', 'NOM-035'],
     industrias: ['manufactura', 'servicios', 'retail', 'tecnología'],
   },
   {
     slug: 'contralor',
+    nivel: 'Alta gerencia',
     nombre: 'Contralor',
     area: 'Finanzas y Contabilidad',
-    sueldo: { min: 60000, max: 90000, senior: 130000 },
-    sueldoGuia: '/sueldos/contralor-monterrey.html',
     perfil: 'CP con experiencia en cierre contable, NIF, fiscal (CFDI 4.0, ISR, IVA) y auditoría. Manejo de ERP indispensable.',
     competencias: ['Contabilidad bajo NIF', 'Fiscal mexicano', 'Cierre y consolidación', 'ERP (SAP/Oracle/Aspel)', 'Auditoría'],
     industrias: ['manufactura', 'servicios financieros', 'retail', 'agroindustria'],
   },
   {
     slug: 'desarrollador-de-software',
+    nivel: 'Alta especialidad',
     nombre: 'Desarrollador de Software',
     area: 'Tecnología',
-    sueldo: { min: 45000, max: 75000, senior: 130000 },
-    sueldoGuia: '/sueldos/desarrollador-de-software-monterrey.html',
     perfil: 'Ingeniero de software con dominio del stack que utiliza la empresa, capacidad de diseño y experiencia en equipos ágiles.',
     competencias: ['JavaScript / TypeScript', 'Backend (Node, Python, Java o .NET)', 'Bases de datos SQL/NoSQL', 'CI/CD', 'Metodologías ágiles'],
     industrias: ['tecnología', 'servicios financieros', 'fintech', 'retail digital'],
   },
   {
     slug: 'analista-de-datos',
+    nivel: 'Alta especialidad',
     nombre: 'Analista de Datos',
     area: 'Tecnología',
-    sueldo: { min: 40000, max: 60000, senior: 90000 },
-    sueldoGuia: '/sueldos/analista-de-datos-monterrey.html',
     perfil: 'Profesional con dominio de SQL, herramientas de visualización (Power BI o Tableau) y capacidad de traducir datos a decisiones.',
     competencias: ['SQL avanzado', 'Power BI / Tableau', 'Python o R', 'Comunicación con stakeholders', 'Estadística aplicada'],
     industrias: ['retail', 'servicios financieros', 'manufactura', 'tecnología'],
   },
   {
     slug: 'ingeniero-de-procesos',
+    nivel: 'Alta especialidad',
     nombre: 'Ingeniero de Procesos',
     area: 'Ingeniería',
-    sueldo: { min: 35000, max: 55000, senior: 80000 },
-    sueldoGuia: '/sueldos/ingeniero-de-procesos-monterrey.html',
     perfil: 'Ingeniero industrial o químico con experiencia en mejora continua, mapeo de procesos y proyectos de productividad.',
     competencias: ['Mejora continua (Lean / Six Sigma)', 'Mapeo de procesos', 'Análisis estadístico', 'Gestión de proyectos', 'Manejo de planta'],
     industrias: ['manufactura', 'automotriz', 'consumo', 'químico'],
   },
   {
     slug: 'director-comercial',
+    nivel: 'Dirección funcional',
     nombre: 'Director Comercial',
     area: 'Comercial',
     sueldo: { min: 110000, max: 180000, senior: 260000 },
-    sueldoGuia: '/sueldos/gerente-de-ventas-monterrey.html',
     perfil: 'Líder con visión estratégica de ventas, manejo de presupuesto multimillonario, experiencia liderando varias gerencias y track record en crecimiento de mercado.',
     competencias: ['Estrategia comercial', 'Liderazgo de gerentes', 'Manejo de P&L', 'Relaciones con clientes clave', 'Inglés ejecutivo'],
     industrias: ['industrial', 'tecnología', 'servicios financieros', 'consumo'],
   },
   {
     slug: 'director-de-operaciones',
+    nivel: 'Dirección funcional',
     nombre: 'Director de Operaciones',
     area: 'Operaciones',
     sueldo: { min: 130000, max: 200000, senior: 300000 },
-    sueldoGuia: '/sueldos/gerente-de-operaciones-monterrey.html',
     perfil: 'Líder operativo con experiencia dirigiendo varias plantas o regiones, manejo de P&L y reporte a Dirección General o casa matriz.',
     competencias: ['Liderazgo multi-sitio', 'Manejo de P&L', 'Supply chain integral', 'Reporting a corporativo', 'Inglés ejecutivo'],
     industrias: ['manufactura', 'logística', 'agroindustria', 'consumo'],
   },
   {
     slug: 'director-general',
+    nivel: 'C-Level',
     nombre: 'Director General',
     area: 'Dirección General',
     sueldo: { min: 200000, max: 350000, senior: 500000 },
-    sueldoGuia: '/sueldos/',
     perfil: 'Ejecutivo con visión estratégica integral, track record de crecimiento y manejo de P&L multimillonario. Capacidad de reportar a consejo o casa matriz internacional y construir equipos directivos.',
     competencias: ['Visión estratégica', 'Manejo de P&L global', 'Liderazgo del comité directivo', 'Relación con consejo / accionistas', 'Inglés ejecutivo'],
     industrias: ['manufactura', 'servicios financieros', 'consumo', 'tecnología'],
   },
   {
     slug: 'director-financiero',
+    nivel: 'C-Level',
     nombre: 'Director Financiero',
     area: 'Finanzas y Contabilidad',
     sueldo: { min: 150000, max: 220000, senior: 330000 },
-    sueldoGuia: '/sueldos/gerente-financiero-monterrey.html',
     perfil: 'CFO con experiencia liderando finanzas a nivel corporativo: planeación estratégica, M&A, manejo de inversionistas y reporting a casa matriz o consejo.',
     competencias: ['Estrategia financiera corporativa', 'M&A y financiamiento', 'Relación con inversionistas', 'Liderazgo de gerentes financieros', 'Inglés ejecutivo'],
     industrias: ['servicios financieros', 'manufactura', 'retail', 'tecnología'],
   },
   {
     slug: 'director-de-recursos-humanos',
+    nivel: 'Dirección funcional',
     nombre: 'Director de Recursos Humanos',
     area: 'Recursos Humanos',
     sueldo: { min: 130000, max: 180000, senior: 260000 },
-    sueldoGuia: '/sueldos/gerente-de-recursos-humanos-monterrey.html',
-    perfil: 'CHRO con experiencia diseñando estrategia integral de capital humano: cultura, compensación, desarrollo organizacional y relaciones laborales en empresas con +500 colaboradores.',
-    competencias: ['Estrategia de capital humano', 'Desarrollo organizacional', 'Compensación ejecutiva', 'Relaciones laborales sindicalizadas', 'Liderazgo del área de RH'],
+    perfil: 'CHRO con experiencia diseñando estrategia integral de talento: cultura, compensación, desarrollo organizacional y relaciones laborales en empresas con +500 colaboradores.',
+    competencias: ['Estrategia de talento y cultura', 'Desarrollo organizacional', 'Compensación ejecutiva', 'Relaciones laborales sindicalizadas', 'Liderazgo del área de RH'],
     industrias: ['manufactura', 'servicios', 'retail', 'consumo'],
   },
   {
     slug: 'gerente-de-logistica',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente de Logística',
     area: 'Operaciones y Logística',
-    sueldo: { min: 50000, max: 80000, senior: 130000 },
-    sueldoGuia: '/sueldos/gerente-de-operaciones-monterrey.html',
     perfil: 'Profesional con experiencia integral en supply chain, distribución, almacenes y transporte. Manejo de WMS / TMS y optimización de costos logísticos.',
     competencias: ['Gestión de almacenes (WMS)', 'Distribución y transporte', 'Optimización de costos', 'Indicadores logísticos (OTIF, fill rate)', 'Manejo de operadores'],
     industrias: ['manufactura', 'consumo', 'retail', 'distribución'],
   },
   {
     slug: 'gerente-de-compras',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente de Compras',
     area: 'Operaciones',
     sueldo: { min: 50000, max: 80000, senior: 130000 },
-    sueldoGuia: '/sueldos/gerente-de-operaciones-monterrey.html',
     perfil: 'Profesional con experiencia en estrategia de procurement, negociación con proveedores nacionales e internacionales y manejo de cadena de abastecimiento.',
     competencias: ['Estrategia de procurement', 'Negociación con proveedores', 'Comercio exterior', 'Manejo de ERP (módulo MM)', 'Análisis de costos'],
     industrias: ['manufactura', 'retail', 'consumo', 'industrial'],
   },
   {
     slug: 'gerente-de-marketing',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente de Marketing',
     area: 'Marketing y Comunicación',
-    sueldo: { min: 50000, max: 80000, senior: 130000 },
-    sueldoGuia: '/sueldos/gerente-de-ventas-monterrey.html',
     perfil: 'Profesional con experiencia en estrategia de marca, lanzamiento de productos, marketing digital y manejo de presupuesto. Capacidad de liderar equipos creativos y de performance.',
     competencias: ['Estrategia de marca', 'Marketing digital y performance', 'Lanzamiento de productos', 'Manejo de presupuesto', 'Análisis de datos comerciales'],
     industrias: ['consumo', 'retail', 'tecnología', 'servicios'],
   },
   {
     slug: 'jefe-de-mantenimiento',
+    nivel: 'Alta especialidad',
     nombre: 'Jefe de Mantenimiento',
     area: 'Operaciones',
     sueldo: { min: 35000, max: 55000, senior: 90000 },
-    sueldoGuia: '/sueldos/ingeniero-de-procesos-monterrey.html',
     perfil: 'Ingeniero con experiencia en mantenimiento preventivo, correctivo y predictivo en planta. Manejo de TPM, RCM y gestión de equipos técnicos.',
     competencias: ['Mantenimiento preventivo y predictivo', 'TPM / RCM', 'Gestión de refacciones y proveedores', 'Liderazgo de técnicos', 'Análisis de paros y eficiencia'],
     industrias: ['manufactura', 'automotriz', 'consumo', 'químico'],
   },
   {
     slug: 'gerente-de-produccion',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente de Producción',
     area: 'Manufactura y Producción',
     sueldo: { min: 55000, max: 85000, senior: 130000 },
-    sueldoGuia: '/sueldos/gerente-de-operaciones-monterrey.html',
     perfil: 'Líder de planta con experiencia en cumplimiento de cuota productiva, control de calidad, seguridad industrial y manejo de varios turnos.',
     competencias: ['Cumplimiento de cuota productiva', 'Lean manufacturing', 'Liderazgo de supervisores y operadores', 'Seguridad industrial', 'Manejo de KPIs operativos'],
     industrias: ['manufactura', 'automotriz', 'consumo', 'químico'],
   },
   {
     slug: 'gerente-de-calidad',
+    nivel: 'Alta gerencia',
     nombre: 'Gerente de Calidad',
     area: 'Manufactura y Producción',
-    sueldo: { min: 45000, max: 70000, senior: 110000 },
-    sueldoGuia: '/sueldos/ingeniero-de-procesos-monterrey.html',
     perfil: 'Profesional con experiencia en sistemas de gestión de calidad (ISO 9001, IATF 16949), auditoría y mejora continua. Manejo de relación con clientes y proveedores.',
     competencias: ['ISO 9001 / IATF 16949', 'APQP / PPAP', 'Auditoría interna y externa', 'Mejora continua', 'Manejo de no conformidades'],
     industrias: ['manufactura', 'automotriz', 'consumo', 'aeroespacial'],
   },
   {
     slug: 'project-manager',
+    nivel: 'Alta especialidad',
     nombre: 'Project Manager',
     area: 'Tecnología',
     sueldo: { min: 50000, max: 80000, senior: 130000 },
-    sueldoGuia: '/sueldos/desarrollador-de-software-monterrey.html',
     perfil: 'PM con certificación (PMP, Scrum, PRINCE2) y track record liderando proyectos de tecnología, transformación digital o implementación de sistemas en empresas medianas o corporativos.',
     competencias: ['Gestión de proyectos (PMP/Scrum)', 'Manejo de stakeholders', 'Presupuesto y cronograma', 'Liderazgo de equipos multidisciplinarios', 'Inglés conversacional'],
     industrias: ['tecnología', 'servicios financieros', 'manufactura', 'consultoría'],
@@ -276,6 +265,11 @@ const CIUDADES = [
    Helpers
    =========================================================== */
 const money = n => '$' + Number(n).toLocaleString('es-MX')
+const ANIO = new Date().getFullYear()
+// Cifras de /sueldos (las escribe build-vacantes.mjs). Los puestos sin guía propia usan su rango de este archivo.
+const RANGOS = JSON.parse(await readFile(join(ROOT, 'sueldos', 'rangos.json'), 'utf8'))
+const rangosDe = p => RANGOS[p.slug] ?? { junior: [Math.round(p.sueldo.min * 0.7), p.sueldo.min], medio: [p.sueldo.min, p.sueldo.max], senior: [p.sueldo.max, p.sueldo.senior] }
+const GRUPOS = [['C-Level y direcciones funcionales', ['C-Level', 'Dirección funcional']], ['Alta gerencia', ['Alta gerencia']], ['Alta especialidad', ['Alta especialidad']]]
 const intersect = (a, b) => a.filter(x => b.includes(x))
 
 function shellCss() {
@@ -315,14 +309,7 @@ const NAV = nav()
 const FOOT = `
 <footer style="background:#091929;color:rgba(255,255,255,.75);padding:48px 24px;text-align:center;font-size:14px;line-height:1.9">
   <div style="margin-bottom:8px">
-    <a href="/reclutamiento-y-seleccion-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Reclutamiento Monterrey</a> ·
-    <a href="/estudios-socioeconomicos-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Estudios socioeconómicos</a> ·
-    <a href="/pruebas-psicometricas-monterrey.html" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Psicometría</a> ·
-    <a href="/sueldos/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Sueldos</a> ·
-    <a href="/calculadoras/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Calculadoras</a> ·
-    <a href="/reclutamiento/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Búsquedas por puesto</a> ·
-    <a href="/insights/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Artículos</a> ·
-    <a href="/vacantes/" style="color:#B8D3D8;text-decoration:none;margin:0 8px">Vacantes</a>
+    ${enlacesPie}
   </div>
   ${LEGAL}
   © ${new Date().getFullYear()} Estratego Talent. La Clave Es Elegir.
@@ -335,6 +322,7 @@ const FOOT = `
    =========================================================== */
 function renderLanding(puesto, ciudad) {
   const url = `${SITE}/reclutamiento/${puesto.slug}-en-${ciudad.slug}.html`
+  const r = rangosDe(puesto), rango = ([a, b]) => `${money(a)} – ${money(b)}`
   const h1 = `Reclutamiento de ${puesto.nombre} en ${ciudad.nombre}`
   const titulo = `${h1} | Estratego Talent`
   const descripcion = `Buscamos y seleccionamos ${puesto.nombre} para empresas en ${ciudad.extendido}. Búsqueda confidencial, evaluación a fondo y garantía de reposición.`
@@ -351,7 +339,7 @@ function renderLanding(puesto, ciudad) {
   const faqs = [
     {
       q: `¿Cuánto gana un ${puesto.nombre.toLowerCase()} en ${ciudad.nombre}?`,
-      a: `En ${ciudad.nombre} y la zona metropolitana de Monterrey, un ${puesto.nombre.toLowerCase()} percibe en promedio entre ${money(puesto.sueldo.min)} y ${money(puesto.sueldo.max)} MXN mensuales en nivel intermedio. Perfiles senior pueden alcanzar ${money(puesto.sueldo.senior)} o más, según industria y responsabilidades.`,
+      a: `En ${ciudad.nombre} y la zona metropolitana de Monterrey, un ${puesto.nombre.toLowerCase()} percibe entre ${money(r.medio[0])} y ${money(r.medio[1])} MXN brutos al mes en nivel intermedio, y hasta ${money(r.senior[1])} en nivel senior, según industria y responsabilidades. Es una estimación de mercado de Estratego Talent.`,
     },
     {
       q: `¿Cuánto tarda Estratego en cubrir una vacante de ${puesto.nombre.toLowerCase()}?`,
@@ -359,7 +347,7 @@ function renderLanding(puesto, ciudad) {
     },
     {
       q: `¿Atienden empresas en ${ciudad.extendido}?`,
-      a: `Sí. Trabajamos toda la zona metropolitana de Monterrey, incluyendo ${ciudad.extendido}. Aplicamos el mismo proceso de evaluación (entrevistas por competencias, psicometría, estudio socioeconómico) sin importar la ubicación específica.`,
+      a: `Sí. Trabajamos toda la zona metropolitana de Monterrey, incluyendo ${ciudad.extendido}. El proceso es el mismo en cualquier ubicación: entrevistas por competencias, psicometría y verificación de referencias.`,
     },
     {
       q: '¿Ofrecen garantía de reposición?',
@@ -396,7 +384,7 @@ function renderLanding(puesto, ciudad) {
 
   const body = `
 <header class="hero"><div class="in">
-  <span class="tag">Reclutamiento especializado · ${esc(ciudad.nombre)}</span>
+  <span class="tag">${esc(puesto.nivel)} · ${esc(ciudad.nombre)}</span>
   <h1>${esc(h1)}</h1>
   <p>Encontramos al ${esc(puesto.nombre.toLowerCase())} que tu empresa necesita en ${esc(ciudad.extendido)}, con total confidencialidad y una evaluación a fondo de cada finalista.</p>
 </div></header>
@@ -405,22 +393,22 @@ function renderLanding(puesto, ciudad) {
 
   <p>${esc(ciudad.contexto)}</p>
 
-  <h2>Sueldo de ${puesto.nombre} en ${ciudad.nombre} (2026)</h2>
+  <h2>Sueldo de ${puesto.nombre} en ${ciudad.nombre} (${ANIO})</h2>
   <div class="card" style="padding:0;overflow:hidden">
     <table style="width:100%;border-collapse:collapse">
       <thead><tr style="background:#F4F1EC"><th style="text-align:left;padding:14px 18px;font-size:13px;color:#5C6B78">Nivel</th><th style="text-align:right;padding:14px 18px;font-size:13px;color:#5C6B78">Sueldo bruto mensual (MXN)</th></tr></thead>
       <tbody>
-        <tr style="border-top:1px solid #ECE7DF"><td style="padding:14px 18px">Nivel inicial</td><td style="padding:14px 18px;text-align:right;font-weight:600">${esc(money(Math.round(puesto.sueldo.min * 0.7)))} – ${esc(money(puesto.sueldo.min))}</td></tr>
-        <tr style="border-top:1px solid #ECE7DF"><td style="padding:14px 18px">Nivel intermedio</td><td style="padding:14px 18px;text-align:right;font-weight:600">${esc(money(puesto.sueldo.min))} – ${esc(money(puesto.sueldo.max))}</td></tr>
-        <tr style="border-top:1px solid #ECE7DF"><td style="padding:14px 18px">Nivel senior</td><td style="padding:14px 18px;text-align:right;font-weight:600">${esc(money(puesto.sueldo.max))} – ${esc(money(puesto.sueldo.senior))}</td></tr>
+        <tr style="border-top:1px solid #ECE7DF"><td style="padding:14px 18px">Nivel inicial</td><td style="padding:14px 18px;text-align:right;font-weight:600">${rango(r.junior)}</td></tr>
+        <tr style="border-top:1px solid #ECE7DF"><td style="padding:14px 18px">Nivel intermedio</td><td style="padding:14px 18px;text-align:right;font-weight:600">${rango(r.medio)}</td></tr>
+        <tr style="border-top:1px solid #ECE7DF"><td style="padding:14px 18px">Nivel senior</td><td style="padding:14px 18px;text-align:right;font-weight:600">${rango(r.senior)}</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="muted" style="font-size:13px">Rangos referenciales del mercado. Variaciones por industria, tamaño de empresa y nivel de responsabilidad. Consulta la <a href="${esc(puesto.sueldoGuia)}">guía completa de sueldos de ${esc(puesto.nombre)}</a>.</p>
+  <p class="muted" style="font-size:13px">Estimación de mercado de Estratego Talent. Varía por industria, tamaño de empresa y responsabilidad. ${RANGOS[puesto.slug] ? `<a href="/sueldos/${puesto.slug}-monterrey.html">Qué influye en el sueldo de ${esc(puesto.nombre)}</a>` : '<a href="/sueldos/">Sueldos de otros puestos en Monterrey</a>'}.</p>
 
   <h2>Perfil ideal de ${puesto.nombre} en ${ciudad.nombre}</h2>
   <p>${esc(puesto.perfil)}</p>
-  <p>En ${esc(ciudad.nombre)}, las industrias con mayor demanda de este perfil son ${esc(industriaFraseList.join(', '))}. Esto influye en la disponibilidad del talento y los rangos de compensación que el mercado considera competitivos.</p>
+  <p>En ${esc(ciudad.nombre)}, este perfil se busca sobre todo en ${esc(new Intl.ListFormat('es', { type: 'conjunction' }).format(industriaFraseList))}. Esto influye en la disponibilidad del talento y los rangos de compensación que el mercado considera competitivos.</p>
 
   <h3>Competencias clave que evaluamos</h3>
   <ul>
@@ -428,15 +416,8 @@ function renderLanding(puesto, ciudad) {
   </ul>
 
   <h2>Nuestro proceso para esta búsqueda</h2>
-  <ol style="margin:0 0 14px 22px">
-    <li><strong>Levantamiento del perfil</strong> — sesión con el área contratante para acordar qué debe lograr esa persona.</li>
-    <li><strong>Búsqueda activa y filtrado</strong> — búsqueda directa en ${esc(ciudad.nombre)}, desde cero.</li>
-    <li><strong>Entrevista por competencias</strong> — evaluación estructurada de su capacidad técnica y su forma de trabajar.</li>
-    <li><strong>Pruebas psicométricas</strong> — Cleaver, aptitud cognitiva y valores. Resultados interpretados por especialista.</li>
-    <li><strong>Estudio socioeconómico</strong> — verificación de datos, referencias y entorno.</li>
-    <li><strong>Presentación de finalistas</strong> — terna ya validada con reporte completo de cada candidato.</li>
-    <li><strong>Acompañamiento en oferta y cierre</strong> — manejo de contraoferta y onboarding inicial.</li>
-  </ol>
+  ${pasos}
+  <p>El <a href="/estudios-socioeconomicos-monterrey.html">estudio socioeconómico</a> es un servicio aparte: se agrega si lo necesitas.</p>
 
   <div class="card" style="background:#F4F1EC;border:none;margin:30px 0">
     <h3 style="margin:0 0 6px">¿Listo para buscar a tu próximo ${esc(puesto.nombre.toLowerCase())}?</h3>
@@ -518,12 +499,14 @@ function renderHub() {
 
 <div class="wrap">
 
-  ${PUESTOS.map(p => `
-  <h2 style="margin-top:34px">${esc(p.nombre)}</h2>
+  ${GRUPOS.map(([g, niveles]) => `
+  <h2>${g}</h2>
+  ${PUESTOS.filter(p => niveles.includes(p.nivel)).map(p => `
+  <h3 style="margin-top:28px">${esc(p.nombre)}</h3>
   <p class="muted" style="font-size:14px;margin-bottom:8px">${esc(p.perfil)}</p>
   <div class="cross">
     ${CIUDADES.map(c => `<a href="/reclutamiento/${esc(p.slug)}-en-${esc(c.slug)}.html"><strong>${esc(p.nombre)}</strong><div class="muted" style="font-size:12px;margin-top:2px">en ${esc(c.nombre)}</div></a>`).join('\n    ')}
-  </div>`).join('\n')}
+  </div>`).join('\n')}`).join('\n')}
 
   <div class="card" style="background:#F4F1EC;border:none;margin-top:30px">
     <h3 style="margin:0 0 6px">¿No encuentras el puesto que buscas?</h3>
